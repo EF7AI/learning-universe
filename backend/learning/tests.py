@@ -1,0 +1,148 @@
+import json
+from django.test import TestCase,Client
+from django.contrib.auth.models import User
+from .models import AccessRequest,Subject,Content,ContentTranslation
+
+class AccessTests(TestCase):
+    def setUp(self):
+        self.user=User.objects.create_user('learner',password='Complex-learning-238!')
+        self.access=AccessRequest.objects.create(user=self.user)
+        subject=Subject.objects.create(slug='python',title_ru='Python',title_uz='Python',position=4)
+        self.lesson=Content.objects.create(slug='lists',subject=subject,kind='lesson',published=True)
+        ContentTranslation.objects.create(content=self.lesson,language='ru',title='Списки')
+        ContentTranslation.objects.create(content=self.lesson,language='uz',title='Roʻyxatlar')
+        self.url='/api/content/?subject=python&kind=lesson&lang=uz'
+    def test_guest_pending_approved_revoked(self):
+        self.assertEqual(self.client.get(self.url).status_code,403)
+        self.client.force_login(self.user)
+        self.assertEqual(self.client.get(self.url).status_code,403)
+        self.access.status='approved';self.access.save()
+        self.assertEqual(self.client.get(self.url).json()['items'][0]['title'],'Roʻyxatlar')
+        self.access.status='revoked';self.access.save()
+        self.assertEqual(self.client.get(self.url).status_code,403)
+    def test_drafts_hidden(self):
+        self.access.status='approved';self.access.save();self.client.force_login(self.user)
+        self.lesson.published=False;self.lesson.save()
+        self.assertEqual(self.client.get(self.url).json()['items'],[])
+    def test_open_registration_disabled(self):
+        response=self.client.post('/api/register/',json.dumps({'username':'newlearner','password':'Learning-strong-382!','is_staff':'true'}),content_type='application/json')
+        self.assertEqual(response.status_code,403)
+        self.assertFalse(User.objects.filter(username='newlearner').exists())
+        self.assertEqual(self.client.post('/api/auth/google/start/').status_code,404)
+        self.assertEqual(self.client.get('/api/auth/google/callback/').status_code,404)
+    def test_csrf_required_and_valid_token_works(self):
+        client=Client(enforce_csrf_checks=True)
+        self.assertEqual(client.post('/api/login/',{}).status_code,403)
+        token=client.get('/api/session/').json()['csrfToken']
+        response=client.post('/api/login/',json.dumps({'username':'learner','password':'Complex-learning-238!'}),content_type='application/json',HTTP_X_CSRFTOKEN=token)
+        self.assertEqual(response.status_code,200)
+    def test_invalid_json_and_rate_limit(self):
+        self.assertEqual(self.client.post('/api/login/','[]',content_type='application/json').status_code,400)
+        for _ in range(20): response=self.client.post('/api/login/','{}',content_type='application/json')
+        self.assertEqual(response.status_code,429)
+    def test_admin_forbidden_to_student(self):
+        self.client.force_login(self.user)
+        self.assertEqual(self.client.get('/admin/learning/accessrequest/').status_code,302)
+
+from django.core.management import call_command
+from django.core.exceptions import ValidationError
+from io import StringIO
+from contextlib import redirect_stdout
+from .models import LessonBlock,BlockTranslation
+from .content.list_index import BLOCKS,SLUG
+
+class LessonTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command('seed_example_lesson',stdout=StringIO())
+        cls.lesson=Content.objects.get(slug=SLUG)
+        cls.lesson.published=True;cls.lesson.save()
+        cls.user=User.objects.create_user('lesson-student',password='Learning-demo-428!')
+        cls.access=AccessRequest.objects.create(user=cls.user,status='approved')
+    def setUp(self):
+        self.client.force_login(self.user)
+        self.url=f'/api/content/{SLUG}/'
+        self.answer=self.url+'answer/negative-index/'
+    def test_detail_bilingual_ordered_and_no_answer_leak(self):
+        ru=self.client.get(self.url+'?lang=ru')
+        uz=self.client.get(self.url+'?lang=uz').json()
+        self.assertEqual(ru.status_code,200)
+        self.assertIn('no-store',ru.headers['Cache-Control'])
+        data=ru.json()
+        self.assertEqual(data['slug'],uz['slug'])
+        self.assertNotEqual(data['title'],uz['title'])
+        self.assertEqual(data['blocks'][0]['key'],'address')
+        self.assertEqual(len(data['blocks']),10)
+        self.assertTrue(data['is_example'])
+        self.assertNotIn('correct_answer',ru.content.decode())
+        self.assertEqual(data['blocks'][4]['code'],uz['blocks'][4]['code'])
+    def test_detail_and_answers_recheck_access(self):
+        for access in ['pending','rejected','revoked']:
+            AccessRequest.objects.filter(user=self.user).update(status=access)
+            self.assertEqual(self.client.get(self.url).status_code,403)
+            self.assertEqual(self.client.post(self.answer,json.dumps({'answer':'-2'}),content_type='application/json').status_code,403)
+        self.client.logout()
+        self.assertEqual(self.client.get(self.url).status_code,403)
+    def test_answer_validation_correct_wrong_and_unpublished(self):
+        for value,expected in [('-2',True),('2',False),('-1',False)]:
+            r=self.client.post(self.answer,json.dumps({'answer':value,'language':'uz'}),content_type='application/json')
+            self.assertEqual(r.status_code,200);self.assertEqual(r.json()['correct'],expected)
+            if not expected:self.assertIn('Lola',r.json()['hint'])
+        for value in ['2.0','NaN','1+1','', '1234567']:
+            self.assertEqual(self.client.post(self.answer,json.dumps({'answer':value}),content_type='application/json').status_code,400)
+        self.lesson.published=False;self.lesson.save()
+        self.assertEqual(self.client.get(self.url).status_code,404)
+        self.assertEqual(self.client.post(self.answer,json.dumps({'answer':'-2'}),content_type='application/json').status_code,404)
+    def test_missing_translation_fails_closed(self):
+        BlockTranslation.objects.filter(block__content=self.lesson,language='uz').first().delete()
+        self.assertEqual(self.client.get(self.url+'?lang=ru').status_code,404)
+        self.assertEqual(self.client.get(self.url+'?lang=uz').status_code,404)
+    def test_answer_csrf(self):
+        client=Client(enforce_csrf_checks=True);client.force_login(self.user)
+        self.assertEqual(client.post(self.answer,json.dumps({'answer':'-2'}),content_type='application/json').status_code,403)
+        token=client.get('/api/session/').json()['csrfToken']
+        self.assertTrue(client.post(self.answer,json.dumps({'answer':'-2'}),content_type='application/json',HTTP_X_CSRFTOKEN=token).json()['correct'])
+    def test_invalid_language_unknown_block_and_visualization_config(self):
+        self.assertEqual(self.client.get(self.url+'?lang=en').status_code,400)
+        self.assertEqual(self.client.post(self.url+'answer/missing/',json.dumps({'answer':'0'}),content_type='application/json').status_code,404)
+        block=self.lesson.blocks.get(key='list-explorer');block.config={'items':[]}
+        with self.assertRaises(ValidationError):block.full_clean()
+        block.visualization='arbitrary-script'
+        with self.assertRaises(ValidationError):block.full_clean()
+    def test_seed_preserves_edits(self):
+        translation=self.lesson.translations.get(language='ru');translation.title='Edited by teacher';translation.save()
+        call_command('seed_example_lesson',stdout=StringIO())
+        translation.refresh_from_db();self.assertEqual(translation.title,'Edited by teacher')
+        self.assertEqual(Content.objects.filter(slug=SLUG).count(),1)
+    def test_original_code_examples_execute(self):
+        output=StringIO()
+        # Only known, repository-authored fixtures are executed; never user submissions.
+        with redirect_stdout(output): exec(next(b['code'] for b in BLOCKS if b['key']=='code-read'),{})
+        self.assertEqual(output.getvalue(),'Ali\nAziz\nLola\n4\n')
+        with self.assertRaises(IndexError):exec(next(b['code'] for b in BLOCKS if b['key']=='code-error'),{})
+    def test_draft_preview_requires_editor_permission(self):
+        self.lesson.published=False;self.lesson.save()
+        self.assertEqual(self.client.get(self.url+'?preview=1').status_code,403)
+        self.assertEqual(self.client.post(self.answer,json.dumps({'answer':'-2','preview':'1'}),content_type='application/json').status_code,403)
+        teacher=User.objects.create_superuser('review-teacher','review@example.com','Review-test-only-832!')
+        self.client.force_login(teacher)
+        self.assertEqual(self.client.get(self.url+'?preview=1').status_code,200)
+        self.assertEqual(self.client.get(self.url).status_code,404)
+        self.assertTrue(self.client.post(self.answer,json.dumps({'answer':'-2','preview':'1'}),content_type='application/json').json()['correct'])
+
+
+class BrowserOriginTests(TestCase):
+    def test_vite_origin_requires_valid_csrf_and_foreign_origin_is_rejected(self):
+        User.objects.create_user('browser-user',password='Browser-secret-394!')
+        client=Client(enforce_csrf_checks=True)
+        token=client.get('/api/session/',HTTP_HOST='127.0.0.1:8000').json()['csrfToken']
+        body=json.dumps({'username':'browser-user','password':'Browser-secret-394!'})
+        for origin in ('http://127.0.0.1:5173','http://localhost:5173'):
+            with self.settings(CSRF_TRUSTED_ORIGINS=['http://127.0.0.1:5173','http://localhost:5173']):
+                missing=client.post('/api/login/',body,content_type='application/json',HTTP_HOST='127.0.0.1:8000',HTTP_ORIGIN=origin)
+                self.assertEqual(missing.status_code,403)
+                response=client.post('/api/login/',body,content_type='application/json',HTTP_HOST='127.0.0.1:8000',HTTP_ORIGIN=origin,HTTP_X_CSRFTOKEN=token)
+                self.assertEqual(response.status_code,200)
+                token=response.json()['csrfToken']
+                foreign=client.post('/api/login/',body,content_type='application/json',HTTP_HOST='127.0.0.1:8000',HTTP_ORIGIN='https://untrusted.example',HTTP_X_CSRFTOKEN=token)
+                self.assertEqual(foreign.status_code,403)

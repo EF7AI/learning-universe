@@ -1,0 +1,322 @@
+[html-document]
+purpose
+Что такое HTML | **HTML** (разметка страницы) говорит браузеру, где заголовок, абзац или ссылка. В примере ниже браузер показывает заголовок крупнее обычного текста.
+HTML nima | **HTML** (sahifa belgilash tili) brauzerga sarlavha, abzats yoki havola qayerdaligini aytadi. Quyidagi misolda brauzer sarlavhani oddiy matndan yirikroq ko‘rsatadi.
+element
+Элемент и теги | **Элемент** (одна часть страницы) здесь состоит из открывающего тега `<p>`, текста и закрывающего тега `</p>`. Браузер показывает только текст абзаца.
+Element va teglar | **Element** (sahifaning bitta qismi) bu yerda ochuvchi `<p>` tegi, matn va yopuvchi `</p>` tegidan iborat. Brauzer faqat abzats matnini ko‘rsatadi.
+file
+Файл index.html и каркас | **Каркас** (начальные строки HTML-файла) начинается с `<!DOCTYPE html>`. Эта строка включает современный режим показа страницы. | 1. В VS Code выберите File → Open Folder и откройте папку проекта. | 2. В Explorer нажмите New File, назовите файл `index.html`. | 3. В пустом файле введите `!` и выберите подсказку Emmet (встроенное сокращение для каркаса). Нажмите Enter. | 4. Сохраните файл через Ctrl+S или Cmd+S на Mac.
+index.html fayli va asosiy tuzilma | **Asosiy tuzilma** (HTML faylning boshlang‘ich qatorlari) `<!DOCTYPE html>` bilan boshlanadi. Bu qator zamonaviy ko‘rsatish rejimini tanlaydi. | 1. VS Code ichida File → Open Folder orqali loyiha papkasini oching. | 2. Explorer ichida New File ni bosib, faylga `index.html` deb nom bering. | 3. Bo‘sh faylda `!` yozing va Emmet taklifini (tuzilma uchun tayyor qisqartma) tanlab Enter bosing. | 4. Ctrl+S yoki Mac da Cmd+S orqali saqlang.
+skeleton
+Части HTML-документа | **HTML-документ** (файл одной страницы) начинается с `<!DOCTYPE html>`. `<html lang="en">` оборачивает страницу и указывает язык текста. | `<head>` содержит настройки и `<title>` (название вкладки). `<body>` содержит то, что видно на странице. Впишите в свой `body` заголовок и абзац из примера.
+HTML hujjatining qismlari | **HTML hujjati** (bitta sahifa fayli) `<!DOCTYPE html>` bilan boshlanadi. `<html lang="en">` sahifani o‘rab turadi va matn tilini bildiradi. | `<head>` ichida sozlamalar va `<title>` (varaq nomi) bo‘ladi. `<body>` ichida sahifada ko‘rinadigan narsalar bo‘ladi. Namunadagi sarlavha va abzatsni o‘z `body` qismingizga yozing.
+encoding
+Настройки meta и UTF-8 | **Кодировка UTF-8** (правила записи букв и символов в файле) позволяет показывать разные алфавиты и 🌍. `<meta charset="UTF-8">` подсказывает браузеру, как прочитать файл. В VS Code кодировка видна в нижней строке. | **Viewport** (видимая область страницы) в примере настроен по ширине экрана. Оставьте обе строки `meta` в `head`.
+meta va UTF-8 sozlamalari | **UTF-8 kodlashi** (harf va belgilarni faylga yozish qoidasi) turli alifbolarni va 🌍 ni ko‘rsatadi. `<meta charset="UTF-8">` brauzerga faylni qanday o‘qishni bildiradi. VS Code pastida kodlash turi ko‘rinadi. | **Viewport** (sahifaning ko‘rinadigan qismi) misolda ekran kengligiga moslangan. Ikkala `meta` qatorini `head` ichida qoldiring.
+live-server
+Как открыть страницу в браузере | **Live Server** (расширение VS Code для просмотра сайта у себя на компьютере) обновляет страницу после сохранения файла. | 1. Откройте Extensions слева, найдите Live Server от Ritwick Dey и нажмите Install. | 2. Откройте `index.html` и нажмите Go Live либо Open with Live Server в меню файла. | 3. Измените текст и сохраните файл. Посмотрите, как обновится вкладка браузера.
+Sahifani brauzerda ochish | **Live Server** (saytni o‘z kompyuteringizda ko‘rish uchun VS Code kengaytmasi) fayl saqlanganda sahifani yangilaydi. | 1. Chapdagi Extensions bo‘limida Ritwick Dey yaratgan Live Server ni topib Install ni bosing. | 2. `index.html` ni ochib Go Live ni bosing yoki fayl menyusida Open with Live Server ni tanlang. | 3. Matnni o‘zgartirib faylni saqlang. Brauzer varag‘i qanday yangilanishini ko‘ring.
+head-body
+Что находится в head и body | **Head** (настройки) содержит название вкладки. **Body** (видимая часть страницы) содержит заголовок и текст. Переключите части на схеме и найдите `title` и `h1`.
+head va body ichida nima bor | **Head** (sozlamalar) varaq nomini saqlaydi. **Body** (sahifaning ko‘rinadigan qismi) sarlavha va matnni saqlaydi. Sxemadagi qismlarni almashtirib, `title` va `h1` ni toping.
+headings
+Заголовок и абзац | **Заголовок** (название страницы или её части) в правом примере записан через `<h1>`. **Абзац** (отдельный кусок обычного текста) записан через `<p>`. Сравните первую строку в двух результатах.
+Sarlavha va abzats | **Sarlavha** (sahifa yoki uning qismi nomi) o‘ngdagi misolda `<h1>` bilan yozilgan. **Abzats** (oddiy matnning alohida bo‘lagi) `<p>` bilan yozilgan. Ikkala natijadagi birinchi qatorni solishtiring.
+hierarchy
+Уровни заголовков h1–h6 | **Уровень заголовка** (место в плане страницы) показывает, что главное, а что входит в раздел. `h1` — тема, `h2` — раздел, `h3` — подраздел. `h4`–`h6` нужны при более глубоком делении. В примере Forms находится внутри темы HTML.
+h1–h6 sarlavha darajalari | **Sarlavha darajasi** (sahifa rejasidagi o‘rin) bosh mavzu va uning bo‘limlarini ko‘rsatadi. `h1` — mavzu, `h2` — bo‘lim, `h3` — kichik bo‘lim. Yanada ichki qismlar uchun `h4`–`h6` ishlatiladi. Misolda Forms HTML mavzusiga kiradi.
+first-link
+Первая ссылка | **Ссылка** (текст, по которому можно нажать) пишется тегом `<a>`. `href` указывает, куда перейти. `#contact` ведёт к месту с `id="contact"` на той же странице.
+Birinchi havola | **Havola** (bosish mumkin bo‘lgan matn) `<a>` tegi bilan yoziladi. `href` qayerga o‘tishni bildiradi. `#contact` shu sahifadagi `id="contact"` joyiga olib boradi.
+attributes
+Атрибуты HTML | **Атрибут** (уточнение в открывающем теге) задаёт свойство элемента. У него часто есть имя и значение. Найдите эту пару в примере и посмотрите, к какому тегу она относится.
+HTML atributlari | **Atribut** (ochuvchi tegdagi qo‘shimcha ma’lumot) element xususiyatini belgilaydi. U ko‘pincha nom va qiymatdan iborat. Misolda juftlikni va tegishli tegni toping.
+nesting
+Вложенность элементов | **Вложенность** (один элемент внутри другого) читается по открывающим и закрывающим тегам. В примере `p` находится внутри `body`, поэтому сначала закрывается `p`, затем `body`.
+Elementlarning ichma-ich joylashuvi | **Ichma-ich joylashuv** (bitta element boshqasining ichida) ochuvchi va yopuvchi teglardan bilinadi. Misolda `p` `body` ichida, shuning uchun avval `p`, keyin `body` yopiladi.
+count
+Посчитайте абзацы | Сколько элементов `p` в примере? Введите число.
+Abzatslarni sanang | Misolda nechta `p` elementi bor? Sonni kiriting.
+build
+Соберите заметку | В `index.html` запишите `title` Learning journal, заголовок My first page и два абзаца о занятии. Сохраните файл и откройте результат. | Сколько `h1` требует условие? Введите число.
+Qayd sahifasini tuzing | `index.html` da Learning journal `title`, My first page sarlavhasi va dars haqida ikkita abzats yozing. Faylni saqlab natijani oching. | Shartda nechta `h1` so‘ralgan? Sonni kiriting.
+summary
+Что должно получиться | Файл `index.html` открывается в браузере. Во вкладке видно название из `title`. На странице есть заголовок, текст и ссылка.
+Natijada nima bo‘ladi | `index.html` fayli brauzerda ochiladi. Varaqqa `title` nomi chiqadi. Sahifada sarlavha, matn va havola bor.
+
+[html-text]
+article
+Структура статьи | **Структура страницы** (порядок частей текста) помогает найти нужный раздел. `h1` называет статью, `h2` — её раздел, `p` — обычный абзац под ним.
+Maqola tuzilishi | **Sahifa tuzilishi** (matn qismlarining tartibi) kerakli bo‘limni topishga yordam beradi. `h1` maqolaga, `h2` bo‘limga nom beradi, `p` esa uning tagidagi oddiy abzats.
+paragraph
+Абзац и перенос строки | **Абзац** (отдельная мысль) пишется через `<p>`. **Перенос строки** (продолжение того же текста ниже) делается через `<br>`. Слева два абзаца, справа один адрес в двух строках.
+Abzats va yangi qator | **Abzats** (alohida fikr) `<p>` bilan yoziladi. **Yangi qator** (shu matnni pastda davom ettirish) uchun `<br>` ishlatiladi. Chapda ikkita abzats, o‘ngda ikki qatordagi bitta manzil.
+whitespace
+Пробелы и новые строки в коде | **Пробельные символы** (пробелы, отступы и новые строки) в обычном HTML-тексте обычно сжимаются до одного пробела. Сравните несколько пробелов в коде с тем, что видно в браузере.
+Koddagi bo‘sh joylar va yangi qatorlar | **Bo‘sh joy belgilari** (probel, chekinish va yangi qator) oddiy HTML matnida odatda bitta bo‘sh joyga aylanadi. Koddagi bir nechta probelni brauzerdagi natija bilan solishtiring.
+void
+Теги без закрывающей части | **Пустой элемент** (тег без текста внутри и без закрывающего тега) здесь представлен двумя примерами. `<br>` переносит текст, `<hr>` отделяет темы и обычно выглядит как линия.
+Yopuvchi qismi bo‘lmagan teglar | **Bo‘sh element** (ichida matn va yopuvchi teg bo‘lmaydigan teg) bu yerda ikki misolda ko‘rsatilgan. `<br>` matnni keyingi qatorga o‘tkazadi, `<hr>` mavzularni ajratadi va odatda chiziq ko‘rinadi.
+div
+Блочный контейнер div | **Контейнер** (обёртка для нескольких элементов) `<div>` собирает заголовок и абзацы карточки в одну группу. По умолчанию `div` занимает отдельную строку.
+Blok konteyneri div | **Konteyner** (bir nechta element uchun o‘rama) `<div>` kartochkaning sarlavhasi va abzatslarini bitta guruhga yig‘adi. Odatda `div` alohida qator egallaydi.
+span
+Блочный div и строчный span | **Блочный элемент** (коробка на отдельной строке) показан оранжевым. Это `<div>`, его фон занимает доступную ширину. | **Строчный элемент** (часть текста в той же строке) показан голубым. Это `<span>`, его фон занимает только ширину слова. Цвет добавлен для наглядности.
+Blok div va satr ichidagi span | **Blok element** (alohida qatordagi quti) to‘q sariq rangda. Bu `<div>`, uning foni mavjud kenglikni egallaydi. | **Satr ichidagi element** (shu qatordagi matn bo‘lagi) havorang. Bu `<span>`, foni faqat so‘z kengligini egallaydi. Ranglar farqni ko‘rsatish uchun berilgan.
+attributes
+Имена class и id | **Класс** (общее имя для нескольких элементов) может повторяться. **Идентификатор** (уникальное имя одного элемента) записывается через `id`. По нему ссылка может найти нужный раздел.
+class va id nomlari | **Klass** (bir necha elementning umumiy nomi) takrorlanishi mumkin. **Identifikator** (bitta elementning yagona nomi) `id` bilan yoziladi. Havola shu nom orqali kerakli bo‘limni topadi.
+lists
+HTML-списки | **HTML-списки** используются для группировки связанных между собой фрагментов информации (например, продуктов или шагов рецепта). | **Маркированный список** (пункты с точками) записывается тегом `<ul>`. **Нумерованный список** (пункты с номерами) записывается тегом `<ol>`. | Оба тега — **контейнеры** (обёртки). Внутри каждый пункт записывается тегом `<li>`. Браузер ставит каждый пункт на новую строку и сам добавляет маркер или номер.
+HTML ro‘yxatlari | **HTML ro‘yxatlari** o‘zaro bog‘liq ma’lumotlarni birga ko‘rsatadi (masalan, mahsulotlar yoki retsept qadamlari). | **Belgili ro‘yxat** (band oldida nuqta) `<ul>` tegi bilan yoziladi. **Raqamlangan ro‘yxat** (band oldida raqam) `<ol>` tegi bilan yoziladi. | Ikkala teg ham **konteyner** (o‘rama). Ichida har bir band `<li>` tegi bilan yoziladi. Brauzer har bandni yangi qatorga qo‘yadi va belgi yoki raqamni o‘zi qo‘shadi.
+unordered
+Маркированный список ul | **Маркированный список** (список с точками) подходит для набора предметов. Оберните пункты в `<ul>`, каждый предмет запишите в отдельном `<li>`. В результате браузер добавит три точки.
+Belgili ro‘yxat ul | **Belgili ro‘yxat** (nuqtali ro‘yxat) buyumlarni sanashga mos. Bandlarni `<ul>` bilan o‘rang va har bir buyumni alohida `<li>` ga yozing. Natijada brauzer uchta nuqta qo‘yadi.
+ordered
+Нумерованный список ol | **Нумерованный список** (список с номерами) подходит для шагов по порядку. В `<ol>` каждый шаг пишется в отдельном `<li>`. Браузер нумерует шаги сам.
+Raqamlangan ro‘yxat ol | **Raqamlangan ro‘yxat** (raqamli bandlar) ketma-ket bajariladigan qadamlarga mos. `<ol>` ichida har qadam alohida `<li>` ga yoziladi. Qadamlarni brauzer o‘zi raqamlaydi.
+start
+Первый номер списка | **Атрибут start** (номер первого пункта) ставится на `<ol>`. Выберите другое число и посмотрите, как поменяются номера всех трёх пунктов.
+Ro‘yxatning birinchi raqami | **start atributi** (birinchi band raqami) `<ol>` ga yoziladi. Boshqa sonni tanlab, uchala band raqami qanday o‘zgarishini ko‘ring.
+nested
+Вложенный список | **Вложенный список** (подпункты одного пункта) пишется внутри его `<li>`, до закрывающего тега. В примере Text и Forms относятся к HTML, а Python — отдельный пункт.
+Ichki ro‘yxat | **Ichki ro‘yxat** (bitta bandning kichik bandlari) uning `<li>` ichida, yopuvchi tegdan oldin yoziladi. Misolda Text va Forms HTML ga tegishli, Python esa alohida band.
+link
+Тег a и адрес href | **Гиперссылка** (переход по клику) создаётся через `<a>`. Между тегами находится видимый текст. В `href` записан адрес перехода. В примере видны слова HTML documentation.
+a tegi va href manzili | **Giperhavola** (bosganda boshqa joyga o‘tish) `<a>` bilan yaratiladi. Teglar orasida ko‘rinadigan matn, `href` ichida manzil turadi. Misolda HTML documentation so‘zlari ko‘rinadi.
+anchor
+Якорь на той же странице | **Якорь** (место, к которому прокручивается страница) задаётся через `id`. `href="#practice"` ведёт к `id="practice"`. Решётка пишется только в ссылке. Нажмите Go to practice.
+Shu sahifadagi yakor | **Yakor** (sahifa siljib boradigan joy) `id` bilan belgilanadi. `href="#practice"` `id="practice"` joyiga olib boradi. Panjara belgisi faqat havolada yoziladi. Go to practice ni bosing.
+contents
+Оглавление со ссылками | **Оглавление** (список разделов для быстрого перехода) строится из `ul`, `li` и `a`. В каждом `li` находится одна ссылка на заголовок с соответствующим `id`.
+Havolali mundarija | **Mundarija** (tez o‘tish uchun bo‘limlar ro‘yxati) `ul`, `li` va `a` bilan tuziladi. Har bir `li` ichida tegishli `id` ga ega sarlavhaga havola bor.
+debug
+Почему якорь не срабатывает | В A ссылка ведёт на `#lesson`, а заголовок имеет `id="lessons"`. В B имена совпадают. При проверке сравните текст после `#` со значением `id`.
+Yakor nima uchun ishlamaydi | A da havola `#lesson` ga boradi, sarlavhada esa `id="lessons"`. B da nomlar bir xil. Tekshirishda `#` dan keyingi matnni `id` qiymati bilan solishtiring.
+number
+Проверьте нумерацию | В `ol` три пункта и `start="5"`. Какой номер будет у последнего пункта?
+Raqamlashni tekshiring | `ol` ichida uchta band bor, `start="5"`. Oxirgi bandning raqami nechchi bo‘ladi?
+summary
+Списки, ссылки и контейнеры | `ul` показывает пункты с точками, `ol` — с номерами, `li` — один пункт. `a` ведёт по адресу из `href`. `div` группирует блоки, `span` отмечает часть строки.
+Ro‘yxat, havola va konteynerlar | `ul` nuqtali, `ol` raqamli bandlarni ko‘rsatadi, `li` bitta band. `a` `href` dagi manzilga olib boradi. `div` bloklarni birlashtiradi, `span` satrning bir qismini ajratadi.
+
+[html-paths]
+folders
+Дерево папок | **Дерево папок** (схема расположения файлов) показывает, что где лежит. В корне проекта находится `index.html`, в папке `pages` — `about.html`, в `images` — `course.svg`. Путь считаем от файла, который сейчас открыт.
+Papkalar daraxti | **Papkalar daraxti** (fayllarning joylashuv sxemasi) qaysi fayl qayerdaligini ko‘rsatadi. Asosiy papkada `index.html`, `pages` ichida `about.html`, `images` ichida `course.svg` bor. Yo‘lni ochiq turgan fayldan hisoblaymiz.
+same
+Путь к файлу в той же папке | **Текущая папка** (папка открытой страницы) обозначается `./`. Для двух файлов в одной папке `./contact.html` и `contact.html` ведут в одно место. Проверьте переход в своей папке проекта.
+Shu papkadagi faylga yo‘l | **Joriy papka** (ochiq sahifa turgan papka) `./` bilan belgilanadi. Fayllar bir papkada bo‘lsa, `./contact.html` va `contact.html` bir joyga olib boradi. O‘tishni loyiha papkangizda sinang.
+child
+Путь в папку внутри проекта | **Вложенная папка** (папка внутри другой) указывается перед именем файла. `pages/about.html` значит «открой папку pages, затем файл about.html». Начинаем от `index.html`.
+Loyiha ichidagi papkaga yo‘l | **Ichki papka** (boshqa papka ichidagi papka) fayl nomidan oldin yoziladi. `pages/about.html` degani «pages papkasini, keyin about.html faylini och». `index.html` dan boshlaymiz.
+parent
+Путь на уровень выше | **Родительская папка** (папка, в которой находится текущая) обозначается `../`. Из `pages/about.html` путь `../images/course.svg` выходит из pages и открывает файл в соседней images.
+Bir pog‘ona yuqoridagi yo‘l | **Yuqori papka** (joriy papkani o‘z ichiga olgan papka) `../` bilan belgilanadi. `pages/about.html` dan `../images/course.svg` yo‘li pages dan chiqib, qo‘shni images ichidagi faylni ochadi.
+absolute
+Полный адрес и относительный путь | **Полный URL** (адрес сайта целиком) начинается с `https://` и включает имя сайта. **Относительный путь** (как дойти от открытого файла) можно записать как `pages/about.html`. Сравните адреса в коде.
+To‘liq manzil va nisbiy yo‘l | **To‘liq URL** (saytning butun manzili) `https://` bilan boshlanadi va sayt nomini oladi. **Nisbiy yo‘l** (ochiq fayldan qanday borish) `pages/about.html` kabi yoziladi. Koddagi manzillarni solishtiring.
+image
+Изображение img | **Изображение** (картинка на странице) добавляется через `<img>`. `src` указывает файл, `alt` коротко описывает картинку. У `img` нет закрывающего тега.
+img tasviri | **Tasvir** (sahifadagi rasm) `<img>` bilan qo‘shiladi. `src` faylni ko‘rsatadi, `alt` rasmni qisqa tasvirlaydi. `img` ning yopuvchi tegi yo‘q.
+image-size
+Ширина изображения | **Ширина width** (сколько места по горизонтали) для `img` указывается числом без `px`, например `width="140"`. Переключите размер и сравните результат.
+Tasvir kengligi | **width kengligi** (yon tomonga qancha joy egallashi) `img` da `px` siz son bilan yoziladi, masalan `width="140"`. O‘lchamni almashtirib natijani solishtiring.
+broken
+Альтернативный текст alt | **Альтернативный текст** (словесная замена картинки) помогает, если изображение не загрузилось. Его также может прочитать экранный диктор (программа, озвучивающая страницу). Сравните рабочую и отсутствующую картинки.
+Muqobil alt matni | **Muqobil matn** (rasm o‘rnidagi so‘zlar) rasm yuklanmasa yordam beradi. Uni ekran o‘quvchisi (sahifani ovoz chiqarib o‘qiydigan dastur) ham o‘qiy oladi. Ishlaydigan va ochilmagan rasmni solishtiring.
+levels
+Посчитайте выходы из папок | Открыт `project/pages/topics/html.html`. Картинка лежит в `project/images`. Сколько раз нужно написать `../`, чтобы вернуться в project?
+Papkalardan chiqishni sanang | `project/pages/topics/html.html` ochiq. Rasm `project/images` ichida. project ga qaytish uchun `../` necha marta yoziladi?
+workshop
+Две страницы и картинка | Создайте `index.html`, `pages/about.html` и папку `images` с картинкой. Сделайте ссылки туда и обратно. Откройте обе страницы у себя и проверьте переходы и картинку.
+Ikkita sahifa va rasm | `index.html`, `pages/about.html` va rasmli `images` papkasini yarating. Borish va qaytish havolalarini yozing. Ikkala sahifani o‘zingizda ochib, o‘tishlar va rasmni tekshiring.
+transfer
+Страница и файл изображения | **Ресурс** (отдельный файл, который нужен странице) может быть картинкой. Браузер сначала получает HTML, затем запрашивает изображение по адресу в `src`. Ошибка в `src` ломает картинку, остальные части страницы могут открыться.
+Sahifa va rasm fayli | **Resurs** (sahifaga kerak bo‘lgan alohida fayl) rasm bo‘lishi mumkin. Brauzer avval HTML ni oladi, keyin `src` manzilidan rasmni so‘raydi. `src` xato bo‘lsa rasm ochilmaydi, sahifaning boshqa qismlari ochilishi mumkin.
+summary
+Три пути, которые стоит помнить | `./` — эта папка, `../` — папка выше, `images/course.svg` — файл внутри images. `src` указывает, где картинка, `alt` описывает, что на ней.
+Esda qoladigan uchta yo‘l | `./` — shu papka, `../` — bir pog‘ona yuqori, `images/course.svg` — images ichidagi fayl. `src` rasm joyini, `alt` undagi narsani bildiradi.
+
+[html-tables]
+data
+HTML-таблицы | **Таблица** (данные в строках и столбцах) нужна, когда значения удобно сравнивать. В примере один столбец называет курс, другой показывает количество часов.
+HTML jadvallari | **Jadval** (qator va ustunlardagi ma’lumot) qiymatlarni solishtirishga qulay. Misolda bir ustun kursni, boshqasi soat sonini ko‘rsatadi.
+cells
+Строки и ячейки | **Строка** (горизонтальный ряд) пишется через `<tr>`. Внутри неё идут **ячейки** (отдельные клетки). `<th>` — клетка-заголовок, `<td>` — клетка с данными.
+Qatorlar va kataklar | **Qator** (yotiq qatordagi ma’lumot) `<tr>` bilan yoziladi. Ichida **kataklar** (alohida bo‘limlar) bo‘ladi. `<th>` — sarlavha katagi, `<td>` — ma’lumot katagi.
+borders
+Границы таблицы | **Граница** (линия вокруг клетки) задаётся в CSS. Чтобы увидеть сетку сейчас, возьмите готовые строки из примера. `border-collapse: collapse` склеивает соседние линии в одну. Свои стили будем писать в CSS.
+Jadval chegaralari | **Chegara** (katak atrofidagi chiziq) CSS da beriladi. To‘rni hozir ko‘rish uchun misoldagi tayyor qatorlardan foydalaning. `border-collapse: collapse` qo‘shni chiziqlarni birlashtiradi. O‘z uslublarimizni CSS da yozamiz.
+caption
+Название таблицы caption | **Caption** (название всей таблицы) пишется сразу внутри `<table>`, перед строками. Найдите название над таблицей в результате.
+Jadval nomi caption | **Caption** (butun jadval nomi) `<table>` ichida, qatorlardan oldin yoziladi. Natijada jadval ustidagi nomni toping.
+groups
+Шапка, данные и итог | **Группы строк** (части одной таблицы) записываются через `thead` для шапки, `tbody` для данных и `tfoot` для итога. В примере число 32 уже вписано в код.
+Sarlavha, ma’lumot va yakun | **Qator guruhlari** (bitta jadval qismlari) sarlavha uchun `thead`, ma’lumot uchun `tbody`, yakun uchun `tfoot` bilan yoziladi. Misoldagi 32 soni kodga oldindan yozilgan.
+scope
+К чему относится заголовок | **Scope** (какие клетки объясняет заголовок) помогает связать `th` с данными. `scope="col"` относится к столбцу под ним. `scope="row"` относится к строке рядом с ним.
+Sarlavha nimaga tegishli | **Scope** (sarlavha qaysi kataklarni izohlashi) `th` ni ma’lumot bilan bog‘laydi. `scope="col"` pastdagi ustunga, `scope="row"` yonidagi qatorga tegishli.
+colspan
+colspan — объединение по горизонтали | **colspan** (одна клетка вместо нескольких рядом) ставится на `td` или `th`. `colspan="2"` занимает два столбца. В примере Week 1 накрывает обе клетки под ним. | Запомните: **col** от column (столбец). Считаем столбцы слева направо. **colspan →**.
+colspan — yonma-yon birlashtirish | **colspan** (yonma-yon bir necha katak o‘rnida bitta katak) `td` yoki `th` ga yoziladi. `colspan="2"` ikkita ustunni egallaydi. Misolda Week 1 pastdagi ikkala katak ustida turadi. | Eslab qoling: **col** — column (ustun). Ustunlarni chapdan o‘ngga sanaymiz. **colspan →**.
+rowspan
+rowspan — объединение по вертикали | **rowspan** (одна клетка вместо нескольких друг под другом) ставится на `td` или `th`. `rowspan="2"` занимает две строки. Под Monday вторую клетку для дня уже не добавляем. | Запомните: **row** означает «строка». Считаем строки сверху вниз. **rowspan ↓**.
+rowspan — ustma-ust birlashtirish | **rowspan** (ustma-ust bir necha katak o‘rnida bitta katak) `td` yoki `th` ga yoziladi. `rowspan="2"` ikkita qatorni egallaydi. Monday tagiga kun uchun yana katak qo‘shilmaydi. | Eslab qoling: **row** — qator. Qatorlarni yuqoridan pastga sanaymiz. **rowspan ↓**.
+span-check
+Сколько столбцов занимает итог | В таблице три столбца. Нужно растянуть одну клетку на всю ширину. Какое число поставить в `colspan`?
+Yakun nechta ustunni oladi | Jadvalda uchta ustun bor. Bitta katak butun kenglikni egallashi kerak. `colspan` ga qaysi son yoziladi?
+debug
+Лишняя клетка после colspan | В A `colspan="2"` уже занял две клетки. Extra добавляет третью, и верхняя строка не совпадает с нижней. В B осталась одна клетка шириной в два столбца.
+colspan dan keyingi ortiqcha katak | A da `colspan="2"` ikki joyni egallagan. Extra uchinchi joyni qo‘shadi, yuqori qator pastdagiga mos kelmaydi. B da ikki ustun kengligidagi bitta katak qolgan.
+workshop
+Таблица расписания | Сделайте таблицу Week 1 с тремя столбцами Day, Topic и Hours. Добавьте четыре занятия и итог часов. Подпись итога занимает два столбца. Для двух занятий одного дня объедините клетку дня через `rowspan`.
+Jadval mashqi | Day, Topic va Hours ustunlari bilan Week 1 jadvalini tuzing. To‘rtta dars va jami soatni yozing. Yakun nomi ikkita ustunni egallasin. Bir kundagi ikki dars uchun kun katagini `rowspan` bilan birlashtiring.
+summary
+Как читать код таблицы | Сначала найдите `table`, затем строки `tr` и их ячейки `th` или `td`. Для объединения запомните две стрелки. `colspan` идёт вправо, `rowspan` — вниз.
+Jadval kodini o‘qish | Avval `table` ni, keyin `tr` qatorlari va ulardagi `th` yoki `td` kataklarini toping. Birlashtirishda ikki yo‘nalishni eslang. `colspan` o‘ngga, `rowspan` pastga.
+
+[html-forms]
+journey
+Что такое HTML-форма | **Форма** (группа полей для ввода) собирает данные посетителя. Например, ученик вводит имя и нажимает кнопку. HTML показывает поля, а сохранение данных выполняет сервер.
+HTML forma nima | **Forma** (ma’lumot kiritish maydonlari guruhi) tashrifchidan ma’lumot oladi. Masalan, o‘quvchi ismini yozib tugmani bosadi. HTML maydonlarni ko‘rsatadi, ma’lumotni server saqlaydi.
+form
+Тег form и его поля | **Тег form** (общая обёртка полей) объединяет `input` (поле ввода) и кнопки. Нажмите Name и введите текст. Кнопка Reset возвращает исходное значение.
+form tegi va maydonlari | **form tegi** (maydonlarning umumiy o‘ramasi) `input` (kiritish maydoni) va tugmalarni birlashtiradi. Name ni bosib matn yozing. Reset boshlang‘ich qiymatni qaytaradi.
+label
+Подпись поля label | **Label** (видимое название поля) связывается с полем, если значение `for` совпадает с его `id`. Нажмите подпись справа, чтобы перейти в поле. **Placeholder** (пример внутри поля) пропадает при вводе.
+Maydon yozuvi label | **Label** (maydonning ko‘rinadigan nomi) `for` qiymati maydon `id` siga mos bo‘lsa ulanadi. O‘ngdagi yozuvni bosib maydonga o‘ting. **Placeholder** (maydon ichidagi misol) yozishni boshlaganda yo‘qoladi.
+names
+Разница между id, name и value | **id** (имя элемента на странице) связывает поле с подписью. **name** (имя данных для сервера) и **value** (значение поля) образуют пару. В примере получается `student=Ali`.
+id, name va value farqi | **id** (sahifadagi element nomi) maydonni yozuvga bog‘laydi. **name** (server uchun ma’lumot nomi) va **value** (maydon qiymati) juftlik bo‘ladi. Misolda `student=Ali` hosil bo‘ladi.
+types
+Тип поля input | **Атрибут type** (какие данные ждёт поле) меняет его поведение. `text` — обычный текст, `email` — почта, `number` — число, `password` — ввод со скрытыми символами. Переключите типы. Для опыта используйте вымышленный пароль.
+input maydoni turi | **type atributi** (maydon qanday ma’lumot kutishi) uning ishlashini o‘zgartiradi. `text` — oddiy matn, `email` — pochta, `number` — son, `password` — belgisi yashiriladigan yozuv. Turlarni almashtiring. Sinov uchun o‘ylab topilgan parol yozing.
+validation
+Проверка ввода в браузере | **Валидация** (проверка, подходят ли введённые данные) использует `required` для обязательного поля, `min` и `max` для границ числа. `email` проверяет формат адреса. Попробуйте неверные значения в своём HTML-файле. Сервер проверяет их отдельно.
+Brauzerda kiritishni tekshirish | **Validatsiya** (kiritilgan ma’lumot mosligini tekshirish) majburiy maydon uchun `required`, son chegaralari uchun `min` va `max` dan foydalanadi. `email` manzil shaklini tekshiradi. Noto‘g‘ri qiymatlarni o‘z HTML faylingizda sinang. Server ularni alohida tekshiradi.
+buttons
+Кнопки submit, reset и button | **submit** (отправить форму), **reset** (вернуть исходные значения) и **button** (обычная кнопка для будущего действия) задаются через `type`. Измените имя и нажмите Reset.
+submit, reset va button tugmalari | **submit** (formani yuborish), **reset** (boshlang‘ich qiymatlarni qaytarish) va **button** (keyin amal beriladigan oddiy tugma) `type` da yoziladi. Ismni o‘zgartirib Reset ni bosing.
+summary
+Проверка простой формы | Нажатие на подпись переводит курсор в нужное поле. У поля есть `name`, подходящий `type` и ограничения по условию. Reset возвращает начальные значения.
+Oddiy formani tekshirish | Yozuv bosilganda kursor kerakli maydonga o‘tadi. Maydonda `name`, mos `type` va shartga mos chegaralar bor. Reset boshlang‘ich qiymatlarni qaytaradi.
+
+[html-form-choices]
+choices
+Флажки и радиокнопки | **Флажок checkbox** (отдельное «да» или «нет») можно отметить независимо. **Радиокнопки radio** (один ответ из группы) имеют общий `name`. Переключите RU и UZ, затем отметьте Send notes.
+Belgilash kataklari va radio tugmalar | **Checkbox** (alohida «ha» yoki «yo‘q») mustaqil belgilanadi. **Radio tugmalar** (guruhdan bitta javob) uchun `name` bir xil bo‘ladi. RU va UZ ni almashtirib, keyin Send notes ni belgilang.
+select
+Выпадающий список select | **Select** (поле со списком вариантов) содержит теги `option`. Пользователь видит текст Python, сервер получает его `value`, например `python`. `selected` отмечает начальный вариант.
+Ochiladigan select ro‘yxati | **Select** (variantlar ro‘yxati ochiladigan maydon) ichida `option` teglari bor. Odam Python matnini ko‘radi, server `value` qiymatini, masalan `python` ni oladi. `selected` boshlang‘ich variantni belgilaydi.
+textarea
+Многострочное поле и режимы ввода | **Textarea** (поле для нескольких строк) подходит для комментария. Начальный текст пишется между тегами. **Readonly** (только чтение) оставляет значение для отправки. **Disabled** (поле отключено) исключает его из отправки.
+Ko‘p qatorli maydon va kiritish holatlari | **Textarea** (bir necha qatorlik maydon) izoh uchun mos. Boshlang‘ich matn teglar orasida yoziladi. **Readonly** (faqat o‘qish) qiymatni yuborishga qoldiradi. **Disabled** (maydon o‘chirilgan) qiymatni yuborishdan chiqaradi.
+group
+Группа полей fieldset | **Fieldset** (рамка вокруг связанных полей) собирает поля одной темы. **Legend** (название группы) подписывает рамку. У каждого варианта остаётся свой `label`.
+fieldset maydonlar guruhi | **Fieldset** (bog‘liq maydonlar atrofidagi ramka) bitta mavzudagi maydonlarni yig‘adi. **Legend** (guruh nomi) ramkaga yozuv beradi. Har variantning o‘z `label` i qoladi.
+form
+Адрес и способ отправки формы | **Action** (куда отправить) указывает адрес на сервере. **Method** (как отправить) задаёт способ запроса. При GET поля добавляются в адрес, например для поиска. При POST данные идут в теле запроса (отдельной части сообщения), например для заявки. Предпросмотр показывает поля без отправки.
+Formani yuborish manzili va usuli | **Action** (qayerga yuborish) serverdagi manzilni ko‘rsatadi. **Method** (qanday yuborish) so‘rov usulini belgilaydi. GET da maydonlar manzilga qo‘shiladi, masalan qidiruvda. POST da ma’lumot so‘rov tanasiga (xabarning alohida qismiga) yoziladi, masalan arizada. Namuna maydonlarni yubormasdan ko‘rsatadi.
+upload
+Поле файла и скрытое поле | **File** (выбрать файл на устройстве) задаётся через `type="file"`. Для отправки файла серверу форма использует POST и `enctype="multipart/form-data"` (формат для передачи файла вместе с полями). **Hidden** (поле без видимой строки) отправляет своё значение вместе с формой.
+Fayl tanlash va yashirin maydon | **File** (qurilmadan fayl tanlash) `type="file"` orqali beriladi. Fayl serverga POST va `enctype="multipart/form-data"` (faylni maydonlar bilan uzatish shakli) orqali yuboriladi. **Hidden** (ekranda ko‘rinmaydigan maydon) qiymatini forma bilan birga yuboradi.
+successful-fields
+Какие поля уйдут с формой | В форме три поля с именами. `a` — обычное поле, `b` — только чтение, `c` — отключённое. Сколько значений попадёт в отправку?
+Qaysi maydonlar forma bilan ketadi | Formada nomi bor uchta maydon mavjud. `a` — oddiy maydon, `b` — faqat o‘qish, `c` — o‘chirilgan. Nechta qiymat yuboriladi?
+workshop
+Заявка на курс | Соберите поля для имени, почты, курса, языка, согласия и комментария. Добавьте подписи, `name` и две кнопки. Заполните форму и выпишите пары `name=value`, которые получит сервер.
+Kursga ariza | Ism, pochta, kurs, til, rozilik va izoh maydonlarini tuzing. Yozuvlar, `name` va ikkita tugma qo‘shing. Formani to‘ldirib, server oladigan `name=value` juftlarini yozing.
+summary
+Как выбрать поле | Один вариант из группы — `radio`, независимый выбор — `checkbox`, список вариантов — `select`, длинный текст — `textarea`. Перед отправкой проверьте, что у нужных полей есть `name`.
+Maydonni qanday tanlash | Guruhdan bitta javob — `radio`, mustaqil tanlov — `checkbox`, variantlar ro‘yxati — `select`, uzun matn — `textarea`. Yuborishdan oldin kerakli maydonlarda `name` borligini tekshiring.
+
+[html-00-digital-world]
+welcome
+Компьютер, интернет и первая страница | На примере книжного магазина посмотрим, как браузер получает страницу. В конце создадим свой HTML-файл и откроем его в браузере. Нажмите на схему страницы.
+Kompyuter, internet va birinchi sahifa | Kitob do‘koni misolida brauzer sahifani qanday olishini ko‘ramiz. Oxirida HTML fayl yaratib, uni brauzerda ochamiz. Sahifa sxemasini bosing.
+everyday
+Что делает браузер | **Браузер** (программа для просмотра сайтов) получает данные и показывает страницу. Chrome, Safari, Firefox и Edge — браузеры. Найдите вкладку и адресную строку.
+Brauzer nima qiladi | **Brauzer** (saytlarni ko‘rish dasturi) ma’lumot olib, sahifani ko‘rsatadi. Chrome, Safari, Firefox va Edge — brauzerlar. Varaq va manzil satrini toping.
+computer
+Ввод, обработка и результат | **Ввод** (данные от клавиатуры, мыши или экрана) поступает в компьютер. **Процессор** (деталь, которая выполняет команды) обрабатывает данные. **Вывод** (видимый или слышимый результат) можно увидеть на экране. Пройдите по шагам на схеме.
+Kiritish, ishlov berish va natija | **Kiritish** (klaviatura, sichqoncha yoki ekrandan kelgan ma’lumot) kompyuterga boradi. **Protsessor** (buyruqlarni bajaradigan qism) ma’lumotga ishlov beradi. **Chiqarish** (ko‘rinadigan yoki eshitiladigan natija) ekranda ko‘rinishi mumkin. Sxema bo‘ylab qadamlarni bajaring.
+instructions
+Команды и порядок выполнения | **Программа** (команды для компьютера) задаёт действия и их порядок. В примере сначала положите книгу в коробку, затем закройте коробку. Попробуйте другой порядок.
+Buyruqlar va bajarish tartibi | **Dastur** (kompyuter uchun buyruqlar) amallar va ularning tartibini belgilaydi. Misolda avval kitobni qutiga soling, keyin qutini yoping. Boshqa tartibni sinab ko‘ring.
+memory
+Оперативная память и хранение файлов | **Оперативная память RAM** (место для данных открытых программ) нужна во время работы. **Накопитель SSD** (место для сохранённых файлов) хранит файлы после выключения. На схеме напишите текст, сохраните его и перезапустите.
+Tezkor xotira va fayllarni saqlash | **RAM tezkor xotira** (ochiq dasturlar ma’lumotlari uchun joy) ish vaqtida kerak. **SSD xotirasi** (saqlangan fayllar uchun joy) kompyuter o‘chganda ham fayllarni saqlaydi. Sxemada matn yozing, saqlang va qayta ishga tushiring.
+bits
+Что такое бит | **Бит** (одно двоичное значение) равен 0 или 1. Из нескольких битов можно записывать числа. Переключите три значения и сравните сумму.
+Bit nima | **Bit** (bitta ikkilik qiymat) 0 yoki 1 bo‘ladi. Bir nechta bit yordamida son yozish mumkin. Uch qiymatni almashtirib yig‘indini solishtiring.
+internet
+Как устроен интернет | **Интернет** (соединённые сети устройств) передаёт данные между компьютерами. На схеме проверьте, найдётся ли другой путь, если одна связь пропадёт.
+Internet qanday tuzilgan | **Internet** (bir-biriga ulangan qurilma tarmoqlari) kompyuterlar orasida ma’lumot uzatadi. Sxemada bitta aloqa uzilsa boshqa yo‘l topilishini tekshiring.
+packets
+Пакеты данных | **Пакет** (часть данных, отправленная по сети) переносит часть сообщения. Получатель собирает данные в нужном порядке. Соберите три части на схеме.
+Ma’lumot paketlari | **Paket** (tarmoq orqali yuboriladigan ma’lumot bo‘lagi) xabarning bir qismini olib boradi. Qabul qiluvchi qismlarni kerakli tartibda yig‘adi. Sxemada uch bo‘lakni yig‘ing.
+web-browser
+Сайт, браузер и сервер | **Сайт** (набор связанных страниц) открывается в **браузере** (программе для просмотра). **Сервер** (программа или компьютер, который отвечает на запрос) отдаёт нужные данные. Выберите эти части на схеме.
+Sayt, brauzer va server | **Sayt** (bog‘langan sahifalar to‘plami) **brauzerda** (ko‘rish dasturida) ochiladi. **Server** (so‘rovga javob beradigan dastur yoki kompyuter) kerakli ma’lumotni beradi. Sxemada shu qismlarni tanlang.
+address-search
+Адрес сайта и поиск | **Адрес** (куда именно перейти) открывает страницу напрямую. **Поисковый запрос** (слова для поиска) показывает варианты. Введите адрес или название и сравните результаты.
+Sayt manzili va qidiruv | **Manzil** (aniq qayerga borish) sahifani bevosita ochadi. **Qidiruv so‘rovi** (qidiriladigan so‘zlar) variantlarni chiqaradi. Manzil yoki nom yozib natijani solishtiring.
+url
+Части веб-адреса | **URL** (адрес страницы или файла) включает способ связи, имя сайта и путь. В адресе из примера `https` — способ связи, имя сайта стоит перед первым `/` пути.
+Veb-manzil qismlari | **URL** (sahifa yoki fayl manzili) aloqa usuli, sayt nomi va yo‘ldan iborat. Misolda `https` aloqa usuli, sayt nomi yo‘lning birinchi `/` belgisidan oldin turadi.
+dns
+Как браузер находит адрес сервера | **DNS** (справочник имён сайтов) помогает узнать числовой IP-адрес по имени сайта. Выберите имя и посмотрите, какой адрес показывает схема.
+Brauzer server manzilini qanday topadi | **DNS** (sayt nomlari ma’lumotnomasi) sayt nomidan sonli IP manzilni topishga yordam beradi. Nomni tanlab, sxema qaysi manzilni ko‘rsatishini ko‘ring.
+request-trip
+Запрос и ответ браузера | **Запрос** (просьба браузера о странице) уходит серверу. **Ответ** (данные, которые сервер прислал) может содержать HTML. Запустите схему и проследите путь в обе стороны.
+Brauzer so‘rovi va javob | **So‘rov** (brauzerning sahifa so‘rashi) serverga boradi. **Javob** (server yuborgan ma’lumot) HTML ni o‘z ichiga olishi mumkin. Sxemani ishga tushirib ikki yo‘nalishni kuzating.
+protocol
+Что такое протокол | **Протокол** (общие правила обмена) описывает, как передавать и читать сообщения. **HTTP** задаёт правила веб-запросов и ответов. На схеме сравните согласованный и несовместимый формат.
+Protokol nima | **Protokol** (almashishning umumiy qoidalari) xabar qanday yuborilishi va o‘qilishini belgilaydi. **HTTP** veb-so‘rov va javoblar qoidalarini beradi. Sxemada mos va mos kelmaydigan shaklni solishtiring.
+https
+Защищённое соединение HTTPS | **HTTPS** (HTTP через защищённое соединение) шифрует данные в пути. Шифрование делает передаваемый текст нечитаемым для постороннего наблюдателя. Переключите режим в демонстрации.
+HTTPS himoyalangan ulanishi | **HTTPS** (himoyalangan ulanish orqali HTTP) yo‘ldagi ma’lumotni shifrlaydi. Shifrlash yuborilgan matnni begona kuzatuvchi uchun o‘qib bo‘lmaydigan qiladi. Namoyishda rejimni almashtiring.
+connection
+Почему сайт может не открыться | **Сетевое соединение** (доступ устройства к сети) нужно, чтобы запрос дошёл до сайта. **Доступность сервера** (может ли он ответить) проверяется отдельно. Выключите по очереди сеть и сервер на схеме.
+Sayt nega ochilmasligi mumkin | **Tarmoq ulanishi** (qurilmaning tarmoqqa kirishi) so‘rov saytga yetishi uchun kerak. **Serverning mavjudligi** (u javob bera olishi) alohida tekshiriladi. Sxemada tarmoq va serverni navbat bilan o‘chiring.
+layers
+Из чего состоит веб-страница | **HTML** (что на странице), **CSS** (как это выглядит) и **JavaScript** (что происходит при действии) отвечают за разные части работы. Переключите их на примере страницы.
+Veb-sahifa nimadan iborat | **HTML** (sahifada nima bor), **CSS** (u qanday ko‘rinadi) va **JavaScript** (amal bajarilganda nima yuz beradi) turli vazifani bajaradi. Misolda ularni almashtiring.
+html
+HTML задаёт структуру | **Разметка HTML** (метки для частей страницы) показывает, где заголовок, абзац или ссылка. В примере название книги — заголовок, пояснение о книге — абзац.
+HTML tuzilmani belgilaydi | **HTML belgilash** (sahifa qismlarining belgilari) sarlavha, abzats yoki havola joyini ko‘rsatadi. Misolda kitob nomi sarlavha, kitob haqidagi izoh esa abzats.
+css
+CSS задаёт внешний вид | **CSS** (правила оформления страницы) меняет цвет, размер и расположение. Включите оформление и проверьте, что текст книги остался прежним.
+CSS tashqi ko‘rinishni belgilaydi | **CSS** (sahifani bezash qoidalari) rang, o‘lcham va joylashuvni o‘zgartiradi. Bezakni yoqing va kitob matni o‘sha-o‘sha qolganini tekshiring.
+javascript
+JavaScript добавляет действия | **JavaScript** (язык для действий на странице) может обновить счётчик после нажатия. Нажмите кнопку в примере и посмотрите на число.
+JavaScript amallar qo‘shadi | **JavaScript** (sahifadagi amallar tili) tugma bosilganda hisoblagichni yangilashi mumkin. Misoldagi tugmani bosib songa qarang.
+backend
+Что делает backend | **Backend** (часть сайта, которая работает на сервере) проверяет запрос и решает, что сделать. В примере он проверяет, есть ли книга в наличии.
+Backend nima qiladi | **Backend** (saytning serverda ishlaydigan qismi) so‘rovni tekshiradi va amalni tanlaydi. Misolda kitob bor-yo‘qligini tekshiradi.
+database
+Зачем нужна база данных | **База данных** (место для упорядоченных записей) хранит книги, цены и остатки. Измените запись на схеме и посмотрите, какое значение теперь получит магазин.
+Ma’lumotlar bazasi nega kerak | **Ma’lumotlar bazasi** (tartiblangan yozuvlar joyi) kitob, narx va qolgan miqdorni saqlaydi. Sxemadagi yozuvni o‘zgartirib, do‘kon endi qaysi qiymatni olishini ko‘ring.
+route
+Порядок изучения курса | Сначала сделаем страницы с HTML и CSS. Затем напишем программы на Python и перейдём к серверной части сайта на Django.
+Kursni o‘rganish tartibi | Avval HTML va CSS bilan sahifa tuzamiz. Keyin Python da dastur yozamiz va Django bilan saytning server qismiga o‘tamiz.
+editor
+Редактор кода | **Редактор кода** (программа для создания и изменения файлов) показывает подсказки и выделяет теги цветом. На занятиях будем использовать VS Code.
+Kod muharriri | **Kod muharriri** (fayl yaratish va o‘zgartirish dasturi) takliflar beradi va teglarni rang bilan ajratadi. Darslarda VS Code ishlatamiz.
+install
+Установка VS Code | Выберите свою систему на схеме. В Windows скачайте установщик, запустите его и откройте VS Code. В macOS откройте скачанный образ, перенесите VS Code в Applications и запустите его.
+VS Code ni o‘rnatish | Sxemada tizimingizni tanlang. Windows da o‘rnatuvchini yuklab, ishga tushiring va VS Code ni oching. macOS da yuklangan faylni ochib, VS Code ni Applications ga ko‘chiring va ishga tushiring.
+first-file
+Как открыть первый HTML-файл | Создайте папку `first-site`, внутри неё — файл `index.html`. Вставьте код со следующего экрана, сохраните Ctrl+S или Cmd+S и откройте файл в браузере. После правок снова сохраните и обновите вкладку.
+Birinchi HTML faylni ochish | `first-site` papkasini, ichida `index.html` faylini yarating. Keyingi ekrandagi kodni qo‘yib Ctrl+S yoki Cmd+S bilan saqlang va brauzerda oching. O‘zgartirgach yana saqlab, varaqni yangilang.
+first-page
+Редактор и результат | Измените Hello! и I made this page. в коде. Нажмите «Показать страницу» и сравните результат. Скачайте файл и откройте его в браузере, чтобы сохранить свою работу.
+Muharrir va natija | Koddagi Hello! va I made this page. matnlarini o‘zgartiring. «Sahifani ko‘rsatish»ni bosib natijani solishtiring. Ishni saqlash uchun faylni yuklab, brauzerda oching.
+remember
+Вопросы для самопроверки | Кто запрашивает страницу? Кто отвечает? Что сделать после изменения HTML-файла? Выберите ответы в карточках и прочитайте пояснения.
+O‘zini tekshirish savollari | Sahifani kim so‘raydi? Kim javob beradi? HTML fayl o‘zgargach nima qilish kerak? Kartalardan javob tanlab izohni o‘qing.
+next
+Что делать после знакомства | Сохраните свой `index.html` и покажите, какой текст вы изменили. В первом уроке разберём теги, заголовки и ссылки. Знакомство можно открыть снова без аккаунта.
+Tanishuvdan keyin nima qilish kerak | `index.html` faylingizni saqlang va qaysi matnni o‘zgartirganingizni ko‘rsating. Birinchi darsda teglar, sarlavhalar va havolalarni ko‘ramiz. Tanishuvni hisobsiz qayta ochish mumkin.
