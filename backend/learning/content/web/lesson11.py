@@ -1,37 +1,119 @@
-from .common import lesson,screen,lab,check
-BOX='<div class="frame"><div class="demo">Course card</div></div>'
-BASE='.frame { background: #f4eee5; padding: 16px; }\n.demo { background: #e8dbff; color: #25324a; border: 4px solid #654296; width: 180px; }'
-LESSON=lesson(11,'css-box-model','Размеры и блочная модель','O‘lchamlar va blok modeli',
- 'Разберите content, padding, border и margin; рассчитайте размер карточки и сделайте её устойчивой к длинному тексту.',
- 'content, padding, border va marginni ajrating; karta o‘lchamini hisoblab, uzun matnga chidamli qiling.',
- 'Селекторы, единицы измерения и типографика.','Selektorlar, o‘lchov birliklari va tipografiya.',
- 'Различать внешние и внутренние отступы, применять border-box/max-width и избегать обрезанного содержимого.',
- 'Tashqi va ichki oraliqni ajratish, border-box/max-width ishlatish va mazmun kesilishini oldini olish.',[
- screen('layers','concept','У блока несколько слоёв\nВ центре находится content — текст или изображение. Padding создаёт пространство до границы, border рисует границу, margin отделяет блок снаружи. Фон обычно закрашивает content и padding, но не margin.\nНарисуйте эти слои вокруг короткой надписи. Сегодня объясним, почему блок с width: 180px может оказаться шире 180px.',
- 'Blok bir nechta qatlamli\nMarkazda matn yoki rasm — content bor. Padding chegaragacha joy, border chegara, margin tashqaridagi oraliqdir. Fon odatda content va paddingni bo‘yaydi, marginni emas.\nQisqa yozuv atrofida qatlamlarni chizing. Bugun width: 180pxli blok nega 180pxdan keng bo‘lishini tushuntiramiz.'),
- lab('padding','Padding находится внутри границы\nПереключайте 0px, 12px и 24px. Текст отдаляется от рамки, фон заполняет добавленное пространство. При content-box общая ширина растёт.\nНайдите в результате границу и цветную область. Внешний фон родителя не является padding самой карточки.',
- 'Padding chegara ichida\n0px, 12px va 24pxni almashtiring. Matn chegaradan uzoqlashadi, fon qo‘shilgan joyni to‘ldiradi. content-boxda umumiy kenglik oshadi.\nNatijada chegara va rangli sohani toping. Ota tashqi foni kartaning o‘z paddingi emas.',BOX,BASE,property='padding',values=('0px','12px','24px')),
- lab('margin','Margin находится снаружи\nТеперь ширина и padding карточки постоянны, меняется margin. Он отодвигает блок от соседей или края родителя. Собственный фон карточки не закрашивает margin.\nВ обычном потоке вертикальные margin некоторых блоков могут схлопываться: два отступа не всегда складываются. Не рассчитывайте сетку карточек на случайном сложении margin.',
- 'Margin tashqarida\nEndi karta kengligi va paddingi doimiy, margin o‘zgaradi. U blokni qo‘shni yoki ota chetidan uzoqlashtiradi. Karta foni marginni bo‘yamaydi.\nOddiy oqimda ayrim vertikal marginlar birlashadi: ikki oraliq har doim qo‘shilmaydi. Kartalar tarmog‘ini tasodifiy margin yig‘indisiga qurmaymiz.',BOX,BASE+'\n.demo { padding: 12px; }',property='margin',values=('0px','12px','24px')),
- screen('shorthand','code','Сокращённая запись идёт по часовой стрелке\nЧетыре значения: верх, право, низ, лево. Два значения: вертикаль и горизонталь. Одно — все стороны. Для трёх: верх, горизонталь, низ.\nВ примере padding: 12px 24px означает 12 сверху/снизу и 24 слева/справа. Проговорите значения до запуска.',
- 'Qisqartma soat yo‘nalishida\nTo‘rt qiymat: tepa, o‘ng, past, chap. Ikki qiymat: vertikal va gorizontal. Bitta — hamma tomon. Uchta: tepa, gorizontal, past.\nNamunada padding: 12px 24px tepada/pastda 12, chapda/o‘ngda 24 degani. Ishlatishdan avval qiymatlarni ayting.',BOX,BASE+'\n.demo { padding: 12px 24px; margin: 8px 0; }'),
- screen('border','code','Граница требует стиля\nborder: 2px solid #654296 задаёт толщину, стиль и цвет. Без видимого border-style граница может не появиться. Можно менять отдельную сторону, например border-bottom.\nТот же CSS подходит таблицам: table { border-collapse: collapse; } и th, td { border: 1px solid; }. Устаревший HTML-атрибут border для новых страниц не нужен.',
- 'Chegaraga uslub kerak\nborder: 2px solid #654296 qalinlik, uslub va rang beradi. Ko‘rinadigan border-stylesiz chegara chiqmasligi mumkin. border-bottom kabi alohida tomonni o‘zgartirish mumkin.\nShu CSS jadvalga ham mos: table { border-collapse: collapse; } va th, td { border: 1px solid; }. Yangi sahifada eskirgan HTML border atributi kerak emas.',
- '<table><tr><th>Course</th><th>Hours</th></tr><tr><td>HTML</td><td>12</td></tr></table>','table { border-collapse: collapse; }\nth, td { border: 1px solid #654296; padding: 10px; }'),
- screen('sizing','comparison','Что именно означает width?\nПри content-box width задаёт только content. Padding и border добавляются снаружи. При border-box width включает content, padding и border; margin в него не входит.\nСравните две карточки с width: 220px, padding: 20px и border: 4px. Первая занимает 268px по границе, вторая — 220px.',
- 'width aynan nimani bildiradi?\ncontent-boxda width faqat contentni beradi. Padding va border tashqaridan qo‘shiladi. border-boxda width content, padding va borderni o‘z ichiga oladi; margin kirmaydi.\nwidth: 220px, padding: 20px va border: 4pxli ikki kartani solishtiring. Birinchisi chegara bo‘yicha 268px, ikkinchisi 220px egallaydi.',
- '<div class="demo">content-box</div>','.demo { width: 220px; padding: 20px; border: 4px solid #654296; box-sizing: content-box; background: #e8dbff; }',other_html='<div class="demo">border-box</div>',other_css='.demo { width: 220px; padding: 20px; border: 4px solid #654296; box-sizing: border-box; background: #e8dbff; }'),
- screen('fluid','code','width и max-width работают вместе\nwidth: 100% использует доступную ширину родителя. max-width: 500px ограничивает рост на широком экране. border-box помогает включить padding в этот предел. margin-inline: auto распределяет свободное место по бокам.\nЭто основа устойчивой колонки. На узком экране она сужается, на широком не растягивается бесконечно.',
- 'width va max-width birga ishlaydi\nwidth: 100% ota kengligidan foydalanadi. max-width: 500px keng ekranda o‘sishni cheklaydi. border-box paddingni shu chegaraga kiritadi. margin-inline: auto bo‘sh joyni ikki yonga taqsimlaydi.\nBu barqaror ustun asosi. Tor ekranda kichrayadi, keng ekranda cheksiz cho‘zilmaydi.',
- '<div class="demo"><h2>Course</h2><p>A readable centered card.</p></div>','.demo { box-sizing: border-box; width: 100%; max-width: 500px; margin-inline: auto; padding: 24px; border: 2px solid #654296; }'),
- screen('height','comparison','Высота должна учитывать содержимое\nФиксированная height удобна не всегда. Длинный текст может выйти за границу. min-height задаёт минимум, сохраняя возможность роста. Процентная высота требует определённой высоты содержащего блока.\nВ A специально слишком малая height: это диагностический пример. В B блок растёт вместе с текстом. Не скрывайте потерю текста через overflow: hidden.',
- 'Balandlik mazmunni hisobga olsin\nQatʼiy height har doim qulay emas. Uzun matn chegaradan chiqishi mumkin. min-height eng kichik balandlikni berib, o‘sishga ruxsat beradi. Foizli balandlikka aniq balandlikli konteyner kerak.\nAda height ataylab juda kichik: bu xatoni ko‘rish namunasi. Bda blok matn bilan o‘sadi. Matn yo‘qolishini overflow: hidden bilan yashirmang.',
- '<div class="demo">A longer description needs enough room to wrap onto several lines without overlapping the next section.</div>','.demo { width: 180px; height: 35px; border: 2px solid #b42318; }',other_html='<div class="demo">A longer description needs enough room to wrap onto several lines without overlapping the next section.</div>',other_css='.demo { width: 180px; min-height: 35px; border: 2px solid #175c42; }'),
- lab('radius','Скругление меняет форму, не смысл\nВыберите border-radius. Умеренный радиус помогает сохранить общий стиль карточек. Он не заменяет отступы и не исправляет переполнение текста.\nБольшие значения округляют углы сильнее. Для круга нужны также равные ширина и высота.',
- 'Yumaloqlik shaklni o‘zgartiradi, maʼnoni emas\nborder-radiusni tanlang. Meʼyoriy radius kartalar uslubini birlashtiradi. U chekinish yoki matn sig‘ishini tuzatmaydi.\nKatta qiymat burchakni kuchliroq yumaloqlaydi. Doira uchun kenglik va balandlik ham teng bo‘lishi kerak.',BOX,BASE+'\n.demo { padding: 20px; }',property='border-radius',values=('0px','12px','28px')),
- check('width-math','Посчитайте внешнюю ширину\ncontent-box: width 200px, padding 10px с каждой стороны, border 2px с каждой стороны. Margin нет. Какова ширина по внешней границе?',
- 'Tashqi kenglikni hisoblang\ncontent-box: width 200px, har yonda padding 10px, har yonda border 2px. Margin yo‘q. Chegara bo‘yicha kenglik nechchi?',224,'200 + 10 + 10 + 2 + 2.','200 + 10 + 10 + 2 + 2.'),
- screen('workshop','explanation','Практика: одна карточка, разный контент\nЗа 30 минут оформите карточку курса с border-box, width: 100%, max-width, padding, border и умеренным radius. Создайте короткую и длинную версии описания.\nПроверьте обе при ширине браузера около 360px и 1200px. Нет потери текста и горизонтальной прокрутки. Объясните, какие размеры фиксированы, какие зависят от родителя и почему не задана фиксированная высота.',
- 'Mashq: bir karta, turli mazmun\n30 daqiqada border-box, width: 100%, max-width, padding, border va meʼyoriy radiusli kurs kartasi yarating. Qisqa va uzun tavsif variantini qiling.\nIkkalasini taxminan 360px va 1200px oynada tekshiring. Matn yo‘qolmasin, gorizontal aylantirish bo‘lmasin. Qaysi o‘lcham qatʼiy, qaysi biri otaga bog‘liqligi va nega qatʼiy balandlik yo‘qligini tushuntiring.'),
- screen('summary','summary','Считайте слои, а не угадывайте\nContent окружён padding и border, margin находится снаружи. border-box включает внутренние слои в width. max-width ограничивает рост, min-height сохраняет место без обрезания длинного текста.\nБез подсказки рассчитайте ширину своей карточки. Следующий урок — поведение блоков, переполнение и состояния интерфейса.',
- 'Taxmin emas, qatlamlarni hisoblang\nContentni padding va border o‘raydi, margin tashqarida. border-box ichki qatlamlarni widthga kiritadi. max-width o‘sishni cheklaydi, min-height uzun matnni kesmasdan joy beradi.\nMaslahatsiz kartangiz kengligini hisoblang. Keyingi dars — blok xatti-harakati, sig‘maslik va interfeys holatlari.')])
+"""CSS 05 · Sizes, spacing, borders — rewritten 2026-11-14 in the owner's style (slides css-03, css-04).
+
+Adds margin: 0 auto, one-side borders and box-shadow (owner request).
+"""
+from .common import lesson, screen, lab, check
+
+CARD = '<div class="card">Course card</div>'
+BASE = '.card { background-color: #e8dbff; color: #25324a; border: 4px solid #654296; }'
+
+LESSON = lesson(11, 'css-box-model', 'Размеры, отступы и рамки', 'O‘lchamlar, oraliqlar va ramkalar',
+ 'Зададим блоку ширину и высоту, внутренний и внешний отступ, рамку, скругление и тень, поставим блок по центру.',
+ 'Blokka kenglik va balandlik, ichki va tashqi oraliq, ramka, yumaloqlash va soya beramiz, blokni markazga qo‘yamiz.',
+ 'Селекторы, цвета, шрифты.', 'Selektorlar, ranglar, shriftlar.',
+ 'Применять width, height, max-width, padding, margin, margin: 0 auto, border и border-top/…, border-radius, box-shadow, box-sizing: border-box.',
+ 'width, height, max-width, padding, margin, margin: 0 auto, border va border-top/…, border-radius, box-shadow, box-sizing: border-box ni qo‘llash.', [
+ screen('layers', 'concept',
+  'Из чего состоит блок\n'
+  'У каждого блока четыре слоя, как у коробки: **content** (содержимое), **padding** (внутренний отступ — поролон внутри коробки), **border** (рамка — стенки коробки) и **margin** (внешний отступ — расстояние до соседних коробок).\n'
+  'Запомните: padding — внутри рамки, margin — снаружи.',
+  'Blok nimalardan iborat\n'
+  'Har bir blokda quti kabi to‘rt qatlam bor: **content** (mazmun), **padding** (ichki oraliq — quti ichidagi yumshoq qatlam), **border** (ramka — quti devorlari) va **margin** (tashqi oraliq — qo‘shni qutilargacha masofa).\n'
+  'Eslab qoling: padding — ramka ichida, margin — tashqarida.',
+  '<div class="card">One</div>\n<div class="card">Two</div>', '.card { padding: 20px; margin: 16px; border: 4px solid #654296; background-color: #e8dbff; }'),
+ screen('size', 'code',
+  'width и height — ширина и высота\n'
+  '**width** (ширина) и **height** (высота) задают размер блока: в пикселях `200px` или в процентах `50%` от родителя.\n'
+  'Высоту блокам с текстом лучше **не задавать**: если текста станет больше, он вылезет за край. Пусть высота считается сама (`height: auto` — так по умолчанию).',
+  'width va height — kenglik va balandlik\n'
+  '**width** (kenglik) va **height** (balandlik) blok o‘lchamini beradi: piksellarda `200px` yoki ota-blokdan foizda `50%`.\n'
+  'Matnli bloklarga balandlik **bermagan** maʼqul: matn ko‘paysa, chetdan chiqib ketadi. Balandlik o‘zi hisoblansin (`height: auto` — sukut bo‘yicha shunday).',
+  '<div class="a">width: 200px</div>\n<div class="b">width: 50%</div>', '.a, .b { background-color: #e8dbff; padding: 8px; margin-bottom: 8px; }\n.a { width: 200px; }\n.b { width: 50%; }'),
+ lab('padding',
+  'padding — внутренний отступ\n'
+  '**padding** (поля внутри) отодвигает текст от рамки. Фон закрашивает и padding.\n'
+  'Переключайте значения: текст отходит от рамки, а сама коробка становится больше.',
+  'padding — ichki oraliq\n'
+  '**padding** (ichki chegara) matnni ramkadan uzoqlashtiradi. Fon paddingni ham bo‘yaydi.\n'
+  'Qiymatlarni almashtiring: matn ramkadan uzoqlashadi, quti esa kattalashadi.',
+  CARD, BASE, property='padding', values=('0px', '12px', '24px', '40px'), selector='.card'),
+ lab('margin',
+  'margin — внешний отступ\n'
+  '**margin** (поля снаружи) отодвигает блок от соседей и краёв. Margin всегда **прозрачный** — фон его не закрашивает.\n'
+  'Переключайте значения и смотрите на расстояние между двумя карточками.',
+  'margin — tashqi oraliq\n'
+  '**margin** (tashqi chegara) blokni qo‘shnilardan va chetlardan uzoqlashtiradi. Margin doim **shaffof** — fon uni bo‘yamaydi.\n'
+  'Qiymatlarni almashtiring va ikki karta orasidagi masofaga qarang.',
+  '<div class="card">One</div>\n<div class="card">Two</div>', BASE + '\n.card { padding: 12px; }', property='margin', values=('0px', '8px', '24px'), selector='.card'),
+ screen('shorthand', 'code',
+  'Короткая запись: 1, 2, 3 или 4 значения\n'
+  '`padding: 10px` — со всех сторон одинаково. `padding: 10px 20px` — сверху/снизу 10, слева/справа 20. `padding: 5px 10px 15px 20px` — по часовой стрелке: **верх, право, низ, лево**.\n'
+  'Запомните: по часовой стрелке, начиная с 12 часов. Для margin всё так же. Можно и отдельно: `padding-top`, `margin-left` и т.д.',
+  'Qisqa yozuv: 1, 2, 3 yoki 4 qiymat\n'
+  '`padding: 10px` — hamma tomondan bir xil. `padding: 10px 20px` — tepa/past 10, chap/o‘ng 20. `padding: 5px 10px 15px 20px` — soat mili bo‘yicha: **tepa, o‘ng, past, chap**.\n'
+  'Eslab qoling: soat mili bo‘yicha, soat 12 dan boshlab. margin uchun ham xuddi shunday. Alohida ham mumkin: `padding-top`, `margin-left` va h.k.',
+  '<div class="one">padding: 10px</div>\n<div class="two">padding: 10px 40px</div>\n<div class="four">padding: 5px 10px 30px 60px</div>',
+  'div { background-color: #e8dbff; border: 2px solid #654296; margin-bottom: 8px; }\n.one { padding: 10px; }\n.two { padding: 10px 40px; }\n.four { padding: 5px 10px 30px 60px; }'),
+ screen('center', 'code',
+  'margin: 0 auto — блок по центру\n'
+  'Чтобы поставить блок **по центру страницы**, дайте ему ширину (`max-width` или `width`) и `margin: 0 auto`. `auto` сам делит свободное место слева и справа поровну.\n'
+  '**max-width** (не шире чем) лучше, чем width: на узком экране блок станет уже, а не вылезет за край. Так делают контейнер почти у каждого сайта.',
+  'margin: 0 auto — blok markazda\n'
+  'Blokni **sahifa markaziga** qo‘yish uchun unga kenglik (`max-width` yoki `width`) va `margin: 0 auto` bering. `auto` chap va o‘ngdagi bo‘sh joyni o‘zi teng bo‘ladi.\n'
+  '**max-width** (bundan keng emas) width dan yaxshiroq: tor ekranda blok chetdan chiqmaydi, toraya qoladi. Deyarli har bir saytda konteyner shunday qilinadi.',
+  '<div class="page">\n  <h2>About us</h2>\n  <p>We teach web development.</p>\n</div>',
+  '.page {\n  max-width: 320px;\n  margin: 0 auto;\n  padding: 20px;\n  background-color: #f3ebff;\n}'),
+ screen('border', 'code',
+  'border — рамка\n'
+  '**border** пишется тремя словами в любом порядке: **толщина**, **стиль**, **цвет** — `border: 2px solid #654296`. Стили: `solid` (сплошная), `dashed` (штрихи), `dotted` (точки).\n'
+  'Рамку можно поставить **с одной стороны**: `border-top`, `border-right`, `border-bottom`, `border-left`. Например, полоса слева у цитаты.',
+  'border — ramka\n'
+  '**border** istalgan tartibda uch so‘z bilan yoziladi: **qalinlik**, **uslub**, **rang** — `border: 2px solid #654296`. Uslublar: `solid` (yaxlit), `dashed` (shtrixlar), `dotted` (nuqtalar).\n'
+  'Ramkani **bitta tomonga** qo‘yish mumkin: `border-top`, `border-right`, `border-bottom`, `border-left`. Masalan, iqtibosdagi chap chiziq.',
+  '<p class="solid">solid</p>\n<p class="dashed">dashed</p>\n<p class="dotted">dotted</p>\n<p class="quote">border-left: a quote</p>',
+  'p { padding: 8px; }\n.solid { border: 2px solid #654296; }\n.dashed { border: 2px dashed #654296; }\n.dotted { border: 2px dotted #654296; }\n.quote { border-left: 4px solid #e07a2e; background-color: #fff2d5; }'),
+ lab('radius',
+  'border-radius — скругление углов\n'
+  '**border-radius** (радиус угла) скругляет углы: `8px` — чуть-чуть, `20px` — сильно. `50%` у квадрата делает **круг** — так делают круглые аватарки.\n'
+  'Переключайте значения.',
+  'border-radius — burchaklarni yumaloqlash\n'
+  '**border-radius** (burchak radiusi) burchaklarni yumaloqlaydi: `8px` — ozgina, `20px` — kuchli. Kvadratda `50%` **doira** qiladi — dumaloq avatarlar shunday qilinadi.\n'
+  'Qiymatlarni almashtiring.',
+  '<div class="card">Avatar</div>', '.card { width: 120px; height: 120px; background-color: #e8dbff; border: 4px solid #654296; display: flex; align-items: center; justify-content: center; }',
+  property='border-radius', values=('0px', '8px', '24px', '50%'), selector='.card'),
+ lab('shadow',
+  'box-shadow — тень\n'
+  '**box-shadow** (тень блока) пишется так: `сдвиг-x сдвиг-y размытие цвет` — `0 4px 12px rgba(0, 0, 0, 0.2)`. Положительный x — тень вправо, положительный y — вниз.\n'
+  'Мягкая тень с прозрачным `rgba` выглядит лучше, чем чёрная. Переключайте варианты.',
+  'box-shadow — soya\n'
+  '**box-shadow** (blok soyasi) shunday yoziladi: `siljish-x siljish-y xiralik rang` — `0 4px 12px rgba(0, 0, 0, 0.2)`. Musbat x — soya o‘ngga, musbat y — pastga.\n'
+  'Shaffof `rgba` li yumshoq soya qoradan chiroyliroq ko‘rinadi. Variantlarni almashtiring.',
+  '<div class="card">Green tea · 5$</div>', 'body { padding: 20px; }\n.card { width: 200px; padding: 20px; background-color: white; border-radius: 10px; }',
+  property='box-shadow', values=('none', '0 2px 4px rgba(0, 0, 0, 0.2)', '0 4px 12px rgba(0, 0, 0, 0.2)', '8px 8px 0 #654296'), selector='.card'),
+ screen('sizing', 'comparison',
+  'box-sizing: border-box — честная ширина\n'
+  'По умолчанию `width: 200px` — это ширина **только содержимого**: padding и рамка добавляются сверху, и блок получается шире (вариант A). С `box-sizing: border-box` ширина 200px — это **вся коробка** вместе с padding и рамкой (вариант B).\n'
+  'Запомните: в начале своего style.css пишите `* { box-sizing: border-box; }` — так считать размеры намного проще.',
+  'box-sizing: border-box — halol kenglik\n'
+  'Sukut bo‘yicha `width: 200px` — **faqat mazmun** kengligi: padding va ramka ustiga qo‘shiladi va blok kengroq bo‘ladi (A varianti). `box-sizing: border-box` bilan 200px — padding va ramka bilan **butun quti** (B varianti).\n'
+  'Eslab qoling: style.css boshida `* { box-sizing: border-box; }` yozing — o‘lchamlarni hisoblash ancha oson bo‘ladi.',
+  CARD, BASE + '\n.card { width: 200px; padding: 20px; }',
+  other_html=CARD, other_css=BASE + '\n.card { width: 200px; padding: 20px; box-sizing: border-box; }'),
+ check('outer', 'Посчитайте ширину\nУ блока `width: 200px`, `padding: 10px`, `border: 5px solid` и **без** border-box. Какая полная ширина в пикселях? Введите число.',
+  'Kenglikni hisoblang\nBlokda `width: 200px`, `padding: 10px`, `border: 5px solid` va border-box **yo‘q**. To‘liq kenglik necha piksel? Sonni kiriting.',
+  230, '200 + 10 + 10 + 5 + 5 = 230: padding и рамка есть с двух сторон.', '200 + 10 + 10 + 5 + 5 = 230: padding va ramka ikki tomonda bor.'),
+ screen('workshop', 'explanation',
+  'Практика: карточка товара\n'
+  'Сделайте карточку: `max-width: 260px`, по центру через `margin: 0 auto`, `padding: 20px`, рамка `1px solid`, скругление `12px` и мягкая тень.\n'
+  'Внутри — круглая картинка `100px` на `100px` с `border-radius: 50%`. Не забудьте `* { box-sizing: border-box; }`.',
+  'Amaliyot: mahsulot kartasi\n'
+  'Karta yarating: `max-width: 260px`, `margin: 0 auto` orqali markazda, `padding: 20px`, `1px solid` ramka, `12px` yumaloqlash va yumshoq soya.\n'
+  'Ichida — `border-radius: 50%` bilan `100px` ga `100px` dumaloq rasm. `* { box-sizing: border-box; }` ni unutmang.'),
+ screen('summary', 'summary',
+  'Размеры, отступы и рамки\n'
+  '`width`/`max-width`/`height` — размер, `padding` — внутри, `margin` — снаружи, `margin: 0 auto` — по центру. `border` — рамка (и с одной стороны), `border-radius` — скругление, `box-shadow` — тень, `box-sizing: border-box` — честная ширина.\n'
+  'Следующая тема — display и состояния: hover, transition, transform.',
+  'O‘lchamlar, oraliqlar va ramkalar\n'
+  '`width`/`max-width`/`height` — o‘lcham, `padding` — ichkarida, `margin` — tashqarida, `margin: 0 auto` — markazda. `border` — ramka (bitta tomonda ham), `border-radius` — yumaloqlash, `box-shadow` — soya, `box-sizing: border-box` — halol kenglik.\n'
+  'Keyingi mavzu — display va holatlar: hover, transition, transform.'),
+])

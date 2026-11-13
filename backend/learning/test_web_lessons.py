@@ -18,7 +18,7 @@ class WebLessonTests(TestCase):
         AccessRequest.objects.create(user=cls.user,status='approved')
     def setUp(self): self.client.force_login(self.user)
     def test_bilingual_slides_and_lab_metadata_no_answer_leak(self):
-        for slug,count in [('html-document',15),('css-flexbox',12)]:
+        for slug,count in [('html-document',15),('css-flexbox',11)]:
             ru=self.client.get(f'/api/content/{slug}/?lang=ru');uz=self.client.get(f'/api/content/{slug}/?lang=uz')
             self.assertEqual(ru.status_code,200);self.assertEqual(uz.status_code,200)
             self.assertEqual(len(ru.json()['blocks']),count)
@@ -29,12 +29,12 @@ class WebLessonTests(TestCase):
         css=self.client.get('/api/content/css-flexbox/').json()
         self.assertEqual(css['blocks'][2]['config']['lab'],'flexbox')
     def test_numeric_practice_and_current_access(self):
-        url='/api/content/css-flexbox/answer/spacing/'
-        self.assertTrue(self.client.post(url,json.dumps({'answer':'24','language':'uz'}),content_type='application/json').json()['correct'])
-        self.assertFalse(self.client.post(url,json.dumps({'answer':'36'}),content_type='application/json').json()['correct'])
+        url='/api/content/css-flexbox/answer/wrap-rows/'
+        self.assertTrue(self.client.post(url,json.dumps({'answer':'2','language':'uz'}),content_type='application/json').json()['correct'])
+        self.assertFalse(self.client.post(url,json.dumps({'answer':'3'}),content_type='application/json').json()['correct'])
         AccessRequest.objects.filter(user=self.user).update(status='revoked')
         self.assertEqual(self.client.get('/api/content/css-flexbox/').status_code,403)
-        self.assertEqual(self.client.post(url,json.dumps({'answer':'24'}),content_type='application/json').status_code,403)
+        self.assertEqual(self.client.post(url,json.dumps({'answer':'2'}),content_type='application/json').status_code,403)
     def test_linked_reference_topic_round_trip(self):
         ref=self.client.get('/api/content/html-reference/').json()
         linked=next(r for r in ref['related'] if r['slug']=='html-document')
@@ -73,7 +73,7 @@ class WebLessonTests(TestCase):
             self.assertEqual(len(self.client.get(f'/api/content/?subject={subject}&kind=lesson&lang=ru').json()['items']),count)
 
     def test_bad_lab_controls_fail_closed(self):
-        block=Content.objects.get(slug='css-start').blocks.get(key='color')
+        block=Content.objects.get(slug='css-start').blocks.get(key='try-color')
         for control in [None,{'property':'background-image','selector':'.demo','values':['url(secret)','none']},{'property':'color','selector':'body;script','values':['red','blue']},{'property':'color','selector':'.demo','values':['red','</style>']}]:
             block.config['control']=control
             with self.assertRaises(ValidationError):block.full_clean()

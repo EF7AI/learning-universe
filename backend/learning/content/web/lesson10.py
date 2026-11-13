@@ -1,34 +1,126 @@
-from .common import lesson,screen,lab,check
-TEXT='<div class="demo">\n  <h2>Learning in small steps</h2>\n  <p>Read an example, predict the result, and test your idea. Keep notes about what changed and why.</p>\n  <p>A clear explanation makes the next exercise easier.</p>\n</div>'
-BASE='.demo { max-width: 560px; color: #25324a; font-family: system-ui, sans-serif; }'
-LESSON=lesson(10,'css-typography','Шрифты и читаемый текст','Shriftlar va o‘qiladigan matn',
- 'Настройте статью так, чтобы её было удобно читать на экране и увеличивать без потери смысла.',
- 'Maqolani ekranda qulay o‘qish va maʼno yo‘qolmasdan kattalashtirishga moslang.',
- 'Селекторы, цвета и CSS-объявления.','Selektorlar, ranglar va CSS eʼlonlari.',
- 'Выбирать font stack, размер/вес шрифта, line-height и выравнивание; сохранять доступные ссылки и умеренную длину строки.',
- 'Shriftlar zanjiri, o‘lcham/vazn, line-height va tekislashni tanlash; havolalar va meʼyoriy satr uzunligini saqlash.',[
- screen('reading','concept','Оформляем чтение, а не отдельную букву\nДаже красивый шрифт утомляет, если строка слишком длинная, размер мал, а строки слипаются. Проверяем текст целиком: размер, межстрочный интервал, ширину и контраст.\nВозьмите два абзаца, а не короткое слово: только так видны проблемы чтения.',
- 'Bitta harfni emas, o‘qishni bezaymiz\nChiroyli shrift ham satr juda uzun, o‘lcham kichik va qatorlar zich bo‘lsa charchatadi. Matnni yaxlit tekshiramiz: o‘lcham, qator oralig‘i, kenglik va kontrast.\nQisqa so‘z emas, ikkita abzats oling: o‘qish muammosi shunda ko‘rinadi.'),
- screen('family','code','font-family — список запасных вариантов\nБраузер выбирает первый доступный шрифт. Если его нет, пробует следующий. Последним задаём общее семейство: sans-serif, serif или monospace. Название из нескольких слов берём в кавычки.\nСписок не загружает шрифт из интернета. Код обычно удобнее читать моноширинным шрифтом, основной текст — обычным.',
- 'font-family — zaxira variantlar ro‘yxati\nBrauzer birinchi mavjud shriftni tanlaydi, bo‘lmasa keyingisini sinaydi. Oxirida sans-serif, serif yoki monospace umumiy oilasi beriladi. Bir nechta so‘zli nom qo‘shtirnoqda yoziladi.\nRo‘yxat internetdan shrift yuklamaydi. Kod ko‘pincha bir xil kenglikdagi shriftda, asosiy matn oddiy shriftda qulay.',TEXT,'.demo { font-family: "Trebuchet MS", Arial, sans-serif; }'),
- lab('size','Сравните размер на длинном тексте\nПереключайте 16px, 20px и 24px. Количество слов не меняется, меняются переносы и высота блока.\nВыберите размер, при котором абзац читается без наклона к экрану. Затем увеличьте масштаб браузера: текст должен оставаться доступным.',
- 'Uzun matnda o‘lchamni solishtiring\n16px, 20px va 24pxni almashtiring. So‘z soni o‘zgarmaydi, satrlar va blok balandligi o‘zgaradi.\nEkranga yaqinlashmasdan o‘qiladigan o‘lchamni tanlang. Brauzer masshtabini ham oshiring: matn ochiq qolsin.',TEXT,BASE+'\n.demo { line-height: 1.6; }',property='font-size',values=('16px','20px','24px')),
- screen('units','explanation','px, rem и em\npx — CSS-пиксель, не обязательно один физический пиксель экрана. rem относится к размеру шрифта корневого элемента. em в font-size относится к размеру шрифта родителя.\nЕсли корневой размер 16px, 1.25rem соответствует 20px. Начните с rem для основной типографики и не отключайте пользователю масштабирование. Значение font-size: normal некорректно.',
- 'px, rem va em\npx CSS pikselidir, doim bitta jismoniy ekran pikseli emas. rem ildiz element shrift o‘lchamiga bog‘liq. font-sizedagi em ota shrift o‘lchamiga bog‘liq.\nIldiz o‘lchami 16px bo‘lsa, 1.25rem 20pxga teng. Asosiy matnda remdan boshlang, foydalanuvchi kattalashtirishini o‘chirmang. font-size: normal noto‘g‘ri qiymat.'),
- screen('weight','code','Вес не заменяет смысл заголовка\nfont-weight: 400 обычно означает обычное начертание, 700 — жирное. Доступные варианты зависят от шрифта. font-style: italic задаёт курсив.\nНе превращайте p в «заголовок» только жирностью: используйте h2, когда это раздел. Для смысловой важности в тексте подходит strong.',
- 'Vazn sarlavha maʼnosini almashtirmaydi\nfont-weight: 400 odatda oddiy, 700 qalin yozuv. Mavjud variantlar shriftga bog‘liq. font-style: italic qiya yozuv beradi.\nFaqat qalin qilib pni «sarlavha»ga aylantirmang: bo‘lim uchun h2 ishlating. Matndagi muhimlik uchun strong mos.',
- '<h2>Before you start</h2>\n<p><strong>Save your file.</strong> Then refresh the browser.</p>\n<p class="note">This is a short note.</p>','h2 { font-weight: 700; }\n.note { font-style: italic; }'),
- screen('lineheight','comparison','line-height даёт строкам пространство\nБезразмерное 1.6 означает высоту строки в 1.6 размера шрифта. Это удобно при наследовании и масштабировании. Слишком маленький интервал затрудняет чтение.\nСравните 1 и 1.6 на одинаковом тексте. Не задавайте фиксированную высоту контейнеру абзаца ради выравнивания.',
- 'line-height qatorlarga joy beradi\nBirliksiz 1.6 qator balandligi shrift o‘lchamining 1.6 barobari ekanini bildiradi. Meros va kattalashtirishga qulay. Juda kichik oraliq o‘qishni qiyinlashtiradi.\nBir matnda 1 va 1.6ni solishtiring. Abzatsni tekislash uchun konteynerga qatʼiy balandlik bermang.',TEXT,BASE+'\n.demo { font-size: 18px; line-height: 1; }',other_html=TEXT,other_css=BASE+'\n.demo { font-size: 18px; line-height: 1.6; }'),
- screen('alignment','code','text-align выравнивает строки текста\nleft, center и right определяют положение текста внутри блока. Это не способ выровнять сам блок или карточки. Для длинных объяснений обычно проще читать выравнивание по началу строки.\nВ примере только короткий заголовок центрирован. Не центрируйте длинную статью целиком ради симметрии.',
- 'text-align matn satrlarini tekislaydi\nleft, center va right blok ichidagi matnni joylaydi. Bu blok yoki kartalarning o‘zini tekislash usuli emas. Uzun tushuntirishni satr boshidan o‘qish odatda qulay.\nNamunada faqat qisqa sarlavha markazda. Simmetriya uchun butun uzun maqolani markazlamang.',TEXT,BASE+'\nh2 { text-align: center; }\np { text-align: left; line-height: 1.6; }'),
- screen('measure','code','Длина строки тоже влияет на чтение\nmax-width: 60ch ограничивает строку приблизительно шириной 60 символов нуля выбранного шрифта. Это не точный счёт букв, а удобная мера. Текст при этом может занимать меньшую ширину.\nПроверьте на узком и широком окне. Цель — избежать и слишком длинных строк, и жёсткой ширины, вызывающей прокрутку.',
- 'Satr uzunligi ham o‘qishga taʼsir qiladi\nmax-width: 60ch satrni tanlangan shriftdagi nol belgisining taxminan 60 kengligi bilan cheklaydi. Bu aniq harf soni emas, qulay o‘lchovdir. Matn bundan torroq ham bo‘lishi mumkin.\nTor va keng oynada tekshiring. Maqsad juda uzun satr va gorizontal aylantirish beradigan qatʼiy kenglikdan qochish.',TEXT,BASE+'\n.demo { max-width: 60ch; line-height: 1.6; }'),
- screen('decoration','explanation','Ссылки должны оставаться узнаваемыми\ntext-decoration: underline подчёркивает ссылку. Удаление подчёркивания требует другого ясного отличия и видимого фокуса. text-transform: uppercase меняет показ букв, но не исходный текст.\nНе используйте капс для длинных абзацев. Устаревшее мигание текста не помогает обучению и в основной курс не включается.',
- 'Havolalar taniladigan bo‘lsin\ntext-decoration: underline havola tagini chizadi. Chiziq olib tashlansa, boshqa aniq farq va ko‘rinadigan fokus kerak. text-transform: uppercase ko‘rinadigan harfni o‘zgartiradi, manba matnini emas.\nUzun abzatsni bosh harfda yozmang. Eskirgan miltillash o‘qishga yordam bermaydi va asosiy kursga kirmaydi.'),
- check('line-math','Небольшой расчёт\nfont-size равен 20px, line-height — 1.5. Какова высота строки в CSS-пикселях?',
- 'Kichik hisob\nfont-size 20px, line-height 1.5. Qator balandligi nechta CSS piksel?',30,'20 × 1.5 = 30.','20 × 1.5 = 30.'),
- screen('workshop','explanation','Практика: читаемая статья\nЗа 25 минут оформите дневник: основной текст 1rem или больше, разумный line-height, font stack с запасным семейством, ограничение длины строки, различимые заголовки и ссылки.\nПроверка партнёра: прочитать два абзаца, увеличить масштаб до 200%, пройти ссылки Tab. Текст не обрезается, подписи не исчезают, различия уровней понятны. Объясните три выбранных значения, а не просто покажите «красивый шрифт».',
- 'Mashq: o‘qiladigan maqola\n25 daqiqada kundalikni bezang: asosiy matn 1rem yoki kattaroq, qulay line-height, zaxira oilali shriftlar zanjiri, satr uzunligi chegarasi, farqli sarlavha va havolalar.\nSherik tekshiruvi: ikki abzatsni o‘qish, 200% kattalashtirish, havolalarni Tab bilan o‘tish. Matn kesilmasin, yozuv yo‘qolmasin, darajalar tushunarli bo‘lsin. Faqat «chiroyli shrift»ni emas, uch qiymat sababini tushuntiring.'),
- screen('summary','summary','Типографика проверяется чтением\nfont-family выбирает доступный шрифт; font-size — размер; font-weight — вес; line-height — интервал. text-align меняет строки внутри блока. Длина строки и контраст важны вместе с размером.\nСледующий урок объяснит размеры самого блока, его границы и отступы.',
- 'Tipografiya o‘qish bilan tekshiriladi\nfont-family mavjud shriftni, font-size o‘lchamni, font-weight vaznni, line-height oraliqni tanlaydi. text-align blok ichidagi satrni tekislaydi. Satr uzunligi va kontrast o‘lcham bilan birga muhim.\nKeyingi dars blok o‘lchami, chegarasi va chekinishlarini tushuntiradi.')])
+"""CSS 04 · Fonts and text — rewritten 2026-11-14 in the owner's style (slides css-02: font/text tables).
+
+Owner decision: no rem/em details; px and line-height numbers only.
+"""
+from .common import lesson, screen, lab, check
+
+ARTICLE = '<h2>Why we read</h2>\n<p>Books help us think. A good book teaches new words and new ideas every day.</p>'
+THREE = '<p id="p1">Lorem ipsum dolor sit amet.</p>\n<p id="p2">Lorem ipsum dolor sit amet.</p>\n<p id="p3">Lorem ipsum dolor sit amet.</p>'
+
+LESSON = lesson(10, 'css-typography', 'Шрифты и текст', 'Shriftlar va matn',
+ 'Поменяем шрифт, размер, жирность и наклон текста, выровняем строки, уберём подчёркивание у ссылок и сделаем заглавные буквы.',
+ 'Shrift, o‘lcham, qalinlik va matn qiyaligini o‘zgartiramiz, qatorlarni tekislaymiz, havolalar tagidagi chiziqni olib tashlaymiz va bosh harflar qilamiz.',
+ 'Селекторы и цвета.', 'Selektorlar va ranglar.',
+ 'Применять font-family, font-size, font-weight, font-style, line-height, text-align, text-decoration, text-transform и text-indent.',
+ 'font-family, font-size, font-weight, font-style, line-height, text-align, text-decoration, text-transform va text-indent ni qo‘llash.', [
+ screen('intro', 'concept',
+  'Свойства шрифта и текста\n'
+  'Свойства, которые начинаются с **font-**, меняют **сами буквы**: шрифт, размер, жирность, наклон. Свойства на **text-** меняют **строку**: выравнивание, линии, регистр, отступ.\n'
+  'Запомните: font — буква, text — строка.',
+  'Shrift va matn xususiyatlari\n'
+  '**font-** bilan boshlanadigan xususiyatlar **harflarning o‘zini** o‘zgartiradi: shrift, o‘lcham, qalinlik, qiyalik. **text-** dagilar **qatorni** o‘zgartiradi: tekislash, chiziqlar, harf turi, chekinish.\n'
+  'Eslab qoling: font — harf, text — qator.',
+  ARTICLE, 'h2 { font-family: Arial, sans-serif; font-size: 28px; }\np { font-size: 18px; line-height: 1.6; text-align: justify; }'),
+ screen('family', 'code',
+  'font-family — какой шрифт\n'
+  '**font-family** (название шрифта) задаётся **списком через запятую**: `Arial, sans-serif`. Если первого шрифта нет на компьютере, браузер берёт следующий.\n'
+  'В конце всегда пишите общее семейство: `sans-serif` (без засечек), `serif` (с засечками) или `monospace` (как в коде). Название из нескольких слов — в кавычках: `"Times New Roman"`.',
+  'font-family — qaysi shrift\n'
+  '**font-family** (shrift nomi) **vergul bilan ro‘yxat** qilib beriladi: `Arial, sans-serif`. Birinchi shrift kompyuterda bo‘lmasa, brauzer keyingisini oladi.\n'
+  'Oxirida doim umumiy oilani yozing: `sans-serif` (kertiksiz), `serif` (kertikli) yoki `monospace` (koddagi kabi). Bir necha so‘zli nom — qo‘shtirnoqda: `"Times New Roman"`.',
+  '<p class="sans">Sans-serif text</p>\n<p class="serif">Serif text</p>\n<p class="mono">Monospace text</p>',
+  'p { font-size: 22px; }\n.sans { font-family: Arial, sans-serif; }\n.serif { font-family: Georgia, serif; }\n.mono { font-family: "Courier New", monospace; }'),
+ lab('size',
+  'font-size — размер букв\n'
+  '**font-size** (размер шрифта) чаще всего пишут в пикселях: `16px` — обычный текст, `24px` и больше — заголовки.\n'
+  'Переключайте размер и смотрите, как меняется высота блока. Для основного текста не делайте меньше `16px`.',
+  'font-size — harflar o‘lchami\n'
+  '**font-size** (shrift o‘lchami) ko‘pincha piksellarda yoziladi: `16px` — oddiy matn, `24px` va undan katta — sarlavhalar.\n'
+  'O‘lchamni almashtiring va blok balandligi qanday o‘zgarishini kuzating. Asosiy matnni `16px` dan kichik qilmang.',
+  ARTICLE, 'p { line-height: 1.5; }', property='font-size', values=('14px', '16px', '20px', '28px'), selector='p'),
+ lab('weight',
+  'font-weight — жирность\n'
+  '**font-weight** (толщина букв): `normal` — обычный, `bold` — жирный. Можно числом от `100` (тонкий) до `900` (самый жирный); `400` = normal, `700` = bold.\n'
+  'Переключайте значения. Не каждый шрифт умеет все толщины — тогда браузер берёт ближайшую.',
+  'font-weight — qalinlik\n'
+  '**font-weight** (harflar qalinligi): `normal` — oddiy, `bold` — qalin. `100` (ingichka) dan `900` (eng qalin) gacha son bilan ham yozish mumkin; `400` = normal, `700` = bold.\n'
+  'Qiymatlarni almashtiring. Har shrift barcha qalinliklarni bilmaydi — unda brauzer eng yaqinini oladi.',
+  ARTICLE, 'p { font-size: 20px; }', property='font-weight', values=('normal', 'bold', '300', '900'), selector='p'),
+ lab('style',
+  'font-style — наклон\n'
+  '**font-style** (начертание): `normal` — прямой, `italic` — курсив (наклонный).\n'
+  'Курсивом часто оформляют цитаты и подписи. Это то же, что тег `em`/`i` в HTML, только через CSS.',
+  'font-style — qiyalik\n'
+  '**font-style** (yozilish turi): `normal` — tik, `italic` — kursiv (qiya).\n'
+  'Kursiv bilan ko‘pincha iqtiboslar va izohlar bezaladi. Bu HTML dagi `em`/`i` tegi bilan bir xil, faqat CSS orqali.',
+  '<p>Learning never exhausts the mind.</p>', 'p { font-size: 22px; }', property='font-style', values=('normal', 'italic'), selector='p'),
+ lab('line-height',
+  'line-height — расстояние между строками\n'
+  '**line-height** (межстрочный интервал) пишут **числом без единиц**: `1.5` значит «полтора размера шрифта». Для чтения хорошо от `1.4` до `1.8`.\n'
+  'Переключайте значения на длинном абзаце: при `1` строки слипаются, при `2` текст рассыпается.',
+  'line-height — qatorlar orasidagi masofa\n'
+  '**line-height** (qatorlararo oraliq) **birliksiz son** bilan yoziladi: `1.5` — «shrift o‘lchamining bir yarimi». O‘qish uchun `1.4` dan `1.8` gacha yaxshi.\n'
+  'Uzun abzatsda qiymatlarni almashtiring: `1` da qatorlar yopishadi, `2` da matn sochilib ketadi.',
+  '<p>Books help us think. A good book teaches new words and new ideas every day. Read a little every evening and you will see the difference in a month.</p>',
+  'p { font-size: 18px; max-width: 420px; }', property='line-height', values=('1', '1.5', '1.8', '2'), selector='p'),
+ lab('align',
+  'text-align — выравнивание строк\n'
+  '**text-align** (выравнивание): `left` — по левому краю, `center` — по центру, `right` — по правому, `justify` — по ширине (ровные края с обеих сторон).\n'
+  'Запомните: text-align двигает **текст внутри блока**, а не сам блок.',
+  'text-align — qatorlarni tekislash\n'
+  '**text-align** (tekislash): `left` — chap chet bo‘yicha, `center` — markazda, `right` — o‘ng chet bo‘yicha, `justify` — kenglik bo‘yicha (ikki tomonda tekis chetlar).\n'
+  'Eslab qoling: text-align blokning o‘zini emas, **blok ichidagi matnni** suradi.',
+  '<p>Books help us think. A good book teaches new words and new ideas every day.</p>',
+  'p { font-size: 18px; max-width: 420px; background-color: #f3ebff; padding: 10px; }', property='text-align', values=('left', 'center', 'right', 'justify'), selector='p'),
+ screen('decoration', 'code',
+  'text-decoration — линии у текста\n'
+  '**text-decoration** (оформление линией): `underline` — подчёркнутый, `overline` — линия сверху, `line-through` — зачёркнутый, `none` — без линий.\n'
+  'Чаще всего нужен `text-decoration: none` — убрать подчёркивание у ссылок в меню. Это пример из вашего слайда с `#p1`, `#p2`, `#p3`.',
+  'text-decoration — matn chiziqlari\n'
+  '**text-decoration** (chiziq bilan bezash): `underline` — tagiga chizilgan, `overline` — ustida chiziq, `line-through` — ustidan chizilgan, `none` — chiziqsiz.\n'
+  'Ko‘pincha `text-decoration: none` kerak — menyudagi havolalar tagidagi chiziqni olib tashlash uchun. Bu slayddagi `#p1`, `#p2`, `#p3` misoli.',
+  THREE, 'p { text-align: center; font-size: 20px; }\n#p1 { text-decoration: underline; }\n#p2 { text-decoration: overline; }\n#p3 { text-decoration: line-through; }'),
+ screen('transform', 'code',
+  'text-transform — большие и маленькие буквы\n'
+  '**text-transform** (регистр): `uppercase` — ВСЕ ЗАГЛАВНЫЕ, `lowercase` — все строчные, `capitalize` — Каждое Слово С Большой.\n'
+  'В HTML текст остаётся как был — меняется только показ. Удобно для меню и кнопок.',
+  'text-transform — katta va kichik harflar\n'
+  '**text-transform** (harf turi): `uppercase` — HAMMASI BOSH HARF, `lowercase` — hammasi kichik, `capitalize` — Har Bir So‘z Katta Harfdan.\n'
+  'HTML da matn avvalgidek qoladi — faqat ko‘rinishi o‘zgaradi. Menyu va tugmalar uchun qulay.',
+  THREE, 'p { font-size: 20px; }\n#p1 { text-transform: uppercase; }\n#p2 { text-transform: lowercase; }\n#p3 { text-transform: capitalize; }'),
+ screen('indent', 'code',
+  'text-indent — красная строка\n'
+  '**text-indent** (отступ первой строки) сдвигает **только первую строку** абзаца, как в книгах: `text-indent: 30px`.\n'
+  'Остальные строки начинаются от края.',
+  'text-indent — xatboshi\n'
+  '**text-indent** (birinchi qator chekinishi) kitoblardagidek abzatsning **faqat birinchi qatorini** suradi: `text-indent: 30px`.\n'
+  'Qolgan qatorlar chetdan boshlanadi.',
+  '<p>It was a warm morning. The old city woke up slowly, and the bakers opened their doors one by one.</p>',
+  'p { font-size: 18px; max-width: 420px; line-height: 1.6; text-indent: 30px; }'),
+ screen('links', 'code',
+  'Меню без подчёркиваний\n'
+  'Соберём всё вместе: ссылки меню без линий (`text-decoration: none`), заглавными (`text-transform: uppercase`), жирные и цветные.\n'
+  'Так оформлено меню почти на каждом сайте.',
+  'Tagiga chiziqsiz menyu\n'
+  'Hammasini birlashtiramiz: menyu havolalari chiziqsiz (`text-decoration: none`), bosh harflarda (`text-transform: uppercase`), qalin va rangli.\n'
+  'Deyarli har bir saytda menyu shunday bezalgan.',
+  '<a href="#">Home</a>\n<a href="#">Courses</a>\n<a href="#">Contact</a>',
+  'a {\n  text-decoration: none;\n  text-transform: uppercase;\n  font-weight: bold;\n  color: #654296;\n  margin-right: 16px;\n}'),
+ check('line-height-check', 'Посчитайте интервал\nУ абзаца `font-size: 20px` и `line-height: 1.5`. Какая высота одной строки в пикселях? Введите число.',
+  'Oraliqni hisoblang\nAbzatsda `font-size: 20px` va `line-height: 1.5`. Bitta qator balandligi necha piksel? Sonni kiriting.',
+  30, '20 × 1.5 = 30: число в line-height умножается на размер шрифта.', '20 × 1.5 = 30: line-height dagi son shrift o‘lchamiga ko‘paytiriladi.'),
+ screen('workshop', 'explanation',
+  'Практика: оформите статью\n'
+  'Возьмите свою статью из уроков HTML. Задайте `body` шрифт `Arial, sans-serif`, абзацам — `18px` и `line-height: 1.6`, заголовок — по центру.\n'
+  'Ссылки сделайте без подчёркивания, а цитату — курсивом.',
+  'Amaliyot: maqolani bezang\n'
+  'HTML darslaridagi maqolangizni oling. `body` ga `Arial, sans-serif` shriftini, abzatslarga `18px` va `line-height: 1.6` bering, sarlavhani markazga qo‘ying.\n'
+  'Havolalarni tagiga chiziqsiz, iqtibosni esa kursiv qiling.'),
+ screen('summary', 'summary',
+  'Шрифт и текст\n'
+  '`font-family`, `font-size`, `font-weight`, `font-style` — буквы. `line-height` — расстояние между строками, `text-align` — выравнивание, `text-decoration` — линии, `text-transform` — регистр, `text-indent` — первая строка.\n'
+  'Следующая тема — размеры, отступы и рамки блоков.',
+  'Shrift va matn\n'
+  '`font-family`, `font-size`, `font-weight`, `font-style` — harflar. `line-height` — qatorlar orasidagi masofa, `text-align` — tekislash, `text-decoration` — chiziqlar, `text-transform` — harf turi, `text-indent` — birinchi qator.\n'
+  'Keyingi mavzu — bloklarning o‘lchamlari, oraliqlari va ramkalari.'),
+])

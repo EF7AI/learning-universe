@@ -1,41 +1,96 @@
-from .common import lesson,screen,lab,check
-HTML='<div class="stage"><div class="demo">Label</div><p>Course description remains in the document flow.</p></div>'
-BASE='.stage { position: relative; min-height: 220px; border: 2px dashed #7960a8; padding: 20px; }\n.demo { background: #e8dbff; border: 1px solid #654296; padding: 12px; top: 14px; right: 14px; }'
-LESSON=lesson(14,'css-position','Позиционирование, слои и основы Grid','Joylashuv, qatlamlar va Grid asoslari',
- 'Разместите небольшой значок на карточке и отличите локальное позиционирование от раскладки всей страницы.',
- 'Kartaga kichik belgi joylab, mahalliy joylashuv va butun sahifa maketini ajrating.',
- 'Обычный поток, box model и Flexbox.','Oddiy oqim, blok modeli va Flexbox.',
- 'Выбирать relative/absolute, понимать containing block и z-index; собрать простую Grid-сетку без ручных координат.',
- 'relative/absolute tanlash, tayanch konteyner va z-indexni tushunish; qo‘lda koordinatasiz sodda Grid yaratish.',[
- screen('purpose','concept','Координаты нужны не всему сайту\nРяд карточек удобнее сделать Flexbox или Grid. Позиционирование нужно для локальной задачи: значок «Новый» в углу карточки или кнопка поверх изображения.\nНе переносите каждый блок через top и left ради общего макета. При длинном тексте или другом экране такие координаты быстро перестают совпадать.',
- 'Butun saytga koordinata kerak emas\nKartalar qatori uchun Flexbox yoki Grid qulay. Joylashuv mahalliy vazifa uchun kerak: karta burchagidagi «Yangi» belgisi yoki rasm ustidagi tugma.\nUmumiy maketni har blokning top va lefti bilan qurmang. Uzun matn yoki boshqa ekranda koordinatalar mos kelmay qoladi.'),
- screen('static','code','static — исходное участие в потоке\nПри position: static свойства top/right/bottom/left не смещают элемент. Он остаётся там, где его расположил поток.\nВ примере top/right уже записаны, но с static метка не уходит в угол. Это не поломка CSS: выбран неподходящий режим.',
- 'static — oqimdagi boshlang‘ich holat\nposition: staticda top/right/bottom/left elementni surmaydi. U oqim joylashtirgan joyda qoladi.\nNamunada top/right yozilgan, ammo staticda belgi burchakka bormaydi. CSS buzilmagan: mos bo‘lmagan rejim tanlangan.',HTML,BASE+'\n.demo { position: static; }'),
- lab('position-lab','Сравните static, relative и absolute\nrelative смещает элемент относительно его исходного места, сохраняя это место в потоке. absolute убирает элемент из потока и позиционирует относительно подходящего containing block. Здесь им становится .stage с relative.\nПосмотрите, как меняется положение следующего абзаца. Это показывает, осталось ли место для метки.',
- 'static, relative va absoluteni solishtiring\nrelative elementni boshlang‘ich joyidan suradi, lekin oqimdagi joyini saqlaydi. absolute oqimdan chiqarib, mos tayanch konteynerga nisbatan joylaydi. Bu yerda relative qo‘yilgan .stage tayanch bo‘ladi.\nKeyingi abzats joyini kuzating. Bu belgi uchun joy saqlanganini ko‘rsatadi.',HTML,BASE,property='position',values=('static','relative','absolute')),
- screen('badge','code','Надёжный значок в углу\nРодителю задаём relative, значку — absolute и отступы от края. Для заголовка оставляем место padding, чтобы значок не перекрыл текст.\nПроверьте длинное название курса. Абсолютный элемент сам не резервирует себе место: это ответственность макета.',
- 'Burchakdagi barqaror belgi\nOtaga relative, belgiga absolute va chetdan masofa beramiz. Belgi matnni yopmasligi uchun sarlavhaga padding bilan joy qoldiramiz.\nUzun kurs nomida tekshiring. Absolute element o‘ziga joy ajratmaydi: maket buni hisobga olishi kerak.',
- '<div class="card"><span class="badge">NEW</span><h2>Python for backend developers</h2><p>Small steps and practical examples.</p></div>',
- '.card { position: relative; padding: 44px 20px 20px; border: 1px solid #654296; border-radius: 12px; }\n.badge { position: absolute; top: 12px; right: 12px; background: #e8dbff; padding: 4px 8px; border-radius: 6px; }'),
- screen('fixed-sticky','explanation','Fixed и sticky используйте осознанно\nfixed обычно привязывает элемент к viewport и убирает его из потока. sticky остаётся в потоке и прилипает к заданному краю при прокрутке своего контейнера; для него нужен, например, top: 0.\nПрилипшая панель не должна закрывать заголовки и фокус. Проверьте ограничивающий контейнер и overflow предков. В учебном проекте достаточно понимать назначение, а не фиксировать всю навигацию.',
- 'Fixed va stickyni ongli ishlating\nfixed odatda elementni viewportga bog‘lab oqimdan chiqaradi. sticky oqimda qoladi va o‘z konteyneri aylanganda chetga yopishadi; masalan top: 0 kerak.\nYopishgan panel sarlavha va fokusni to‘smasin. Chegaralovchi konteyner va ota overflowini tekshiring. O‘quv loyihasida vazifani tushunish yetarli, butun navigatsiyani qotirish shart emas.'),
- screen('layers','code','z-index задаёт порядок внутри контекста\nУ перекрывающихся позиционированных элементов z-index помогает выбрать верхний. Большое число не позволяет выйти из собственного stacking context. Контексты могут создавать, например, opacity и transform.\nВ простом примере оба блока — дети одного контейнера. Поэтому их значения можно непосредственно сравнить.',
- 'z-index kontekst ichidagi tartibni beradi\nBir-birini yopgan joylashtirilgan elementlarda z-index ustki qatlamni tanlashga yordam beradi. Katta son o‘z stacking contextidan chiqarmaydi. Masalan opacity va transform kontekst yaratishi mumkin.\nSodda namunada ikkala blok bir ota bolalari, shu sabab qiymatlarni bevosita solishtirish mumkin.',
- '<div class="stage"><div class="back">Layer 1</div><div class="front">Layer 2</div></div>',
- '.stage { position: relative; min-height: 190px; }\n.back, .front { position: absolute; width: 150px; padding: 24px; border: 1px solid #654296; }\n.back { top: 10px; left: 10px; background: #e8dbff; z-index: 1; }\n.front { top: 60px; left: 80px; background: #e6f4ed; z-index: 2; }'),
- screen('grid','code','Grid — явные строки и столбцы\ndisplay: grid включает сетку у родителя. grid-template-columns: repeat(2, minmax(0, 1fr)) создаёт две равные колонки. gap разделяет ячейки.\nЭто полезно для повторяющихся карточек. Не задавайте абсолютные координаты каждому ребёнку: сетка сама размещает их по порядку.',
- 'Grid — aniq qator va ustunlar\ndisplay: grid ota elementda tarmoqni yoqadi. grid-template-columns: repeat(2, minmax(0, 1fr)) ikki teng ustun yaratadi. gap kataklarni ajratadi.\nTakrorlanuvchi kartalar uchun foydali. Har bolaga absolute koordinata bermang: tarmoq ularni tartib bilan joylaydi.',
- '<div class="courses"><div>HTML</div><div>CSS</div><div>Python</div><div>Django</div></div>',
- '.courses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }\n.courses > div { padding: 20px; background: #eee5ff; overflow-wrap: anywhere; }'),
- screen('choice','comparison','Одна ось или сетка?\nFlexbox удобен для навигации и ряда с гибким распределением места. Grid удобен для согласованных колонок нескольких строк. Оба варианта допустимы; выбирайте по задаче.\nВ A карточки могут иметь свою ширину. В B строки следуют общей сетке. Ни один вариант не требует ручных top/left.',
- 'Bitta o‘qmi yoki tarmoqmi?\nFlexbox navigatsiya va bo‘sh joy moslashadigan qatorga qulay. Grid bir nechta qatordagi kelishilgan ustunlarga qulay. Ikkalasi ham mumkin; vazifaga qarab tanlang.\nAda kartalar o‘z kengligiga ega bo‘lishi mumkin. Bda qatorlar umumiy tarmoqqa ergashadi. Hech biri qo‘lda top/left talab qilmaydi.',
- '<div class="items"><div>HTML</div><div>Long Python course</div><div>CSS</div></div>',
- '.items { display: flex; flex-wrap: wrap; gap: 12px; }\n.items > div { padding: 16px; background: #eee5ff; }',
- other_html='<div class="items"><div>HTML</div><div>Long Python course</div><div>CSS</div></div>',
- other_css='.items { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }\n.items > div { padding: 16px; background: #eee5ff; overflow-wrap: anywhere; }'),
- check('context','Найдите опорный контейнер\nУ карточки position: relative. Внутри два значка с absolute и один обычный абзац. Сколько значков исключено из обычного потока?',
- 'Tayanch konteynerni toping\nKartada position: relative. Ichida absoluteli ikki belgi va bitta oddiy abzats bor. Nechta belgi oddiy oqimdan chiqarilgan?',2,'Оба absolute-элемента не резервируют место в потоке.','Ikkala absolute element oqimda joy saqlamaydi.'),
- screen('workshop','explanation','Практика: каталог со значками\nЗа 30 минут создайте четыре карточки в двухколоночной Grid-сетке. В каждой карточке добавьте значок в верхнем углу через relative/absolute. Оставьте место длинному заголовку.\nПроверка: значения не перекрываются, grid-колонки согласованы, порядок HTML остаётся логичным. Замените название самым длинным из группы и увеличьте масштаб. Если появилось перекрытие, исправьте резерв места, а не случайную координату одного слова.',
- 'Mashq: belgili katalog\n30 daqiqada ikki ustunli Gridda to‘rtta karta yarating. Har kartaning yuqori burchagiga relative/absolute orqali belgi qo‘shing. Uzun sarlavhaga joy qoldiring.\nTekshiring: mazmun bir-birini yopmaydi, ustunlar mos, HTML tartibi mantiqli. Eng uzun nomni qo‘yib masshtabni oshiring. Yopilish bo‘lsa, bitta so‘z koordinatasini emas, ajratilgan joyni tuzating.'),
- screen('summary','summary','Общая раскладка и локальная позиция\nFlexbox/Grid организуют содержимое. relative создаёт удобную опору; absolute помещает локальный элемент и не сохраняет его место. z-index сравнивается внутри контекста.\nСледующий урок проверит все эти решения на узком экране: сама сетка тоже должна уметь меняться.',
- 'Umumiy maket va mahalliy joy\nFlexbox/Grid mazmunni tartiblaydi. relative qulay tayanch, absolute mahalliy elementni joylaydi va joyini saqlamaydi. z-index kontekst ichida taqqoslanadi.\nKeyingi dars bu yechimlarni tor ekranda tekshiradi: tarmoqning o‘zi ham o‘zgara olsin.')])
+"""CSS 08 · Position (+ one Grid intro screen) — rewritten 2026-11-14 in the owner's style.
+
+Owner decision: relative/absolute only (no sticky/fixed/z-index); Grid as a single
+"good to know" screen.
+"""
+from .common import lesson, screen, check
+
+CARD = '<div class="card">\n  <span class="badge">NEW</span>\n  <h3>CSS course</h3>\n  <p>12 lessons</p>\n</div>'
+CARD_CSS = '.card { width: 220px; padding: 24px; background-color: #f3ebff; border-radius: 10px; }\n.badge { background-color: #e07a2e; color: white; padding: 2px 8px; border-radius: 6px; }'
+
+LESSON = lesson(14, 'css-position', 'Position: значок в углу и основы Grid', 'Position: burchakdagi belgi va Grid asoslari',
+ 'Научимся ставить маленький элемент в нужное место блока — значок «NEW», крестик, подпись на картинке — и коротко познакомимся с Grid.',
+ 'Kichik elementni blokning kerakli joyiga qo‘yishni o‘rganamiz — «NEW» belgisi, xoch, rasmdagi yozuv — va Grid bilan qisqacha tanishamiz.',
+ 'Flexbox, отступы, рамки.', 'Flexbox, oraliqlar, ramkalar.',
+ 'Применять position: relative у родителя и position: absolute с top/right/bottom/left у ребёнка; узнавать grid-template-columns.',
+ 'Ota-blokda position: relative va bolada top/right/bottom/left bilan position: absolute qo‘llash; grid-template-columns ni tanish.', [
+ screen('intro', 'concept',
+  'Зачем нужен position\n'
+  'Flex раскладывает блоки по порядку. А иногда маленький элемент нужно поставить **в точное место** поверх блока: значок «NEW» в углу карточки, крестик в окне, число на иконке корзины.\n'
+  'Для этого есть **position**. Запомните: flex — для общей раскладки, position — для маленьких деталей.',
+  'position nima uchun kerak\n'
+  'Flex bloklarni tartib bilan joylaydi. Lekin ba’zan kichik elementni blok ustida **aniq joyga** qo‘yish kerak: karta burchagidagi «NEW» belgisi, oynadagi xoch, savatcha belgisidagi son.\n'
+  'Buning uchun **position** bor. Eslab qoling: flex — umumiy joylashuv uchun, position — kichik detallar uchun.',
+  CARD, CARD_CSS + '\n.card { position: relative; }\n.badge { position: absolute; top: 10px; right: 10px; }'),
+ screen('relative-absolute', 'comparison',
+  'relative у родителя, absolute у ребёнка\n'
+  '**position: absolute** (абсолютно) вынимает элемент из потока и ставит его по координатам **top / right / bottom / left**. Отсчёт идёт от ближайшего родителя с **position: relative**.\n'
+  'В варианте A у карточки нет relative — значок улетел в угол **всей страницы**. В варианте B у карточки `position: relative` — значок в углу **карточки**. Запомните пару: родителю relative, ребёнку absolute.',
+  'Ota-blokka relative, bolaga absolute\n'
+  '**position: absolute** (mutlaq) elementni oqimdan chiqaradi va uni **top / right / bottom / left** koordinatalari bo‘yicha qo‘yadi. Hisob **position: relative** li eng yaqin ota-blokdan boshlanadi.\n'
+  'A variantida kartada relative yo‘q — belgi **butun sahifa** burchagiga uchib ketdi. B variantida kartada `position: relative` — belgi **karta** burchagida. Juftlikni eslab qoling: ota-blokka relative, bolaga absolute.',
+  CARD, 'body { padding: 30px; }\n' + CARD_CSS + '\n.badge { position: absolute; top: 10px; right: 10px; }',
+  other_html=CARD, other_css='body { padding: 30px; }\n' + CARD_CSS + '\n.card { position: relative; }\n.badge { position: absolute; top: 10px; right: 10px; }'),
+ screen('corners', 'code',
+  'Координаты: top, right, bottom, left\n'
+  '`top: 10px` — 10 пикселей от **верхнего** края родителя, `right: 10px` — от **правого**, `bottom` — от нижнего, `left` — от левого. Обычно пишут два: один по вертикали, один по горизонтали.\n'
+  'Здесь четыре значка в четырёх углах одной карточки — сравните их координаты в CSS.',
+  'Koordinatalar: top, right, bottom, left\n'
+  '`top: 10px` — ota-blokning **yuqori** chetidan 10 piksel, `right: 10px` — **o‘ng** chetidan, `bottom` — pastki chetidan, `left` — chap chetidan. Odatda ikkitasi yoziladi: bittasi vertikal, bittasi gorizontal.\n'
+  'Bu yerda bitta kartaning to‘rt burchagida to‘rtta belgi — ularning CSS dagi koordinatalarini solishtiring.',
+  '<div class="card">\n  <span class="tl">top left</span>\n  <span class="tr">top right</span>\n  <span class="bl">bottom left</span>\n  <span class="br">bottom right</span>\n</div>',
+  '.card { position: relative; height: 160px; background-color: #f3ebff; }\nspan { position: absolute; background-color: #e07a2e; color: white; padding: 2px 6px; font-size: 12px; }\n.tl { top: 10px; left: 10px; }\n.tr { top: 10px; right: 10px; }\n.bl { bottom: 10px; left: 10px; }\n.br { bottom: 10px; right: 10px; }'),
+ screen('close', 'code',
+  'Крестик в окне\n'
+  'Окно `.modal` — `position: relative`. Кнопка-крестик `.close` — `position: absolute; top: 8px; right: 8px`.\n'
+  'Текст окна при этом стоит как обычно: absolute-элемент **не толкает** соседей.',
+  'Oynadagi xoch\n'
+  '`.modal` oynasi — `position: relative`. `.close` xoch tugmasi — `position: absolute; top: 8px; right: 8px`.\n'
+  'Oyna matni odatdagidek turadi: absolute element qo‘shnilarni **surmaydi**.',
+  '<div class="modal">\n  <button class="close">X</button>\n  <p>Your order is ready.</p>\n</div>',
+  '.modal {\n  position: relative;\n  width: 260px;\n  padding: 24px;\n  border: 1px solid #c7bed6;\n}\n.close {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n}'),
+ screen('caption', 'code',
+  'Подпись поверх картинки\n'
+  'Подпись `.caption` прижата к **низу** картинки: `bottom: 0`, а `left: 0; right: 0` растягивают её на всю ширину. Полупрозрачный фон `rgba` оставляет картинку видной.\n'
+  'Так делают подписи в галереях и на баннерах.',
+  'Rasm ustidagi yozuv\n'
+  '`.caption` yozuvi rasmning **pastiga** taqalgan: `bottom: 0`, `left: 0; right: 0` esa uni butun kenglikka cho‘zadi. Yarim shaffof `rgba` fon rasmni ko‘rinadigan qoldiradi.\n'
+  'Galereya va bannerlardagi yozuvlar shunday qilinadi.',
+  '<div class="photo">\n  <img src="images/course.svg" alt="Planet" width="240">\n  <p class="caption">Our planet</p>\n</div>',
+  '.photo { position: relative; width: 240px; }\n.caption {\n  position: absolute;\n  bottom: 0;\n  left: 0;\n  right: 0;\n  margin: 0;\n  padding: 6px;\n  background-color: rgba(0, 0, 0, 0.6);\n  color: white;\n}'),
+ screen('cart', 'code',
+  'Число на иконке корзины\n'
+  'Отрицательные координаты выносят элемент **за край** родителя: `top: -8px; right: -8px`. Кружок из `width`, `height` и `border-radius: 50%`.\n'
+  'Такой счётчик есть почти в каждом интернет-магазине — пригодится в Django-проекте.',
+  'Savatcha belgisidagi son\n'
+  'Manfiy koordinatalar elementni ota-blok **chetidan tashqariga** chiqaradi: `top: -8px; right: -8px`. Doiracha `width`, `height` va `border-radius: 50%` dan.\n'
+  'Bunday hisoblagich deyarli har bir internet-do‘konda bor — Django loyihasida kerak bo‘ladi.',
+  '<button class="cart">\n  Cart\n  <span class="count">3</span>\n</button>',
+  'body { padding: 20px; }\n.cart { position: relative; padding: 10px 20px; }\n.count {\n  position: absolute;\n  top: -8px;\n  right: -8px;\n  width: 20px;\n  height: 20px;\n  border-radius: 50%;\n  background-color: red;\n  color: white;\n  font-size: 12px;\n}'),
+ screen('grid', 'code',
+  'Для знакомства: Grid\n'
+  '**Grid** (сетка) делит блок на колонки: `display: grid` и `grid-template-columns: 1fr 1fr 1fr` — три одинаковые колонки (`1fr` — «одна доля»). Похоже на колонки Bootstrap.\n'
+  'Всё это можно сделать и через flex + wrap + gap, поэтому мы используем flex. Grid просто полезно узнавать, если встретите его в чужом коде.',
+  'Tanishish uchun: Grid\n'
+  '**Grid** (to‘r) blokni ustunlarga bo‘ladi: `display: grid` va `grid-template-columns: 1fr 1fr 1fr` — uchta bir xil ustun (`1fr` — «bitta ulush»). Bootstrap ustunlariga o‘xshaydi.\n'
+  'Bularning hammasini flex + wrap + gap orqali ham qilish mumkin, shuning uchun biz flex ishlatamiz. Grid ni boshqalarning kodida uchratsangiz, tanib olish foydali.',
+  '<div class="grid">\n  <div>HTML</div>\n  <div>CSS</div>\n  <div>Python</div>\n  <div>OOP</div>\n  <div>Django</div>\n  <div>Git</div>\n</div>',
+  '.grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n  gap: 10px;\n}\n.grid div { padding: 16px; background-color: #f3ebff; }'),
+ check('parent', 'Кому relative?\nЗначок `.badge` (absolute) лежит внутри `.card`, а `.card` — внутри `body`. Значок должен стоять в углу карточки. Сколько элементов должны получить `position: relative`? Введите число.',
+  'Kimga relative?\n`.badge` belgisi (absolute) `.card` ichida, `.card` esa `body` ichida. Belgi karta burchagida turishi kerak. Nechta element `position: relative` olishi kerak? Sonni kiriting.',
+  1, 'Только карточке: отсчёт идёт от ближайшего родителя с relative.', 'Faqat kartaga: hisob relative li eng yaqin ota-blokdan boshlanadi.'),
+ screen('workshop', 'explanation',
+  'Практика: карточка товара со значками\n'
+  'Сделайте карточку товара с картинкой. В левом верхнем углу — значок `-20%`, в правом верхнем — сердечко ♥. Внизу картинки — полупрозрачная подпись с названием.\n'
+  'Не забудьте: карточке `position: relative`, всем значкам — `position: absolute`.',
+  'Amaliyot: belgili mahsulot kartasi\n'
+  'Rasmli mahsulot kartasini yarating. Chap yuqori burchakda — `-20%` belgisi, o‘ng yuqorida — yurakcha ♥. Rasm pastida — nomli yarim shaffof yozuv.\n'
+  'Unutmang: kartaga `position: relative`, barcha belgilarga — `position: absolute`.'),
+ screen('summary', 'summary',
+  'Position и Grid\n'
+  'Родителю `position: relative`, ребёнку `position: absolute` и координаты `top`, `right`, `bottom`, `left` (можно отрицательные). Absolute не толкает соседей.\n'
+  'Grid — `display: grid` и `grid-template-columns`, для знакомства. Следующая тема — адаптивность: сайт на телефоне.',
+  'Position va Grid\n'
+  'Ota-blokka `position: relative`, bolaga `position: absolute` va `top`, `right`, `bottom`, `left` koordinatalari (manfiy ham mumkin). Absolute qo‘shnilarni surmaydi.\n'
+  'Grid — `display: grid` va `grid-template-columns`, tanishish uchun. Keyingi mavzu — moslashuvchanlik: telefondagi sayt.'),
+])

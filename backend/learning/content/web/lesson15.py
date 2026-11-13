@@ -1,46 +1,104 @@
-from .common import lesson,screen,lab,check
-CARDS='<div class="page"><h1>Our courses</h1><div class="courses"><div class="card"><h2>HTML</h2><p>Build the structure.</p></div><div class="card"><h2>Python backend</h2><p>Process data and create useful applications.</p></div></div></div>'
-CSS='''* { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, sans-serif; color: #25324a; }
-.page { width: 100%; max-width: 900px; margin-inline: auto; padding: 20px; }
-.courses { display: grid; grid-template-columns: 1fr; gap: 16px; }
-.card { min-width: 0; padding: 20px; border: 1px solid #7960a8; border-radius: 12px; overflow-wrap: anywhere; }
-@media (min-width: 480px) {
-  .courses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}'''
-LESSON=lesson(15,'css-responsive','Основы адаптивности','Moslashuvchanlik asoslari',
- 'Проверьте одну страницу на разных ширинах и меняйте раскладку по потребностям содержимого.',
- 'Bir sahifani turli kenglikda tekshirib, maketni mazmun ehtiyojiga qarab o‘zgartiring.',
- 'Box model, Flexbox/Grid, формы и обычный поток.','Blok modeli, Flexbox/Grid, forma va oddiy oqim.',
- 'Применять viewport, fluid widths, media queries и переносы; проверять узкий экран, увеличение и длинные строки.',
- 'viewport, moslashuvchi kenglik, media query va ko‘chishni ishlatish; tor ekran, kattalashtirish va uzun satrni tekshirish.',[
- screen('goal','concept','Адаптивность сохраняет содержание\nНа узком экране читатель должен видеть те же курсы, поля и действия. Обычно меняются колонки, промежутки и расположение, а не исчезает половина материала.\nНачните с одной читаемой колонки. Добавляйте вторую только когда содержимому действительно хватает места.',
- 'Moslashuvchanlik mazmunni saqlaydi\nTor ekranda ham shu kurs, maydon va amallar ko‘rinsin. Odatda ustun, oraliq va joylashuv o‘zgaradi, materialning yarmi yo‘qolmaydi.\nBitta o‘qiladigan ustundan boshlang. Ikkinchisini faqat mazmunga joy yetganda qo‘shing.'),
- screen('viewport','explanation','Скажите мобильному браузеру ширину\nВ head нужна строка <meta name="viewport" content="width=device-width, initial-scale=1">. Она связывает область раскладки с шириной устройства. Сам CSS после этого всё равно должен быть гибким.\nНе запрещайте масштабирование через user-scalable=no. Ученик должен иметь возможность увеличить текст.',
- 'Mobil brauzerga kenglikni ayting\nheadda <meta name="viewport" content="width=device-width, initial-scale=1"> kerak. U maket sohasini qurilma kengligiga bog‘laydi. CSS baribir moslashuvchan bo‘lishi lozim.\nuser-scalable=no bilan kattalashtirishni taqiqlamang. O‘quvchi matnni kattalashtira olsin.'),
- screen('fluid','code','Сначала гибкая ширина\nwidth: 100%, max-width и padding дают колонке возможность сужаться. border-box включает padding в ширину. Картинке нужны max-width: 100% и height: auto.\nДля текста не задаём фиксированную высоту. Более длинный перевод должен увеличивать блок, а не пропадать.',
- 'Avval moslashuvchi kenglik\nwidth: 100%, max-width va padding ustunni torayishga moslaydi. border-box paddingni kenglikka kiritadi. Rasmga max-width: 100% va height: auto kerak.\nMatnga qatʼiy balandlik bermaymiz. Uzunroq tarjima blokni kattalashtirsin, yo‘qolmasin.',
- '<div class="page"><h1>Learning journal</h1><img src="images/course.svg" alt="Learning planet" width="220"><p>A longer description can wrap naturally.</p></div>',
- '* { box-sizing: border-box; }\n.page { width: 100%; max-width: 700px; padding: 20px; margin-inline: auto; }\nimg { max-width: 100%; height: auto; }'),
- screen('query','code','Media query добавляет условие\nСначала .courses имеет одну колонку. При min-width: 480px включаются две. Значение 480 выбрано для этого учебного содержимого, а не как универсальная граница всех телефонов.\nУсловие проверяет ширину viewport, не ширину карточки. CSS внутри скобок использует тот же синтаксис правил.',
- 'Media query shart qo‘shadi\nAvval .courses bitta ustun. min-width: 480pxda ikkita bo‘ladi. 480 shu o‘quv mazmuniga mos tanlangan, barcha telefonlar uchun universal chegara emas.\nShart karta emas, viewport kengligini tekshiradi. Qavs ichidagi CSS odatiy qoida sintaksisidan foydalanadi.',CARDS,CSS),
- lab('viewport-lab','Измените ширину результата\nВыберите 320, 480 или 640 CSS-пикселей. До порога карточки идут одной колонкой, начиная с 480 — двумя, если окну примера доступна такая ширина.\nСмотрите на фактическую ширину, указанную у результата: на маленьком устройстве пример ограничен доступным местом. Проверьте, что текст и поля не обрезаны.',
- 'Natija kengligini o‘zgartiring\n320, 480 yoki 640 CSS pikselini tanlang. Chegaragacha bitta ustun, 480dan ikkita, agar namuna oynasida shuncha joy bo‘lsa.\nNatija yonidagi haqiqiy kenglikka qarang: kichik qurilmada namuna mavjud joy bilan cheklanadi. Matn va maydonlar kesilmasin.',CARDS,CSS,kind='viewport'),
- screen('flex-wrap','code','Flexbox тоже умеет переносить\nНавигации часто достаточно display: flex, flex-wrap: wrap и gap. Длинная ссылка должна переноситься или оставаться в доступном элементе. min-width: 0 помогает flex/grid-детям сжиматься при длинном содержимом.\nНе исправляйте переполнение всего сайта одним overflow-x: hidden: так можно спрятать причину и содержимое.',
- 'Flexbox ham yangi qatorga o‘tadi\nNavigatsiyaga ko‘pincha display: flex, flex-wrap: wrap va gap yetadi. Uzun havola ko‘chsin yoki ochiq elementda qolsin. min-width: 0 flex/grid bolalariga uzun mazmunda torayishga yordam beradi.\nButun sayt sig‘masligini bitta overflow-x: hidden bilan yashirmang: sabab va mazmun yo‘qolishi mumkin.',
- '<nav class="links"><a href="#html">HTML course</a><a href="#python">Python backend course</a><a href="#contact">Contact teacher</a></nav>',
- '.links { display: flex; flex-wrap: wrap; gap: 12px; }\n.links a { padding: 12px; border: 1px solid #654296; border-radius: 8px; overflow-wrap: anywhere; }'),
- screen('form','code','Поля должны помещаться вместе с padding\nНа узком экране форма обычно становится одной колонкой. Поля получают width: 100%, min-width: 0 и border-box. Label остаётся над полем, кнопка доступна без точного попадания в маленький значок.\nНе уменьшайте шрифт до нечитаемого размера, чтобы насильно вместить несколько колонок.',
- 'Maydon padding bilan birga sig‘sin\nTor ekranda forma odatda bitta ustun. Maydonlarga width: 100%, min-width: 0 va border-box beriladi. Label tepada qoladi, tugma kichik belgiga aniq tegishni talab qilmaydi.\nKo‘p ustunni majburan sig‘dirish uchun shriftni o‘qib bo‘lmaydigan darajada kichraytirmang.',
- '<form class="application"><label>Name<input name="student"></label><label>Email<input name="email" type="email"></label><button type="button">Apply</button></form>',
- '* { box-sizing: border-box; }\n.application { display: grid; gap: 16px; max-width: 500px; }\nlabel { display: grid; gap: 6px; }\ninput, button { width: 100%; min-width: 0; padding: 12px; font: inherit; }'),
- screen('zoom','explanation','Проверяйте не только телефон\nУвеличение масштаба до 200% уменьшает доступное место для раскладки. Проверяйте длинные названия, ошибки формы, RU/UZ и клавиатурный фокус.\nОриентиры: нет потери текста, действия остаются доступны, порядок чтения не меняется. Таблица может иметь собственную прокрутку, но обычная страница не должна требовать постоянного движения вбок.',
- 'Faqat telefonni tekshirmang\n200% kattalashtirish maket uchun mavjud joyni kamaytiradi. Uzun nom, forma xatosi, RU/UZ va klaviatura fokusini tekshiring.\nMezonlar: matn yo‘qolmaydi, amallar ochiq, o‘qish tartibi o‘zgarmaydi. Jadval o‘z aylantirishiga ega bo‘lishi mumkin, oddiy sahifa esa doim yon tomonga surishni talab qilmasin.'),
- screen('breakpoint','explanation','Границу выбирает содержание\nМедленно сужайте окно. Когда две карточки становятся тесными, это кандидат на breakpoint. Не собирайте длинный список моделей устройств.\nПроверяйте ширину прямо перед границей и сразу после неё. Если перенос происходит раньше, возможно, проблему решают gap, max-width или wrap без новой media query.',
- 'Chegarani mazmun belgilaydi\nOynani sekin toraytiring. Ikki karta siqila boshlagan joy breakpointga nomzod. Qurilma modellarining uzun ro‘yxatini tuzmang.\nChegaradan oldin va keyin tekshiring. Ertaroq ko‘chish bo‘lsa, yangi media querysiz gap, max-width yoki wrap yetishi mumkin.'),
- check('query-check','Прочитайте условие\nПравило @media (min-width: 600px) включает две колонки. При ширине 500px базовая раскладка имеет одну колонку. Сколько колонок будет при 500px?',
- 'Shartni o‘qing\n@media (min-width: 600px) ikki ustunni yoqadi. 500pxda asosiy maket bitta ustun. 500pxda nechta ustun bo‘ladi?',1,'500 меньше 600: дополнительное правило не включается.','500 600dan kichik: qo‘shimcha qoida yoqilmaydi.'),
- screen('workshop','explanation','Практика: три проверки одной страницы\nЗа 30 минут адаптируйте каталог с формой: одна колонка по умолчанию, две для карточек при достаточном месте, гибкие поля и изображения.\nПроверьте 320–360px, среднюю ширину и широкий экран. Отдельно увеличьте масштаб до 200% и вставьте длинный узбекский заголовок. Запишите найденные ошибки и исправления. Партнёр должен пройти страницу сверху вниз и заполнить форму без горизонтального поиска элементов.',
- 'Mashq: bir sahifaning uch tekshiruvi\n30 daqiqada formali katalogni moslang: odatda bitta ustun, joy yetganda kartalar ikkita, maydon va rasmlar moslashuvchan.\n320–360px, o‘rta va keng ekranni tekshiring. Alohida 200% kattalashtirib, uzun o‘zbekcha sarlavha qo‘ying. Xato va tuzatishlarni yozing. Sherik sahifani yuqoridan pastga o‘tib, elementlarni yon tomondan izlamasdan formani to‘ldirsin.'),
- screen('summary','summary','Адаптивность — проверяемое поведение\nViewport задаёт правильную область раскладки; гибкие размеры уменьшают необходимость исключений; media query меняет правила при условии. Содержание и действия сохраняются.\nСледующий урок объединит всё в одной странице курса и проведёт приёмку по понятным критериям.',
- 'Moslashuvchanlik tekshiriladigan xatti-harakat\nViewport to‘g‘ri maket sohasini beradi; moslashuvchi o‘lcham istisnolarni kamaytiradi; media query shartda qoidani o‘zgartiradi. Mazmun va amallar saqlanadi.\nKeyingi dars hammasini bitta kurs sahifasiga birlashtirib, aniq mezon bilan tekshiradi.')])
+"""CSS 09 · Responsive basics — rewritten 2026-11-14 in the owner's style.
+
+Viewport meta, max-width containers, fluid images, one @media rule, flex-wrap.
+The interactive viewport lab is kept.
+"""
+from .common import lesson, screen, lab, check
+
+CARDS = '<div class="cards">\n  <div class="card">HTML</div>\n  <div class="card">CSS</div>\n  <div class="card">Python</div>\n</div>'
+CSS = ('.cards { display: flex; gap: 12px; }\n.card { flex: 1; padding: 16px; background-color: #e8dbff; border: 1px solid #654296; }\n'
+       '@media (max-width: 480px) {\n  .cards { flex-direction: column; }\n}')
+
+LESSON = lesson(15, 'css-responsive', 'Адаптивность: сайт на телефоне', 'Moslashuvchanlik: telefondagi sayt',
+ 'Сделаем так, чтобы страница хорошо выглядела и на компьютере, и на телефоне: viewport, резиновая ширина, картинки и @media.',
+ 'Sahifa kompyuterda ham, telefonda ham yaxshi ko‘rinishini taʼminlaymiz: viewport, moslashuvchi kenglik, rasmlar va @media.',
+ 'Flexbox, отступы, размеры.', 'Flexbox, oraliqlar, o‘lchamlar.',
+ 'Подключать meta viewport, использовать max-width и margin: 0 auto, max-width: 100% для картинок, писать @media (max-width: …) и flex-wrap.',
+ 'meta viewport ulash, max-width va margin: 0 auto, rasmlar uchun max-width: 100% ishlatish, @media (max-width: …) va flex-wrap yozish.', [
+ screen('intro', 'concept',
+  'Что такое адаптивность\n'
+  '**Адаптивный сайт** (подстраивается под экран) на компьютере показывает карточки в ряд, а на телефоне — друг под другом. Содержимое то же, меняется только расположение.\n'
+  'Больше половины людей открывают сайты с телефона, поэтому это проверяют всегда. Запомните: широко — в ряд, узко — в колонку.',
+  'Moslashuvchanlik nima\n'
+  '**Moslashuvchan sayt** (ekranga moslashadi) kompyuterda kartalarni qatorda, telefonda esa bir-birining ostida ko‘rsatadi. Mazmun o‘sha, faqat joylashuv o‘zgaradi.\n'
+  'Odamlarning yarmidan ko‘pi saytlarni telefondan ochadi, shuning uchun bu doim tekshiriladi. Eslab qoling: keng — qatorda, tor — ustunda.',
+  CARDS, CSS),
+ screen('viewport', 'explanation',
+  'Строка viewport в head\n'
+  'Без неё телефон показывает сайт как маленькую копию компьютерной версии. Эта строка говорит: «ширина страницы = ширина экрана телефона»:\n'
+  '`<meta name="viewport" content="width=device-width, initial-scale=1">`\n'
+  'Она уже есть в каркасе, который VS Code вставляет по `!`. Просто не удаляйте её.',
+  'head dagi viewport qatori\n'
+  'Usiz telefon saytni kompyuter versiyasining kichik nusxasi kabi ko‘rsatadi. Bu qator aytadi: «sahifa kengligi = telefon ekrani kengligi»:\n'
+  '`<meta name="viewport" content="width=device-width, initial-scale=1">`\n'
+  'U VS Code `!` orqali qo‘yadigan tuzilmada allaqachon bor. Shunchaki uni o‘chirmang.'),
+ screen('container', 'code',
+  'Резиновая ширина: max-width\n'
+  'Не задавайте блокам фиксированную ширину вроде `width: 900px` — на телефоне блок вылезет за экран. Пишите **max-width** (не шире чем) и `margin: 0 auto`.\n'
+  'Тогда на компьютере блок 600px по центру, а на телефоне он сам становится уже.',
+  'Moslashuvchi kenglik: max-width\n'
+  'Bloklarga `width: 900px` kabi qatʼiy kenglik bermang — telefonda blok ekrandan chiqib ketadi. **max-width** (bundan keng emas) va `margin: 0 auto` yozing.\n'
+  'Unda kompyuterda blok markazda 600px, telefonda esa o‘zi torayadi.',
+  '<div class="page">\n  <h2>Blog</h2>\n  <p>Short notes about learning to code.</p>\n</div>',
+  '.page {\n  max-width: 600px;\n  margin: 0 auto;\n  padding: 16px;\n  background-color: #f3ebff;\n}'),
+ screen('images', 'code',
+  'Картинки не должны вылезать\n'
+  'Большая картинка на узком экране вылезет за край. Одно правило для всех картинок решает это: `max-width: 100%` и `height: auto` — картинка не шире своего блока и не сплющивается.\n'
+  'Запомните: это правило пишут в начале почти каждого style.css.',
+  'Rasmlar chiqib ketmasin\n'
+  'Katta rasm tor ekranda chetdan chiqib ketadi. Barcha rasmlar uchun bitta qoida buni hal qiladi: `max-width: 100%` va `height: auto` — rasm o‘z blokidan keng emas va yassilanmaydi.\n'
+  'Eslab qoling: bu qoida deyarli har bir style.css boshida yoziladi.',
+  '<img src="images/course.svg" alt="Planet" width="900">',
+  'img {\n  max-width: 100%;\n  height: auto;\n}'),
+ screen('media', 'code',
+  '@media — правила для узкого экрана\n'
+  '**@media** (условие экрана) включает правила только при нужной ширине: `@media (max-width: 480px) { ... }` — «если экран **уже 480px**, то…».\n'
+  'Здесь на широком экране карточки в ряд, а на узком `flex-direction: column` ставит их в колонку. Правила внутри @media пишем **в конце** файла.',
+  '@media — tor ekran uchun qoidalar\n'
+  '**@media** (ekran sharti) qoidalarni faqat kerakli kenglikda yoqadi: `@media (max-width: 480px) { ... }` — «agar ekran **480px dan tor** bo‘lsa, unda…».\n'
+  'Bu yerda keng ekranda kartalar qatorda, torda esa `flex-direction: column` ularni ustunga qo‘yadi. @media ichidagi qoidalar faylning **oxirida** yoziladi.',
+  CARDS, CSS),
+ lab('viewport-lab',
+  'Поменяйте ширину результата\n'
+  'Выберите ширину 320, 480 или 640 пикселей и смотрите, как карточки перестраиваются. До 480px — колонка, шире — ряд.\n'
+  'Так же проверяйте свой сайт: в Chrome нажмите F12 и значок телефона в панели разработчика.',
+  'Natija kengligini o‘zgartiring\n'
+  '320, 480 yoki 640 piksel kenglikni tanlang va kartalar qanday qayta joylashishini kuzating. 480px gacha — ustun, kengroq — qator.\n'
+  'O‘z saytingizni ham shunday tekshiring: Chrome da F12 ni va dasturchi panelidagi telefon belgisini bosing.',
+  CARDS, CSS, kind='viewport'),
+ screen('wrap', 'code',
+  'flex-wrap — адаптивность без @media\n'
+  'Карточкам с шириной `180px` и контейнеру с `flex-wrap: wrap` @media даже не нужен: на широком экране они встанут по 3–4 в ряд, на узком — по 1–2.\n'
+  'Это самый простой способ сделать каталог товаров для любого экрана.',
+  'flex-wrap — @media siz moslashuvchanlik\n'
+  '`180px` kenglikdagi kartalar va `flex-wrap: wrap` li konteynerga @media hatto kerak emas: keng ekranda ular qatorda 3–4 tadan, torda 1–2 tadan turadi.\n'
+  'Bu har qanday ekran uchun mahsulotlar katalogini yasashning eng oddiy usuli.',
+  '<div class="shop">\n  <div class="item">Tea</div>\n  <div class="item">Coffee</div>\n  <div class="item">Juice</div>\n  <div class="item">Water</div>\n</div>',
+  '.shop {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n.item {\n  width: 180px;\n  padding: 16px;\n  background-color: #e6f4ed;\n}'),
+ screen('font', 'code',
+  'Меньше заголовок на телефоне\n'
+  'Огромный заголовок на телефоне занимает весь экран. В @media уменьшаем его: на компьютере `40px`, на узком экране `24px`.\n'
+  'В одном @media можно писать сразу несколько правил.',
+  'Telefonda kichikroq sarlavha\n'
+  'Ulkan sarlavha telefonda butun ekranni egallaydi. @media da uni kichraytiramiz: kompyuterda `40px`, tor ekranda `24px`.\n'
+  'Bitta @media ichida birdaniga bir nechta qoida yozish mumkin.',
+  '<h1>Learn web development</h1>\n<p>Start today.</p>',
+  'h1 { font-size: 40px; }\n@media (max-width: 480px) {\n  h1 { font-size: 24px; }\n  p { font-size: 14px; }\n}'),
+ check('media-check', 'Сработает ли @media?\nПравило `@media (max-width: 600px)`. Ширина экрана телефона — 390px. Введите 1, если правило сработает, или 0, если нет.',
+  '@media ishlaydimi?\n`@media (max-width: 600px)` qoidasi. Telefon ekrani kengligi — 390px. Qoida ishlasa 1, ishlamasa 0 kiriting.',
+  1, '390 меньше 600, значит экран «уже 600px» — правило работает.', '390 600 dan kichik, demak ekran «600px dan tor» — qoida ishlaydi.'),
+ screen('workshop', 'explanation',
+  'Практика: страница для телефона\n'
+  'Возьмите страницу с шапкой и карточками. Проверьте `meta viewport`, сделайте контейнер `max-width: 900px; margin: 0 auto`, картинкам — `max-width: 100%`.\n'
+  'Добавьте `@media (max-width: 600px)`: шапка и карточки встают в колонку, меню прячется или уменьшается. Проверьте в Chrome через F12.',
+  'Amaliyot: telefon uchun sahifa\n'
+  'Sarlavha qismi va kartalari bor sahifani oling. `meta viewport` ni tekshiring, konteynerni `max-width: 900px; margin: 0 auto`, rasmlarni — `max-width: 100%` qiling.\n'
+  '`@media (max-width: 600px)` qo‘shing: sarlavha qismi va kartalar ustunga turadi, menyu yashirinadi yoki kichrayadi. Chrome da F12 orqali tekshiring.'),
+ screen('summary', 'summary',
+  'Адаптивность\n'
+  '`meta viewport` в head, `max-width` + `margin: 0 auto` вместо фиксированной ширины, `img { max-width: 100%; height: auto; }`, `@media (max-width: …)` для узких экранов, `flex-wrap: wrap` для каталогов.\n'
+  'Следующая тема — итог: верстаем макет logoipsum целиком.',
+  'Moslashuvchanlik\n'
+  'head da `meta viewport`, qatʼiy kenglik o‘rniga `max-width` + `margin: 0 auto`, `img { max-width: 100%; height: auto; }`, tor ekranlar uchun `@media (max-width: …)`, kataloglar uchun `flex-wrap: wrap`.\n'
+  'Keyingi mavzu — yakun: logoipsum maketini to‘liq yasaymiz.'),
+])

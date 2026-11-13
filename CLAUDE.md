@@ -24,7 +24,7 @@ Read `AGENTS.md` first (project rules and the full history of approved decisions
 ## Status (2026-11-14)
 - HTML 01–06 audited against slides and extended (text formatting, comments, lorem, target, semantic tags on the owner's logoipsum mock-up, login form). Commands: `update_html_additions`, `update_html_homework --lesson N`.
 - All 30 HTML homework tasks redesigned (`content/web/html_homework_v2.py`).
-- CSS (owner-approved scope 2026-11-14, see PROGRESS): lesson 03 «Цвета и фоны» rewritten as the sample (`update_css_lesson --lesson 9`); remaining CSS lessons follow after his review. Then Python gaps, then Django.
+- CSS 01–10 rewritten in the owner style + Practice tab and homework (3+3 per lesson). Commands: `update_css_lesson --lesson N`, `update_css_tasks`. Next: Python gaps, then Django.
 
 ## Running
 - Backend: `DJANGO_DEBUG=1 LU_SQLITE=1 backend/.venv/bin/python backend/manage.py runserver 127.0.0.1:8000`

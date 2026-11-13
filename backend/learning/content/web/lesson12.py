@@ -1,42 +1,111 @@
-from .common import lesson,screen,lab,check
-ITEMS='<div class="row">Before <span class="demo">HTML</span> <span class="demo">CSS</span> after</div>'
-LESSON=lesson(12,'css-display','Display, переполнение и состояния','Display, sig‘maslik va holatlar',
- 'Научитесь видеть поток документа, сохранять длинный контент и оформлять поля с заметным фокусом.',
- 'Hujjat oqimini tushunish, uzun mazmunni saqlash va maydonlarni ko‘rinadigan fokus bilan bezashni o‘rganing.',
- 'Box model, типографика и HTML-формы.','Blok modeli, tipografiya va HTML formalar.',
- 'Различать block/inline/inline-block/none, выбирать overflow и создавать доступные hover/focus-состояния.',
- 'block/inline/inline-block/noneni ajratish, overflow tanlash va qulay hover/focus holatlarini yaratish.',[
- screen('flow','concept','Элементы участвуют в потоке\nБез специальной раскладки браузер располагает элементы по обычному потоку: блоки идут один за другим, строчные элементы заполняют строки. display меняет участие элемента в раскладке.\nНе путайте HTML-смысл элемента с его CSS-поведением: ссылка может выглядеть как блок, но остаётся ссылкой.',
- 'Elementlar oqimda qatnashadi\nMaxsus maketsiz brauzer odatiy oqimdan foydalanadi: bloklar ketma-ket, satr elementlari satr ichida joylashadi. display elementning joylashish turini o‘zgartiradi.\nHTML maʼnosi va CSS xatti-harakatini adashtirmang: havola blok ko‘rinsa ham havola bo‘lib qoladi.'),
- lab('display','Сравните три вида отображения\nВ inline элементы остаются в строке, а width не работает как у блока. В block каждый начинает отдельную строку. inline-block остаётся в строке и принимает ширину.\nСледите за словами Before и after: они помогают увидеть, как меняется поток вокруг элементов.',
- 'Uch ko‘rinishni solishtiring\ninlineda element satrda qoladi, width blokdagidek ishlamaydi. blockda har biri yangi qator boshlaydi. inline-block satrda qolib kenglik oladi.\nBefore va after so‘zlarini kuzating: ular atrofdagi oqim o‘zgarishini ko‘rsatadi.',ITEMS,'.demo { width: 110px; padding: 8px; background: #e8dbff; border: 1px solid #654296; }\n.row { line-height: 2.5; }',property='display',values=('inline','block','inline-block')),
- screen('hidden','comparison','display: none убирает место\nЭлемент с display: none не занимает место в раскладке и обычно не доступен вспомогательным технологиям. opacity: 0 делает его невидимым, но место и интерактивность могут остаться.\nСравните промежуток между First и Third. Не используйте прозрачность как универсальный способ скрыть недоступную кнопку.',
- 'display: none joyni olib tashlaydi\ndisplay: noneli element maketda joy egallamaydi va odatda yordamchi texnologiyaga ham ko‘rinmaydi. opacity: 0 uni yashiradi, ammo joy va interaktivlik qolishi mumkin.\nFirst va Third orasini solishtiring. Shaffoflikni o‘chirilgan tugmani yashirishning universal usuli deb qaramang.',
- '<p>First</p><p class="middle">Second</p><p>Third</p>','.middle { display: none; }',other_html='<p>First</p><p class="middle">Second</p><p>Third</p>',other_css='.middle { opacity: 0; }'),
- screen('overflow','code','Переполнение требует решения\nДлинная строка или таблица может не поместиться. overflow: auto создаёт прокрутку там, где она нужна; overflow: hidden отрезает содержимое. Для обычного текста лучше разрешить перенос и рост блока.\nВ примере горизонтальная прокрутка находится у таблицы, а не у всей страницы. Это осмысленное исключение для данных.',
- 'Sig‘magan mazmunga yechim kerak\nUzun satr yoki jadval sig‘masligi mumkin. overflow: auto kerak joyda aylantirish beradi; overflow: hidden mazmunni kesadi. Oddiy matn uchun ko‘chish va blok o‘sishi yaxshiroq.\nNamunada gorizontal aylantirish butun sahifada emas, jadvalda. Maʼlumotlar uchun bu ongli istisnodir.',
- '<div class="table-wrap"><table><tr><th>Course</th><th>Teacher</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th></tr><tr><td>Python</td><td>Ali</td><td>10:00</td><td>12:00</td><td>14:00</td></tr></table></div>',
- '.table-wrap { max-width: 100%; overflow-x: auto; }\ntable { min-width: 520px; border-collapse: collapse; }\nth, td { border: 1px solid #654296; padding: 12px; }'),
- screen('wrapping','code','Длинные слова не должны ломать страницу\noverflow-wrap: anywhere разрешает перенос длинного адреса или идентификатора. max-width: 100% помогает изображениям. Фиксированную высоту обычному абзацу не задаём.\nПроверьте длинное имя курса и адрес. Не прячьте весь остаток текста только для одинаковой высоты карточек.',
- 'Uzun so‘z sahifani buzmasin\noverflow-wrap: anywhere uzun manzil yoki identifikatorni ko‘chirishga ruxsat beradi. max-width: 100% rasmga yordam beradi. Oddiy abzatsga qatʼiy balandlik bermaymiz.\nUzun kurs nomi va manzilni tekshiring. Kartalar balandligi teng bo‘lishi uchun matnning qolganini yashirmang.',
- '<div class="demo">course-registration-confirmation-with-a-very-long-reference-number-123456789</div>', '.demo { max-width: 240px; padding: 16px; border: 1px solid #654296; overflow-wrap: anywhere; }'),
- screen('hover','code','hover — одно из состояний\n:hover применяется, когда указатель находится над элементом. На сенсорном устройстве постоянного наведения нет. Поэтому обязательные действия должны быть доступны без hover.\nНаведите на ссылку, затем переведите фокус клавишей Tab. Оба состояния должны оставаться заметными.',
- 'hover holatlardan biri\n:hover ko‘rsatkich element ustida bo‘lganda ishlaydi. Sensor qurilmada doimiy hover yo‘q. Muhim amallar hoversiz ham ochiq bo‘lsin.\nHavola ustiga kursor olib boring, keyin Tab bilan fokus bering. Ikkala holat sezilsin.',
- '<a href="#details">Course details</a><p id="details">Enrollment information.</p>',
- 'a { color: #654296; text-decoration: underline; }\na:hover { color: #175c42; }\na:focus-visible { outline: 3px solid #aa85ff; outline-offset: 4px; }'),
- screen('focus','code','Фокус показывает, где вы находитесь\n:focus-visible помогает выделить управление с клавиатуры. Не удаляйте outline без равноценной замены. Подпись label должна оставаться видимой и связанной с полем.\nПройдите форму Tab и Shift+Tab. Объясните, как вернуться к предыдущему полю, не используя мышь.',
- 'Fokus joriy joyni ko‘rsatadi\n:focus-visible klaviaturada boshqarilayotgan elementni ajratadi. Teng o‘rinbosarsiz outlineni o‘chirmang. label ko‘rinib, maydonga bog‘langan bo‘lsin.\nFormani Tab va Shift+Tab bilan o‘ting. Sichqonchasiz oldingi maydonga qaytishni tushuntiring.',
- '<p><label for="name">Name</label><br><input id="name" name="name"></p>\n<p><label for="email">Email</label><br><input id="email" name="email" type="email"></p>\n<button type="button">Continue</button>',
- 'input, button { padding: 12px; border: 1px solid #7960a8; border-radius: 8px; font: inherit; }\ninput:focus-visible, button:focus-visible { outline: 3px solid #aa85ff; outline-offset: 3px; }'),
- screen('transition','code','Короткий переход помогает заметить смену\ntransition: background-color 150ms делает смену цвета плавной. Не используйте transition: all без причины и не добавляйте бесконечную анимацию к учебному тексту.\nУчитывайте prefers-reduced-motion. В этом примере при такой настройке переход отключается, действие остаётся доступным.',
- 'Qisqa o‘tish o‘zgarishni ko‘rsatadi\ntransition: background-color 150ms rang almashishini yumshatadi. Sababsiz transition: all va o‘quv matniga cheksiz animatsiya qo‘shmang.\nprefers-reduced-motionni hisobga oling. Namunada bu sozlamada o‘tish o‘chadi, amal ochiq qoladi.',
- '<button type="button">Hover or focus</button>',
- 'button { padding: 14px 20px; background: #eee5ff; border: 1px solid #654296; transition: background-color 150ms; }\nbutton:hover, button:focus-visible { background: #d5c2ff; }\n@media (prefers-reduced-motion: reduce) { button { transition: none; } }'),
- screen('float','explanation','Float — для обтекания, не для сетки карточек\nВ старых материалах float применяли к колонкам. Его исходная задача — обтекание элемента текстом. Для современной раскладки карточек удобнее Flexbox или Grid.\ninline-block тоже не «полная замена float»: это другой способ участия в строке. Следующий урок даст специализированный контейнер для ряда элементов.',
- 'Float matn bilan o‘rash uchun, karta tarmog‘i emas\nEski materiallarda float ustunlar uchun ishlatilgan. Asl vazifasi elementni matn bilan o‘rashdir. Hozirgi karta maketiga Flexbox yoki Grid qulayroq.\ninline-block ham «floatning to‘liq o‘rnini bosuvchi» emas: satrdagi boshqa ishtirok turidir. Keyingi dars qator uchun maxsus konteyner beradi.'),
- check('flow-check','Проверьте исчезновение\nМежду First и Third стоит один блок с display: none. Сколько места этот скрытый блок занимает в обычной раскладке? Введите 0, если места нет.',
- 'Yo‘qolishni tekshiring\nFirst va Third orasida display: noneli bitta blok bor. U oddiy maketda qancha joy egallaydi? Joy bo‘lmasa 0 kiriting.',0,'display: none исключает элемент из раскладки.','display: none elementni maketdan chiqaradi.'),
- screen('workshop','explanation','Практика: доступная форма и длинный контент\nЗа 30 минут оформите форму из HTML-урока: наследуемый шрифт полей, padding, границы, заметный focus-visible и умеренный hover кнопки. Добавьте длинный текст рядом с формой и таблицу в отдельном scroll-контейнере.\nПроверка: вся форма доступна Tab, фокус нигде не теряется, текст не обрезан, горизонтальная прокрутка ограничена таблицей. Уберите мышь и заполните поля только клавиатурой.',
- 'Mashq: qulay forma va uzun mazmun\n30 daqiqada HTML darsidagi formani bezang: maydonda meros shrift, padding, chegara, sezilarli focus-visible va tugmada meʼyoriy hover. Yoniga uzun matn va alohida scroll konteynerdagi jadval qo‘shing.\nTekshiring: butun forma Tab bilan ochiq, fokus yo‘qolmaydi, matn kesilmaydi, gorizontal aylantirish faqat jadvalda. Sichqonchani chetga qo‘yib, formani klaviaturada to‘ldiring.'),
- screen('summary','summary','Поведение важнее скриншота\ndisplay влияет на поток. overflow решает, что делать с избытком содержимого. hover не заменяет фокус и обычное действие. Видимый фокус нужен пользователю клавиатуры.\nТеперь можно перейти к Flexbox: управлению несколькими прямыми детьми одного контейнера.',
- 'Xatti-harakat skrinshotdan muhim\ndisplay oqimga taʼsir qiladi. overflow ortiqcha mazmun bilan nima qilishni belgilaydi. hover fokus va oddiy amal o‘rnini bosa olmaydi. Klaviatura foydalanuvchisiga ko‘rinadigan fokus kerak.\nEndi Flexboxga — bir konteynerning bevosita bolalarini boshqarishga o‘tamiz.')])
+"""CSS 06 · Display and states — rewritten 2026-11-14 in the owner's style (slides css-03 pseudo-classes, css-05 display).
+
+Owner decision: no float, no overflow; add transform next to hover/transition.
+"""
+from .common import lesson, screen, lab, check
+
+LESSON = lesson(12, 'css-display', 'Display и состояния: hover, transition, transform', 'Display va holatlar: hover, transition, transform',
+ 'Разберём, как блоки встают на странице (block, inline, inline-block, none), и оживим кнопки: наведение, фокус, нажатие, плавность и движение.',
+ 'Bloklar sahifada qanday joylashishini (block, inline, inline-block, none) ko‘ramiz va tugmalarni jonlantiramiz: olib borish, fokus, bosish, silliqlik va harakat.',
+ 'Размеры, отступы и рамки.', 'O‘lchamlar, oraliqlar va ramkalar.',
+ 'Применять display: block/inline/inline-block/none, псевдоклассы :hover, :focus, :active, transition и transform: translate/scale/rotate.',
+ 'display: block/inline/inline-block/none, :hover, :focus, :active psevdoklasslari, transition va transform: translate/scale/rotate ni qo‘llash.', [
+ screen('intro', 'concept',
+  'Два вида элементов\n'
+  '**Блочные** (`div`, `p`, `h1`) занимают всю строку и встают друг под другом. **Строчные** (`span`, `a`, `strong`) стоят в строке рядом с текстом, как слова.\n'
+  'Свойство **display** (способ показа) меняет это поведение. Запомните: блок — кирпич на всю ширину, строчный — слово в предложении.',
+  'Ikki turdagi elementlar\n'
+  '**Blokli** (`div`, `p`, `h1`) butun qatorni egallaydi va bir-birining ostida turadi. **Satr ichidagi** (`span`, `a`, `strong`) matn yonida, so‘zlar kabi qatorda turadi.\n'
+  '**display** xususiyati (ko‘rsatish usuli) bu xatti-harakatni o‘zgartiradi. Eslab qoling: blok — butun kenglikdagi g‘isht, satr ichidagi — gapdagi so‘z.',
+  '<div class="box">div</div>\n<div class="box">div</div>\n<p>Text with <span class="word">span</span> and <a href="#">a link</a> inside.</p>',
+  '.box { background-color: #e8dbff; margin-bottom: 6px; padding: 6px; }\n.word { background-color: #ffd4ab; }'),
+ lab('display',
+  'display: block, inline, inline-block\n'
+  '**block** — на всю ширину, с новой строки. **inline** — в строку, но ширину и высоту задать **нельзя**. **inline-block** — в строку, и ширину, высоту, padding задать **можно**.\n'
+  'Переключайте значения у трёх пунктов меню. Для кнопок меню в ряд обычно берут inline-block (или flex — в следующем уроке).',
+  'display: block, inline, inline-block\n'
+  '**block** — butun kenglikda, yangi qatordan. **inline** — qatorda, lekin kenglik va balandlik berib **bo‘lmaydi**. **inline-block** — qatorda va kenglik, balandlik, padding berish **mumkin**.\n'
+  'Menyuning uch bandida qiymatlarni almashtiring. Qatordagi menyu tugmalari uchun odatda inline-block olinadi (yoki flex — keyingi darsda).',
+  '<a class="item">Home</a>\n<a class="item">Shop</a>\n<a class="item">Blog</a>',
+  '.item { width: 90px; padding: 10px; margin: 4px; background-color: #e8dbff; text-align: center; }', property='display', values=('inline', 'inline-block', 'block'), selector='.item'),
+ screen('none', 'comparison',
+  'display: none — спрятать\n'
+  '**display: none** полностью убирает элемент: его не видно, и **место он не занимает** — соседи сдвигаются (вариант B). У `opacity: 0` элемент невидим, но место остаётся (вариант A).\n'
+  'display: none используют, чтобы прятать меню на телефоне или подсказку до наведения.',
+  'display: none — yashirish\n'
+  '**display: none** elementni butunlay olib tashlaydi: u ko‘rinmaydi va **joy egallamaydi** — qo‘shnilar suriladi (B varianti). `opacity: 0` da element ko‘rinmaydi, lekin joyi qoladi (A varianti).\n'
+  'display: none telefonda menyuni yoki olib borishgacha maslahatni yashirish uchun ishlatiladi.',
+  '<p>One</p>\n<p class="hide">Two</p>\n<p>Three</p>', 'p { background-color: #e8dbff; padding: 6px; }\n.hide { opacity: 0; }',
+  other_html='<p>One</p>\n<p class="hide">Two</p>\n<p>Three</p>', other_css='p { background-color: #e8dbff; padding: 6px; }\n.hide { display: none; }'),
+ screen('hover', 'code',
+  ':hover — при наведении мыши\n'
+  '**Псевдокласс** (состояние элемента) пишется через двоеточие **без пробела**: `a:hover`. **:hover** срабатывает, пока курсор над элементом.\n'
+  'Наведите на ссылку и на кнопку в результате. Это пример из вашего слайда: ссылка становится красной.',
+  ':hover — sichqoncha olib borilganda\n'
+  '**Psevdoklass** (element holati) ikki nuqta bilan **bo‘sh joysiz** yoziladi: `a:hover`. **:hover** kursor element ustida turganda ishlaydi.\n'
+  'Natijadagi havola va tugmaga sichqonchani olib boring. Bu slayddagi misol: havola qizil bo‘ladi.',
+  '<p>Hover <a href="#">this link</a> and the button.</p>\n<button class="btn">Buy now</button>',
+  'a { color: blue; }\na:hover { color: red; }\n.btn { background-color: #654296; color: white; border: 0; padding: 10px 20px; }\n.btn:hover { background-color: #e07a2e; }'),
+ screen('focus', 'code',
+  ':focus — поле, в котором мигает курсор\n'
+  '**:focus** срабатывает, когда в поле кликнули или пришли клавишей Tab. Особенно полезно для форм: видно, куда сейчас печатаем.\n'
+  'Кликните в поле в результате.',
+  ':focus — kursor miltillayotgan maydon\n'
+  '**:focus** maydon bosilganda yoki Tab tugmasi bilan kelinganda ishlaydi. Ayniqsa formalar uchun foydali: hozir qayerga yozayotganimiz ko‘rinadi.\n'
+  'Natijadagi maydonni bosing.',
+  '<input class="field" placeholder="Your name">',
+  '.field { border: 2px solid gray; padding: 8px; }\n.field:focus { border-color: #654296; background-color: lightyellow; outline: none; }'),
+ screen('active', 'code',
+  ':active — в момент нажатия\n'
+  '**:active** работает, пока кнопку **держат нажатой**. Обычно кнопку чуть уменьшают или затемняют — кажется, что её «вдавили».\n'
+  'Нажмите и подержите кнопку в результате.',
+  ':active — bosilgan paytda\n'
+  '**:active** tugma **bosib turilganda** ishlaydi. Odatda tugma biroz kichraytiriladi yoki qoraytiriladi — go‘yo uni «bosib kiritishgan».\n'
+  'Natijadagi tugmani bosib turing.',
+  '<button class="btn">Press me</button>',
+  '.btn { background-color: #e07a2e; color: white; border: 0; padding: 12px 24px; }\n.btn:active { background-color: #b85a17; transform: scale(0.95); }'),
+ screen('transition', 'comparison',
+  'transition — плавно, а не рывком\n'
+  '**transition** (переход) задаёт, **за сколько секунд** меняется стиль: `transition: 0.3s`. Пишется у самого элемента, а не в `:hover`.\n'
+  'Наведите на обе кнопки: A меняет цвет рывком, B — плавно. Запомните: 0.2–0.4s — комфортно, дольше — уже медленно.',
+  'transition — keskin emas, silliq\n'
+  '**transition** (o‘tish) uslub **necha soniyada** o‘zgarishini beradi: `transition: 0.3s`. `:hover` da emas, elementning o‘zida yoziladi.\n'
+  'Ikkala tugmaga olib boring: A rangni keskin, B esa silliq almashtiradi. Eslab qoling: 0.2–0.4s — qulay, undan uzoq — sekin.',
+  '<button class="btn">Without transition</button>', '.btn { background-color: #654296; color: white; border: 0; padding: 12px 20px; }\n.btn:hover { background-color: #e07a2e; }',
+  other_html='<button class="btn">With transition</button>', other_css='.btn { background-color: #654296; color: white; border: 0; padding: 12px 20px; transition: 0.3s; }\n.btn:hover { background-color: #e07a2e; }'),
+ lab('transform',
+  'transform — сдвиг, размер, поворот\n'
+  '**transform** (преобразование) двигает элемент, не трогая соседей: `translateY(-6px)` — поднять на 6px, `scale(1.1)` — увеличить на 10%, `rotate(10deg)` — повернуть.\n'
+  'Переключайте значения. Вместе с `:hover` и `transition` получается «живая» карточка — следующий экран.',
+  'transform — siljitish, o‘lcham, burish\n'
+  '**transform** (o‘zgartirish) elementni qo‘shnilarga tegmasdan suradi: `translateY(-6px)` — 6px yuqoriga ko‘tarish, `scale(1.1)` — 10% kattalashtirish, `rotate(10deg)` — burish.\n'
+  'Qiymatlarni almashtiring. `:hover` va `transition` bilan birga «jonli» karta chiqadi — keyingi ekran.',
+  '<div class="card">Card</div>', 'body { padding: 30px; }\n.card { width: 140px; padding: 20px; background-color: #e8dbff; border-radius: 10px; text-align: center; }',
+  property='transform', values=('none', 'translateY(-6px)', 'scale(1.1)', 'rotate(10deg)'), selector='.card'),
+ screen('lift', 'code',
+  'Карточка, которая приподнимается\n'
+  'Соберём всё: у карточки `transition: 0.3s`, а при `:hover` — `transform: translateY(-6px)` и тень. Наведите на карточку.\n'
+  'Так оформлены карточки товаров почти на каждом сайте.',
+  'Ko‘tariladigan karta\n'
+  'Hammasini yig‘amiz: kartada `transition: 0.3s`, `:hover` da esa — `transform: translateY(-6px)` va soya. Kartaga olib boring.\n'
+  'Deyarli har bir saytda mahsulot kartalari shunday bezalgan.',
+  '<div class="card">\n  <h3>Green tea</h3>\n  <p>5$</p>\n</div>',
+  'body { padding: 30px; }\n.card {\n  width: 180px;\n  padding: 20px;\n  background-color: white;\n  border-radius: 12px;\n  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);\n  transition: 0.3s;\n}\n.card:hover {\n  transform: translateY(-6px);\n  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);\n}'),
+ check('hidden', 'Сколько видно?\nНа странице 4 абзаца. Одному дали `display: none`, другому — `opacity: 0`. Сколько абзацев **занимают место** на странице? Введите число.',
+  'Nechtasi joy egallaydi?\nSahifada 4 ta abzats bor. Biriga `display: none`, boshqasiga `opacity: 0` berildi. Nechta abzats sahifada **joy egallaydi**? Sonni kiriting.',
+  3, 'display: none убирает и место, opacity: 0 — только видимость.', 'display: none joyni ham olib tashlaydi, opacity: 0 — faqat ko‘rinishni.'),
+ screen('workshop', 'explanation',
+  'Практика: живое меню\n'
+  'Сделайте меню из трёх ссылок с `display: inline-block` и `padding`. При наведении фон меняется плавно (`transition: 0.3s`).\n'
+  'Добавьте кнопку, которая при `:active` уменьшается через `transform: scale(0.95)`, и поле ввода с подсветкой в `:focus`.',
+  'Amaliyot: jonli menyu\n'
+  '`display: inline-block` va `padding` bilan uch havolali menyu yarating. Olib borilganda fon silliq o‘zgaradi (`transition: 0.3s`).\n'
+  '`:active` da `transform: scale(0.95)` orqali kichrayadigan tugma va `:focus` da yonadigan kiritish maydonini qo‘shing.'),
+ screen('summary', 'summary',
+  'Display и состояния\n'
+  '`display`: `block`, `inline`, `inline-block`, `none`. Состояния: `:hover` (навели), `:focus` (в поле), `:active` (нажали). `transition` — плавность, `transform` — сдвиг, размер, поворот.\n'
+  'Следующая тема — Flexbox: блоки в ряд, по центру и с промежутками.',
+  'Display va holatlar\n'
+  '`display`: `block`, `inline`, `inline-block`, `none`. Holatlar: `:hover` (olib borildi), `:focus` (maydonda), `:active` (bosildi). `transition` — silliqlik, `transform` — siljitish, o‘lcham, burish.\n'
+  'Keyingi mavzu — Flexbox: qatordagi, markazdagi va oraliqli bloklar.'),
+])
