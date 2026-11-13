@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {WebExample} from './WebExample';
+import {SemanticMap} from './SemanticMap';
 import {lessonText,type Block} from './learning';
 import type {Language} from './worlds';
 const words={ru:{direction:'Направление',justify:'Главная ось',align:'Поперечная ось',gap:'Промежуток',wrap:'Перенос',head:'Служебная часть',body:'Видимое содержимое',axis:'При row главная ось идёт вдоль строки; при column — вдоль столбца.',reset:'Сбросить настройки'},uz:{direction:'Yo‘nalish',justify:'Asosiy o‘q',align:'Ko‘ndalang o‘q',gap:'Oraliq',wrap:'Yangi qator',head:'Xizmat qismi',body:'Ko‘rinadigan mazmun',axis:'rowda asosiy o‘q qator bo‘ylab, columnda ustun bo‘ylab o‘tadi.',reset:'Sozlamalarni tiklash'}};
@@ -75,7 +76,7 @@ function ViewportLab({block,language,bulma=false}:{block:Block;language:Language
  return <div className="slide-lab viewport-lab"><div className="lab-controls"><label>{t.width}<select value={width} onChange={e=>setWidth(Number(e.target.value))}>{(bulma?[320,768,769,1024]:[320,480,640]).map(v=><option value={v} key={v}>{v}px</option>)}</select></label><button onClick={()=>setWidth(320)}>{t.reset}</button></div><WebExample html={block.code} css={block.config.css} language={language} previewWidth={width} bulma={bulma} readable={!bulma}/></div>;
 }
 // IDs come from validated content metadata, never dynamic code from the DB.
-export const slideLabs={ 'html-tree':HtmlTree, 'flexbox':FlexLab, 'html-attribute':ControlledLab, 'css-property':ControlledLab, 'css-selector':ControlledLab, 'viewport':ViewportLab };
+export const slideLabs={ 'html-tree':HtmlTree, 'flexbox':FlexLab, 'html-attribute':ControlledLab, 'css-property':ControlledLab, 'css-selector':ControlledLab, 'viewport':ViewportLab, 'semantic-map':SemanticMap };
 export function SlideLab({block,language,bulma=false}:{block:Block;language:Language;bulma?:boolean}){
  const id=block.config.lab;
  if(id==='viewport')return <ViewportLab block={block} language={language} bulma={bulma}/>;

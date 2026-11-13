@@ -1,6 +1,6 @@
 import {referenceScore} from './referenceSearch';
 import {displayTitle} from './displayTitle';
-import {useEffect, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {ArrowLeft, ChevronDown, Search} from 'lucide-react';
 import {api} from './api';
 import type {Language} from './worlds';
@@ -61,8 +61,9 @@ export function ReferenceView({subject='html',language,accessStatus,onBack,onLog
  const groups=subject==='html'?htmlGroups:subject==='css'?cssGroups:subject==='python'?pythonGroups:subject==='django'?djangoGroups:subject==='bulma'?bulmaGroups:oopGroups;
  useEffect(()=>{const sync=()=>setTopic(location.hash.split('/')[4]||'');window.addEventListener('hashchange',sync);return()=>window.removeEventListener('hashchange',sync)},[]);
  useEffect(()=>{if(data&&topic)document.getElementById(`ref-${topic}`)?.scrollIntoView({block:'start'})},[data,topic]);
- useEffect(()=>{let active=true;setData(null);setError('');api<Lesson>(`content/${subject}-reference/?lang=${language}`).then(lesson=>{if(active)setData({language,lesson})}).catch(e=>{if(active)setError(e.message)});return()=>{active=false}},[subject,language,accessStatus,retry]);
- useEffect(()=>{const refresh=()=>{if(!document.hidden)setRetry(n=>n+1)};document.addEventListener('visibilitychange',refresh);return()=>document.removeEventListener('visibilitychange',refresh)},[]);
+ const silent=useRef(false);
+ useEffect(()=>{let active=true;const quiet=silent.current;silent.current=false;if(!quiet)setData(null);setError('');api<Lesson>(`content/${subject}-reference/?lang=${language}`).then(lesson=>{if(active)setData({language,lesson})}).catch(e=>{if(active)setError(e.message)});return()=>{active=false}},[subject,language,accessStatus,retry]);
+ useEffect(()=>{const refresh=()=>{if(!document.hidden){silent.current=true;setRetry(n=>n+1)}};document.addEventListener('visibilitychange',refresh);return()=>document.removeEventListener('visibilitychange',refresh)},[]);
  const back=<button className="text-button" onClick={onBack}><ArrowLeft size={18}/>{t.back}</button>;
  if(error)return <section className="reference-shell">{back}<p role="alert">{error==='access_required'?common.locked:error==='not_found'?common.missing:common.error}</p><button className="lesson-primary" onClick={error==='access_required'?onLogin:()=>setRetry(n=>n+1)}>{error==='access_required'?common.login:common.retry}</button></section>;
  if(!data||data.language!==language||accessStatus!=='approved')return <section className="reference-shell">{back}<p role="status">{t.loading}</p></section>;

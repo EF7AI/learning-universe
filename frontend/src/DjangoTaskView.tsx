@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {ArrowLeft, Download} from 'lucide-react';
 import {api} from './api';
 import {lessonText, type Lesson} from './learning';
@@ -13,9 +13,11 @@ export function DjangoTaskView({slug, language, accessStatus, onBack, onLogin}:{
  const [reload,setReload]=useState(0);
  const ru=language==='ru';
  const t=lessonText[language];
+ const silent=useRef(false);
  useEffect(()=>{
   let active=true;
-  setData(null);
+  const quiet=silent.current;silent.current=false;
+  if(!quiet)setData(null);
   setError('');
   api<Lesson>(`content/${slug}/?lang=${language}`).then(value=>{
    if(active)setData(value);
@@ -25,7 +27,7 @@ export function DjangoTaskView({slug, language, accessStatus, onBack, onLogin}:{
   return ()=>{active=false};
  },[slug,language,accessStatus,reload]);
  useEffect(()=>{
-  const refresh=()=>{if(!document.hidden)setReload(n=>n+1)};
+  const refresh=()=>{if(!document.hidden){silent.current=true;setReload(n=>n+1)}};
   document.addEventListener('visibilitychange',refresh);
   return ()=>document.removeEventListener('visibilitychange',refresh);
  },[]);

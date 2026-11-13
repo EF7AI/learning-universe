@@ -1,4 +1,4 @@
-import {useEffect,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,MonitorPlay,BookOpen,Download} from 'lucide-react';
 import {api} from './api';
 import {Code,Practice} from './LessonView';
@@ -10,8 +10,9 @@ const stages=['goal','prerequisites','architecture','files','implementation','ex
 const titles={ru:['Цель','Что уже знаем','Архитектура','Карта файлов','Реализация','Разбор кода','Запуск','Результат','Практика','Связь с проектом'],uz:['Maqsad','Biladiganlarimiz','Arxitektura','Fayllar xaritasi','Amalga oshirish','Kod tahlili','Ishga tushirish','Natija','Mashq','Loyiha bilan aloqa']};
 export function DjangoLessonView({slug,language,accessStatus,onBack,onLogin,motionPaused=false}:{slug:string;language:Language;accessStatus:string;onBack:()=>void;onLogin:()=>void;motionPaused?:boolean}){
  const [data,setData]=useState<Lesson|null>(null),[error,setError]=useState(''),[retry,setRetry]=useState(0),[presentation,setPresentation]=useState(false),[index,setIndex]=useState(0);const t=lessonText[language],ru=language==='ru';
- useEffect(()=>{let active=true;setData(null);setError('');api<Lesson>(`content/${slug}/?lang=${language}`).then(value=>{if(active){setData(value);setIndex(0)}}).catch(e=>{if(active){setData(null);setError(e.message)}});return()=>{active=false}},[slug,language,accessStatus,retry]);
- useEffect(()=>{const refresh=()=>{if(!document.hidden)setRetry(n=>n+1)};document.addEventListener('visibilitychange',refresh);return()=>document.removeEventListener('visibilitychange',refresh)},[]);
+ const silent=useRef(false);
+ useEffect(()=>{let active=true;const quiet=silent.current;silent.current=false;if(!quiet)setData(null);setError('');api<Lesson>(`content/${slug}/?lang=${language}`).then(value=>{if(active){setData(value);if(!quiet)setIndex(0)}}).catch(e=>{if(active){setData(null);setError(e.message)}});return()=>{active=false}},[slug,language,accessStatus,retry]);
+ useEffect(()=>{const refresh=()=>{if(!document.hidden){silent.current=true;setRetry(n=>n+1)}};document.addEventListener('visibilitychange',refresh);return()=>document.removeEventListener('visibilitychange',refresh)},[]);
  useEffect(()=>{if(presentation||!data||typeof IntersectionObserver==='undefined')return;const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];if(visible){const n=data.blocks.findIndex(b=>'dj-'+b.key===visible.target.id);if(n>=0)setIndex(n)}},{rootMargin:'-10% 0px -65% 0px'});document.querySelectorAll('.dj-note-card').forEach(el=>observer.observe(el));return()=>observer.disconnect()},[data,presentation]);
  const back=<button className="text-button" onClick={onBack}><ArrowLeft size={17}/>{t.back}</button>;
  if(error)return <section className="lesson-shell django-lesson">{back}<p role="alert">{error==='access_required'?t.locked:t.error}</p><button onClick={error==='access_required'?onLogin:()=>setRetry(n=>n+1)}>{error==='access_required'?t.login:t.retry}</button></section>;

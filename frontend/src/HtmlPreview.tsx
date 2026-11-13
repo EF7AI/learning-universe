@@ -6,7 +6,7 @@ export function previewDocument(code:string,css="",bulma=false):string {
   ? 'body{padding:12px;overflow-wrap:anywhere}img{max-width:100%;height:auto}'
   : 'body{margin:8px;color:#000;background:white;font:16px "Times New Roman",serif;overflow-wrap:anywhere}img{max-width:100%;height:auto}input,select,textarea,button{max-width:100%;box-sizing:border-box}table{max-width:100%}a{color:#174b9b}a:not([href]){text-decoration:underline;cursor:not-allowed}button{cursor:pointer}';
  const doc = new DOMParser().parseFromString(code, 'text/html');
- const tags = new Set('header main footer nav section article strong em small code pre fieldset legend h1 h2 h3 h4 h5 h6 p br hr div span ul ol li a img table caption thead tbody tfoot tr th td form label input textarea select option button'.split(' '));
+ const tags = new Set('header main footer nav section article strong em b i u s mark sub sup small code pre fieldset legend h1 h2 h3 h4 h5 h6 p br hr div span ul ol li a img table caption thead tbody tfoot tr th td form label input textarea select option button'.split(' '));
  const attrs = new Set('id class lang title for name type value placeholder required readonly disabled checked selected multiple min max step rows cols width height alt colspan rowspan scope start accept border'.split(' '));
  if (bulma) {
   for (const attr of ['aria-label','aria-describedby','aria-invalid','aria-controls','aria-expanded']) attrs.add(attr);

@@ -9,3 +9,14 @@
 .universe-home .intro-home-link{margin:0 0 0 12px;max-width:75%;font-size:11px;line-height:1.25}.universe-home .intro-home-link svg{flex:none}
 @media(max-width:600px){.zero-toolbar{flex-wrap:wrap}.zero-toolbar .zero-back{margin-right:auto}.zero-mode{margin-left:auto;flex-wrap:wrap;max-width:100%}}
 @media(max-width:600px){.zero-screen.scene-portal .zero-screen-visual{grid-row:1}}
+/* Lock + lesson-0 link form one centred pill on the home screen. */
+.universe-home .access-indicator{display:flex;justify-content:center}
+.access-pill{display:inline-flex;align-items:center}
+.access-pill.with-intro{gap:10px;padding:3px 14px 3px 3px;border:1px solid color-mix(in srgb,var(--ring) 55%,transparent);border-radius:12px;background:color-mix(in srgb,var(--ring) 9%,transparent);box-shadow:0 0 18px color-mix(in srgb,var(--ring) 18%,transparent)}
+.universe-home .access-pill .intro-home-link{margin:0;max-width:none;display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:500}
+.intro-pulse{width:7px;height:7px;flex:none;border-radius:50%;background:var(--ring);animation:intro-pulse 1.8s ease-in-out infinite}
+@keyframes intro-pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ring) 70%,transparent)}50%{box-shadow:0 0 0 6px transparent}}
+@media(prefers-reduced-motion:reduce){.intro-pulse{animation:none}}
+.zero-still .intro-pulse,.motion-paused .intro-pulse{animation:none}
+.glass-lock{padding:0;line-height:0}.glass-lock svg{display:block}
+.universe-home .access-pill{transform:translateY(-8px)}.universe-home .access-pill.with-intro{padding:2px 12px 2px 2px}.universe-home .access-pill .glass-lock{width:26px;height:26px}

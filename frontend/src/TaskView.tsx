@@ -55,7 +55,7 @@ function Workspace({lesson,language,draft,onDraft,exercise}:{lesson:Lesson;langu
   if(exercise)resultPanel.current?.scrollIntoView?.({block:'nearest'});
  }
  return <>
-  {exercise?<div className="task-intro html-exercise-intro"><h2>{target?.text}</h2><ol>{checks.map(text=><li key={text}>{text}</li>)}</ol></div>:<div className="task-intro"><p className="ref-eyebrow">{lesson.subject.toUpperCase()}</p><h1>{displayTitle(lesson.subject,lesson.title)}</h1><p>{instructions.text}</p></div>}
+  {exercise?<div className="task-intro html-exercise-intro"><h2>{target?.text}</h2><ol>{checks.map(text=><li key={text}>{text}</li>)}</ol>{instructions.hint&&<p className="html-task-tags"><strong>{language==='ru'?'Помощь: понадобятся теги':'Yordam: kerakli teglar'}</strong>{instructions.hint.split(/\s+/).filter(Boolean).map(tag=><code key={tag}>{tag}</code>)}</p>}</div>:<div className="task-intro"><p className="ref-eyebrow">{lesson.subject.toUpperCase()}</p><h1>{displayTitle(lesson.subject,lesson.title)}</h1><p>{instructions.text}</p></div>}
   {!exercise&&sample}
   {!exercise&&<details className="task-help"><summary>{t.help}<ChevronDown size={18}/></summary><p>{instructions.hint}</p><a href={`#/${lesson.subject}/reference/${lesson.subject}-reference`}><BookOpen size={16}/>{t.reference}</a>{lesson.related?.map(item=><a key={item.slug} href={`#/${item.subject}/lessons/${item.slug}`}>{t.lesson} · {displayTitle(item.subject,item.title)}</a>)}</details>}
   <section className="task-workspace" aria-label={t.editor}><h2>{t.editor}</h2><p className="task-notice">{t.temporary}</p>
@@ -98,7 +98,8 @@ export function TaskView({slug,language,accessStatus,onBack,onLogin,embedded=fal
  const draft=useRef<Draft|null>(null);
  const practice=useRef<PracticeState>({index:0,drafts:new Map()});
  const t=words[language],common=lessonText[language];
- useEffect(()=>{let active=true;setData(null);setError('');api<Lesson>(`content/${encodeURIComponent(slug)}/?lang=${language}`).then(lesson=>{if(active)setData({slug,lesson,language})}).catch(e=>{if(active){draft.current=null;practice.current={index:0,drafts:new Map()};setError(e.message)}});return()=>{active=false}},[slug,language,accessStatus,retry]);
- useEffect(()=>{const refresh=()=>{if(!document.hidden)setRetry(v=>v+1)};document.addEventListener('visibilitychange',refresh);return()=>document.removeEventListener('visibilitychange',refresh)},[]);
+ const silent=useRef(false);
+ useEffect(()=>{let active=true;const quiet=silent.current;silent.current=false;if(!quiet)setData(null);setError('');api<Lesson>(`content/${encodeURIComponent(slug)}/?lang=${language}`).then(lesson=>{if(active)setData({slug,lesson,language})}).catch(e=>{if(active){draft.current=null;practice.current={index:0,drafts:new Map()};setError(e.message)}});return()=>{active=false}},[slug,language,accessStatus,retry]);
+ useEffect(()=>{const refresh=()=>{if(!document.hidden){silent.current=true;setRetry(v=>v+1)}};document.addEventListener('visibilitychange',refresh);return()=>document.removeEventListener('visibilitychange',refresh)},[]);
  return <section className={embedded?"task-shell html-practice-inline":"reference-shell task-shell"}>{!embedded&&<button className="text-button" onClick={onBack}><ArrowLeft size={18}/>{t.back}</button>}{error?<><p role="alert">{error==='access_required'?common.locked:error==='not_found'?common.missing:common.error}</p><button className="lesson-primary" onClick={error==='access_required'?onLogin:()=>setRetry(n=>n+1)}>{error==='access_required'?common.login:common.retry}</button></>:data?.slug===slug&&data.language===language?(data.lesson.blocks.some(block=>block.key==='task-01-target')?<HtmlPractice key={slug} lesson={data.lesson} language={language} embedded={embedded} state={practice.current}/>:<Workspace key={slug} lesson={data.lesson} language={language} draft={draft.current} onDraft={next=>{draft.current=next}}/>):<p role="status">{t.loading}</p>}</section>;
 }

@@ -1,5 +1,5 @@
 import {displayTitle} from './displayTitle';
-import {useEffect,useState,useId,type FormEvent} from 'react';
+import {useEffect,useRef,useState,useId,type FormEvent} from 'react';
 import {ArrowLeft,ArrowRight,RotateCcw,Monitor,Check} from 'lucide-react';
 import {api} from './api';
 import {OopExplorer} from './OopExplorer';
@@ -41,12 +41,13 @@ export function Practice({block,slug,language,preview,headed}:{headed?:boolean;p
 export function LessonView({slug,language,onBack,onLogin,accessStatus}:{accessStatus:string;slug:string;language:Language;onBack:()=>void;onLogin:()=>void}){
  const [data,setData]=useState<{language:Language;lesson:Lesson}|null>(null),[error,setError]=useState(''),[retry,setRetry]=useState(0),[tab,setTab]=useState<LessonTab>('theory'),[presentation,setPresentation]=useState(false),[revealed,setRevealed]=useState(1);
  const [drafts,setDrafts]=useState<Record<string,string>>({});
+ const silent=useRef(false);
  useEffect(()=>setDrafts({}),[slug,accessStatus]);
  const t=lessonText[language];
  const preview=new URLSearchParams(window.location.search).get('preview')==='1';
- useEffect(()=>{let active=true;setError('');setData(null);api<Lesson>(`content/${encodeURIComponent(slug)}/?lang=${language}${preview?'&preview=1':''}`).then(lesson=>{if(active)setData({lesson,language})}).catch(e=>{if(active){setError(e.message);if(e.message==='access_required')setDrafts({})}});return()=>{active=false}},[slug,language,retry,accessStatus,preview]);
+ useEffect(()=>{let active=true;const quiet=silent.current;silent.current=false;setError('');if(!quiet)setData(null);api<Lesson>(`content/${encodeURIComponent(slug)}/?lang=${language}${preview?'&preview=1':''}`).then(lesson=>{if(active)setData({lesson,language})}).catch(e=>{if(active){setError(e.message);if(e.message==='access_required')setDrafts({})}});return()=>{active=false}},[slug,language,retry,accessStatus,preview]);
  // When returning to a hidden tab, re-check authorization before showing cached content.
- useEffect(()=>{const refresh=()=>{if(!document.hidden)setRetry(n=>n+1)};document.addEventListener('visibilitychange',refresh);return()=>document.removeEventListener('visibilitychange',refresh)},[]);
+ useEffect(()=>{const refresh=()=>{if(!document.hidden){silent.current=true;setRetry(n=>n+1)}};document.addEventListener('visibilitychange',refresh);return()=>document.removeEventListener('visibilitychange',refresh)},[]);
  const back=<button className="text-button" onClick={onBack}><ArrowLeft size={18}/>{t.back}</button>;
  if(error)return <section className="lesson-shell">{back}<p role="alert">{error==='access_required'?t.locked:error==='not_found'?t.missing:t.error}</p><button className="lesson-primary" onClick={error==='access_required'?onLogin:()=>setRetry(n=>n+1)}>{error==='access_required'?t.login:t.retry}</button></section>;
  if(!data||data.language!==language)return <section className="lesson-shell">{back}<p role="status">{t.loading}</p></section>;

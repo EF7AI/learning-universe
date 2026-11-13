@@ -15,3 +15,6 @@ backend/staticfiles/
 
 frontend/public/python-runtime/
 backend/local-backups/
+
+# Local exports of original presentations (never commit or publish)
+source-materials/slides/

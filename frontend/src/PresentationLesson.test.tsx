@@ -31,3 +31,19 @@ it('removes loaded lesson on denied refresh',async()=>{
  vi.mocked(api).mockResolvedValueOnce(data).mockRejectedValueOnce(new Error('access_required'));const view=render(<PresentationLesson slug="css-flexbox" language="ru" accessStatus="approved" onBack={()=>{}} onLogin={()=>{}}/>);await screen.findByText('First screen');
  view.rerender(<PresentationLesson slug="css-flexbox" language="ru" accessStatus="revoked" onBack={()=>{}} onLogin={()=>{}}/>);await waitFor(()=>expect(screen.getByRole('alert').textContent).toContain('закрыт'));expect(screen.queryByText('First screen')).toBeNull();
 });
+it('keeps the current screen and lab state when the teacher returns to the tab',async()=>{
+ vi.mocked(api).mockResolvedValue(data);render(<PresentationLesson slug="css-flexbox" language="ru" accessStatus="approved" onBack={()=>{}} onLogin={()=>{}}/>);
+ await screen.findByText('First screen');await userEvent.click(screen.getByRole('button',{name:'2. Second screen'}));
+ await userEvent.selectOptions(screen.getByLabelText('Направление'),'column');
+ history.replaceState(null,'','/');
+ document.dispatchEvent(new Event('visibilitychange'));
+ await waitFor(()=>expect(api).toHaveBeenCalledTimes(2));
+ expect(screen.queryByRole('status')).toBeNull();
+ expect(screen.getByRole('button',{name:'2. Second screen'}).getAttribute('aria-current')).toBe('step');
+ expect((screen.getByLabelText('Направление') as HTMLSelectElement).value).toBe('column');
+});
+it('keeps text formatting tags in the preview',()=>{
+ const html=previewDocument('<p>H<sub>2</sub>O m<sup>2</sup> <b>b</b> <i>i</i> <u>u</u> <s>10$</s> <mark>7$</mark></p>','');
+ const p=new DOMParser().parseFromString(html,'text/html').body.querySelector('p')!;
+ expect(['sub','sup','b','i','u','s','mark'].map(tag=>p.querySelector(tag)?.textContent)).toEqual(['2','2','b','i','u','10$','7$']);
+});

@@ -69,7 +69,8 @@ class Command(BaseCommand):
             position = (number - 1) * 2
             self.block(item, position + 1, key + '-target', 'code', data['ru'], data['uz'], data['html'], data['css'])
             self.block(item, position + 2, key + '-instructions', 'theory',
-                       '\n'.join(data['ru_steps']), '\n'.join(data['uz_steps']))
+                       '\n'.join(data['ru_steps']), '\n'.join(data['uz_steps']),
+                       hint_ru=data.get('tags', ''), hint_uz=data.get('tags', ''))
         item.related.remove(*item.related.filter(subject__slug='html', kind='lesson'))
         item.related.add(*Content.objects.filter(slug__in=(lesson['slug'], 'html-reference')))
         self.stdout.write(self.style.SUCCESS(f'Installed {slug}: {len(tasks)} exercises RU/UZ'))

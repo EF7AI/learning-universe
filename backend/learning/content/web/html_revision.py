@@ -3,6 +3,7 @@ from copy import deepcopy
 
 from ..web_lessons import HTML, screen
 from .common import lesson
+from .html_additions import apply as apply_additions
 from .html_explanations import explain
 from .lesson02 import LESSON as TEXT
 from .lesson03 import LESSON as LINKS
@@ -107,6 +108,8 @@ form_choices = lesson(
         *screens(FORMS, 'form', 'upload', 'successful-fields', 'workshop', 'summary'),
     ],
 )
+
+apply_additions(combined, paths, basic_forms)
 
 PREVIOUS_HTML_LESSONS = {item['slug']: item for item in (HTML, TEXT, LINKS, PATHS, TABLES, FORMS)}
 HTML_LESSONS = tuple(map(explain, (first, combined, paths, tables, basic_forms, form_choices)))

@@ -345,3 +345,38 @@ PRACTICE = (
              '<form action="/search/" method="get">\n  <p><label>Search <input name="q" type="search" required></label></p>\n  <p><label>Type\n    <select name="kind">\n      <option value="any">Any</option>\n      <option value="guide">Guide</option>\n    </select>\n  </label></p>\n  <button type="submit">Search</button>\n</form>'),
     )),
 )
+
+
+# 2026-11-14: lesson 03 now also teaches text formatting and semantic blocks.
+# Replace tasks 3 and 5 (alt text / back path are still practised in 1–2, 4).
+SALE = task('Афиша распродажи', 'Chegirma eʼloni',
+    ('Соберите афишу книжной распродажи с заголовком Book Sale.', 'В первом абзаце старую цену 10$ зачеркните через s, новую 7$ выделите через mark.', 'Слово not во втором абзаце сделайте важным через strong, название книги Hello World — курсивом через i.', 'Внизу добавьте мелкую приписку через small.'),
+    ('Book Sale sarlavhali kitob chegirmasi eʼlonini tuzing.', 'Birinchi abzatsda eski 10$ narxini s bilan chizing, yangi 7$ ni mark bilan ajrating.', 'Ikkinchi abzatsdagi not so‘zini strong bilan muhim qiling, Hello World kitob nomini i bilan kursiv qiling.', 'Pastga small bilan mayda izoh qo‘shing.'),
+    """<h1>Book Sale</h1>
+<p>Price: <s>10$</s> <mark>7$</mark></p>
+<p>Do <strong>not</strong> miss <i>Hello World</i>.</p>
+<p><small>Only on Friday.</small></p>""")
+BLOCKS = task('Страница клуба из блоков', 'Bloklardan klub sahifasi',
+    ('Соберите страницу из семантических блоков: header с заголовком Space Club, nav со ссылкой, main с section и footer.', 'Ссылку News в nav откройте в новой вкладке: target="_blank".', 'В section добавьте картинку images/course.svg шириной 100 с alt Club logo.', 'В footer напишите © через &copy;.'),
+    ('Semantik bloklardan sahifa tuzing: Space Club sarlavhali header, havolali nav, section bor main va footer.', 'nav dagi News havolasini yangi oynada oching: target="_blank".', 'section ga kengligi 100, alt matni Club logo bo‘lgan images/course.svg rasmini qo‘ying.', 'footer ga &copy; orqali © yozing.'),
+    """<header>
+  <h1>Space Club</h1>
+</header>
+<nav>
+  <a href="https://example.com" target="_blank">News</a>
+</nav>
+<main>
+  <section>
+    <h2>About</h2>
+    <img src="images/course.svg" alt="Club logo" width="100">
+    <p>We watch the stars.</p>
+  </section>
+</main>
+<footer>
+  <p>&copy; 2026 Space Club</p>
+</footer>""")
+
+PRACTICE = tuple(
+    (slug, (tasks[0], tasks[1], SALE, tasks[3], BLOCKS)) if slug == 'html-task-paths' else (slug, tasks)
+    for slug, tasks in PRACTICE
+)

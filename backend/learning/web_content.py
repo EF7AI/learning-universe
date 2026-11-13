@@ -2,7 +2,7 @@
 import re
 from django.core.exceptions import ValidationError
 SLIDE_TYPES = {'concept','explanation','code','comparison','visualization','practice','guided-practice','summary'}
-LABS = {'html-tree','flexbox','html-attribute','css-property','css-selector','viewport'}
+LABS = {'html-tree','semantic-map','flexbox','html-attribute','css-property','css-selector','viewport'}
 
 def validate_config(config):
     if not isinstance(config,dict): raise ValidationError({'config':'Expected an object.'})

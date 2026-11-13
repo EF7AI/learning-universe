@@ -215,3 +215,45 @@ ENTRIES = [(*entry[:5],
     entry[5] + ' Исторический пример: атрибут border устарел. В новых страницах используйте CSS: table, th, td { border: 1px solid; } table { border-collapse: collapse; }.',
     entry[6] + ' Tarixiy namuna: border atributi eskirgan. Yangi sahifalarda CSS ishlating: table, th, td { border: 1px solid; } table { border-collapse: collapse; }.')
     if 'border="2"' in entry[4] else entry for entry in ENTRIES]
+
+# 2026-11-14 owner-approved additions (text formatting, comments, entities,
+# link target, semantic layout). Inserted after an existing key of the group.
+ADDITIONS = [
+('document-meta', ('document-semantic', '<header> · <nav> · <main> · <section> · <footer>',
+ 'Семантические теги (блоки с понятным названием). header — шапка, nav — меню, main — главное содержимое, section — раздел с заголовком, footer — подвал. Внешне это обычные блоки, как div.',
+ 'Semantik teglar (tushunarli nomli bloklar). header — sarlavha qismi, nav — menyu, main — asosiy mazmun, section — sarlavhali bo‘lim, footer — pastki qism. Tashqi ko‘rinishi div kabi oddiy blok.',
+ '<header>\n  <h1>Book Club</h1>\n</header>\n<nav>\n  <a href="#books">Books</a>\n</nav>\n<main>\n  <section id="books">\n    <h2>Books</h2>\n    <p>One book a month.</p>\n  </section>\n</main>\n<footer>\n  <p>Room 12</p>\n</footer>',
+ 'main пишется один раз на странице. В Django header, nav и footer обычно лежат в общем шаблоне base.html.',
+ 'main sahifada bir marta yoziladi. Django da header, nav va footer odatda umumiy base.html shablonida turadi.')),
+('text-span', ('text-format', '<b> · <strong> · <i> · <em> · <u> · <s> · <mark>',
+ 'Теги форматирования (меняют вид части текста). b и strong — жирный, i и em — курсив, u — подчёркнутый, s — зачёркнутый, mark — выделение маркером. Все строчные и парные.',
+ 'Formatlash teglari (matn bo‘lagi ko‘rinishini o‘zgartiradi). b va strong — qalin, i va em — kursiv, u — tagiga chizilgan, s — ustidan chizilgan, mark — marker bilan ajratish. Hammasi satr ichidagi va juft.',
+ '<p>Buy <b>two</b> books.</p>\n<p>Do <strong>not</strong> touch the wire.</p>\n<p>The word <i>hello</i> is English.</p>\n<p>Please read <em>this</em> page.</p>\n<p>Price: <s>10$</s> <mark>7$</mark></p>\n<p><u>Sale</u> ends on Friday.</p>',
+ 'strong = «важно», b = «просто жирно»; em = ударение, i = «другое слово». Подчёркивание u похоже на ссылку — используйте редко.',
+ 'strong = «muhim», b = «shunchaki qalin»; em = urg‘u, i = «boshqa so‘z». u tagiga chizish havolaga o‘xshaydi — kam ishlating.')),
+('text-format', ('text-small', '<small> · <sub> · <sup>',
+ 'small — мелкий текст для примечаний. sub — нижний индекс (H₂O), sup — верхний индекс (м², 2³).',
+ 'small — izohlar uchun mayda matn. sub — pastki indeks (H₂O), sup — yuqori indeks (m², 2³).',
+ '<p>Water is H<sub>2</sub>O.</p>\n<p>Area: 5 m<sup>2</sup></p>\n<p><small>Price without delivery.</small></p>',
+ 'Запомните: sub — bottom (вниз), sup — up (вверх).', 'Eslab qoling: sub — bottom (pastga), sup — up (yuqoriga).')),
+('text-small', ('text-entities', '&lt; · &gt; · &copy;',
+ 'Спецсимволы (код, который браузер заменяет на знак). &lt; показывает <, &gt; — >, &copy; — ©. Нужны, чтобы написать тег как обычный текст.',
+ 'Maxsus belgilar (brauzer belgiga almashtiradigan kod). &lt; < ni, &gt; > ni, &copy; © ni ko‘rsatadi. Tegni oddiy matn sifatida yozish uchun kerak.',
+ '<p>The tag &lt;p&gt; makes a paragraph.</p>\n<p>&copy; 2026 Book Club</p>',
+ 'Каждый спецсимвол начинается с & и заканчивается точкой с запятой.', 'Har bir maxsus belgi & bilan boshlanib, nuqtali vergul bilan tugaydi.')),
+('text-entities', ('text-comment', '<!-- -->',
+ 'Комментарий (заметка в коде, которую браузер не показывает). Помогает оставить подсказку или временно отключить кусок кода.',
+ 'Izoh (kod ichidagi, brauzer ko‘rsatmaydigan eslatma). Eslatma qoldirish yoki kod bo‘lagini vaqtincha o‘chirib qo‘yishga yordam beradi.',
+ '<h1>Book Club</h1>\n<!-- This note is only for the author -->\n<p>We meet on Friday.</p>',
+ 'Горячая клавиша в VS Code: Ctrl + / (на Mac — Cmd + /). Комментарий виден любому, кто откроет код страницы.',
+ 'VS Code dagi tezkor tugma: Ctrl + / (Mac da Cmd + /). Izohni sahifa kodini ochgan har kim ko‘radi.')),
+('links-anchor', ('links-target', 'target="_blank"',
+ 'Открывает ссылку в новой вкладке, а текущая страница остаётся открытой. Добавляется в тег a.',
+ 'Havolani yangi oynada ochadi, joriy sahifa esa ochiq qoladi. a tegiga qo‘shiladi.',
+ '<a href="https://example.com">Open here</a>\n<a href="https://example.com" target="_blank">Open in a new tab</a>',
+ 'Используйте для чужих сайтов. В предпросмотре справочника переходы на другие сайты отключены — проверьте у себя.',
+ 'Boshqa saytlar uchun ishlating. Qo‘llanma ko‘rinishida boshqa saytlarga o‘tish o‘chirilgan — o‘zingizda tekshiring.')),
+]
+for after, entry in ADDITIONS:
+    index = next(i for i, e in enumerate(ENTRIES) if e[0] == after)
+    ENTRIES.insert(index + 1, entry)

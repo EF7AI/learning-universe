@@ -193,3 +193,46 @@ HOMEWORK = (
              '<form action="/shows/" method="get">\n  <p><label>Film <input type="search" name="q" required></label></p>\n  <p><label>Day <select name="day"><option value="fri" selected>Friday</option><option value="sat">Saturday</option></select></label></p>\n  <p><label><input type="checkbox" name="free" value="yes"> Free only</label></p>\n  <button type="submit">Find</button>\n</form>'),
     )),
 )
+
+
+# 2026-11-14: lesson 03 homework gets one formatting and one semantic task
+# (replacing tasks 3 and 4; paths stay in 1, 2 and 5).
+NOTE = task('Заметка по химии', 'Kimyo bo‘yicha qayd',
+    ('Соберите заметку Science Notes.', 'Формулу воды запишите через sub: H₂O. Площадь 9 m² — через sup.', 'Слово important сделайте важным через strong, а правило Always wash your hands выделите через mark.', 'Ниже добавьте абзац, где слово old зачёркнуто через s.'),
+    ('Science Notes qaydini tuzing.', 'Suv formulasini sub bilan yozing: H₂O. 9 m² maydonni sup bilan yozing.', 'important so‘zini strong bilan muhim qiling, Always wash your hands qoidasini mark bilan ajrating.', 'Pastga old so‘zi s bilan chizilgan abzats qo‘shing.'),
+    """<h1>Science Notes</h1>
+<p>Water is H<sub>2</sub>O.</p>
+<p>The room is 9 m<sup>2</sup>.</p>
+<p>This is <strong>important</strong>: <mark>Always wash your hands</mark>.</p>
+<p>The <s>old</s> rule is gone.</p>""")
+CAFE = task('Сайт кафе из блоков', 'Bloklardan kafe sayti',
+    ('Соберите страницу кафе: header с названием Green Cafe, nav с двумя ссылками-якорями Menu и Contact.', 'В main сделайте два section с id menu и contact, в каждом заголовок h2 и абзац.', 'В меню цену 5$ выделите через mark.', 'В footer добавьте ссылку Map, которая открывается в новой вкладке.'),
+    ('Kafe sahifasini tuzing: Green Cafe nomli header, Menu va Contact langar havolali nav.', 'main ichida menu va contact id li ikkita section qiling, har birida h2 sarlavha va abzats bo‘lsin.', 'Menyudagi 5$ narxni mark bilan ajrating.', 'footer ga yangi oynada ochiladigan Map havolasini qo‘shing.'),
+    """<header>
+  <h1>Green Cafe</h1>
+</header>
+<nav>
+  <a href="#menu">Menu</a> · <a href="#contact">Contact</a>
+</nav>
+<main>
+  <section id="menu">
+    <h2>Menu</h2>
+    <p>Green tea <mark>5$</mark></p>
+  </section>
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Open every day.</p>
+  </section>
+</main>
+<footer>
+  <a href="https://example.com" target="_blank">Map</a>
+</footer>""")
+
+HOMEWORK = tuple(
+    (slug, (tasks[0], tasks[1], NOTE, CAFE, tasks[4])) if slug == 'html-homework-paths' else (slug, tasks)
+    for slug, tasks in HOMEWORK
+)
+
+# 2026-11-14: Evol-style redesign replaces whole homework sets lesson by lesson.
+from .html_homework_v2 import REDESIGNED  # noqa: E402
+HOMEWORK = tuple((slug, REDESIGNED.get(slug, tasks)) for slug, tasks in HOMEWORK)

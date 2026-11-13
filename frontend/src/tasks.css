@@ -11,6 +11,9 @@
 .html-lesson-tabs button[aria-pressed="true"] { border-color: var(--highlight); background: #ffffff19; }
 .html-exercise-intro { margin-block: 18px; }
 .html-exercise-intro ol { padding-inline-start: 1.5rem; line-height: 1.65; }
+.html-task-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; padding: 12px 14px; border-left: 3px solid var(--ring); border-radius: 8px; background: rgba(255,255,255,.05); }
+.html-task-tags strong { margin-right: 4px; font-weight: 600; }
+.html-task-tags code { padding: 2px 8px; border-radius: 6px; background: rgba(255,255,255,.1); font-family: "JetBrains Mono", monospace; font-size: .9em; }
 .html-exercise-previews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
 .html-exercise-previews .task-target { margin: 0; padding: 0; overflow: hidden; }
 .html-exercise-previews .task-target h2 { margin: 0; padding: 12px 16px; font-size: 1rem; }
