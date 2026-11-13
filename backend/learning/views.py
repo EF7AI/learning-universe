@@ -78,6 +78,8 @@ def content(request):
     if request.GET.get('subject') == 'html' and request.GET.get('kind') == 'exercise':
         practice_slugs = [slug for slug, _ in PRACTICE]
         items = items.exclude(slug__in=[*practice_slugs, 'html-task-navigation'])
+    if request.GET.get('subject') == 'css' and request.GET.get('kind') == 'exercise':
+        items = items.exclude(slug__startswith='css-practice-')
     if not approved:
         items=items.filter(slug=PUBLIC_INTRO_SLUG)
         if not readable_content(PUBLIC_INTRO_SLUG,language): return JsonResponse({'items':[]})

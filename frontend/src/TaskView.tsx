@@ -1,3 +1,4 @@
+import {TaskText} from './TaskText';
 import {displayTitle} from './displayTitle';
 import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowLeft,Play,RotateCcw,BookOpen,ChevronDown} from 'lucide-react';
@@ -25,15 +26,16 @@ function Workspace({lesson,language,draft,onDraft,exercise}:{lesson:Lesson;langu
  const starter=lesson.blocks.find(b=>b.key==='starter');
  const instructions=lesson.blocks.find(b=>b.key===(exercise?exercise+'-instructions':bulma?'task-01-instructions':'instructions'));
  const criteria=exercise?instructions:lesson.blocks.find(b=>b.key==='criteria');
- const initialHTML=starter?.code.includes('\n')?starter.code:readableHTML(starter?.code||'');
- const initialCSS=readableCSS(starter?.config.css||'');
+ const cssTask=Boolean(exercise)&&lesson.subject==='css';
+ const initialHTML=cssTask?target?.code||'':starter?.code.includes('\n')?starter.code:readableHTML(starter?.code||'');
+ const initialCSS=cssTask?String(target?.config.starter_css||''):readableCSS(starter?.config.css||'');
  const [html,setHtml]=useState(draft?.html??initialHTML),[css,setCss]=useState(draft?.css??initialCSS);
  const [shown,setShown]=useState({html:draft?.html??initialHTML,css:draft?.css??initialCSS,version:0});
  const [width,setWidth]=useState(0);
  const resultPanel=useRef<HTMLDivElement>(null);
  const [checked,setChecked]=useState<number[]>(draft?.checked||[]),[notice,setNotice]=useState('');
  useEffect(()=>{onDraft({html,css,checked})},[html,css,checked,onDraft]);
- const previewCSS=exercise?target?.config.css:shown.css;
+ const previewCSS=exercise&&!cssTask?target?.config.css:shown.css;
  const src=useMemo(()=>previewDocument(shown.html,previewCSS,bulma),[shown.html,previewCSS,bulma]);
  if((!target&&!bulma)||(!starter&&!exercise)||!instructions||!criteria)return <p role="alert">{t.unavailable}</p>;
  const checks=criteria.text.split('\n').filter(Boolean);
@@ -55,7 +57,7 @@ function Workspace({lesson,language,draft,onDraft,exercise}:{lesson:Lesson;langu
   if(exercise)resultPanel.current?.scrollIntoView?.({block:'nearest'});
  }
  return <>
-  {exercise?<div className="task-intro html-exercise-intro"><h2>{target?.text}</h2><ol>{checks.map(text=><li key={text}>{text}</li>)}</ol>{instructions.hint&&<p className="html-task-tags"><strong>{language==='ru'?'Помощь: понадобятся теги':'Yordam: kerakli teglar'}</strong>{instructions.hint.split(/\s+/).filter(Boolean).map(tag=><code key={tag}>{tag}</code>)}</p>}</div>:<div className="task-intro"><p className="ref-eyebrow">{lesson.subject.toUpperCase()}</p><h1>{displayTitle(lesson.subject,lesson.title)}</h1><p>{instructions.text}</p></div>}
+  {exercise?<div className="task-intro html-exercise-intro"><h2>{target?.text}</h2><ol>{checks.map(text=><li key={text}><TaskText text={text}/></li>)}</ol>{instructions.hint&&<p className="html-task-tags"><strong>{cssTask?(language==='ru'?'Помощь: понадобятся свойства':'Yordam: kerakli xususiyatlar'):(language==='ru'?'Помощь: понадобятся теги':'Yordam: kerakli teglar')}</strong>{instructions.hint.split(/\s+/).filter(Boolean).map(tag=><code key={tag}>{tag}</code>)}</p>}</div>:<div className="task-intro"><p className="ref-eyebrow">{lesson.subject.toUpperCase()}</p><h1>{displayTitle(lesson.subject,lesson.title)}</h1><p>{instructions.text}</p></div>}
   {!exercise&&sample}
   {!exercise&&<details className="task-help"><summary>{t.help}<ChevronDown size={18}/></summary><p>{instructions.hint}</p><a href={`#/${lesson.subject}/reference/${lesson.subject}-reference`}><BookOpen size={16}/>{t.reference}</a>{lesson.related?.map(item=><a key={item.slug} href={`#/${item.subject}/lessons/${item.slug}`}>{t.lesson} · {displayTitle(item.subject,item.title)}</a>)}</details>}
   <section className="task-workspace" aria-label={t.editor}><h2>{t.editor}</h2><p className="task-notice">{t.temporary}</p>
@@ -63,13 +65,13 @@ function Workspace({lesson,language,draft,onDraft,exercise}:{lesson:Lesson;langu
    <div className="task-editors"><Suspense fallback={<p role="status">{t.loading}</p>}><CodeEditor label={t.html} value={html} mode="html" language={language} onChange={next=>{setHtml(next);setNotice('')}}/>{hasCSS&&<CodeEditor label={t.css} value={css} mode="css" language={language} onChange={next=>{setCss(next);setNotice('')}}/>}</Suspense></div>
    {(html.length>=20000||css.length>=20000)&&<p role="status">{t.codeLimit}</p>}
    <div className="task-actions"><button className="lesson-primary" onClick={run}><Play size={16}/>{t.run}</button><button className="text-button" onClick={reset}><RotateCcw size={16}/>{t.reset}</button><span role="status">{dirty?t.dirty:notice}</span></div>
-   {bulma&&<label className="task-viewport">{language==='ru'?'Ширина результата':'Natija kengligi'} <select value={width} onChange={e=>setWidth(Number(e.target.value))}>
+   {(bulma||cssTask)&&<label className="task-viewport">{language==='ru'?'Ширина результата':'Natija kengligi'} <select value={width} onChange={e=>setWidth(Number(e.target.value))}>
     <option value={0}>{language==='ru'?'По размеру окна':'Oyna bo‘yicha'}</option>
     {[320,769,900].map(size=><option key={size} value={size}>{size}px</option>)}
    </select></label>}
    {!exercise&&output}<p className="task-notice">{t.preview}</p>
   </section>
-  <section className="task-checks" aria-label={t.criteria}><h2>{t.criteria}</h2><p>{t.manual}</p>{checks.map((text,index)=><label key={index}><input type="checkbox" checked={checked.includes(index)} onChange={e=>setChecked(list=>e.target.checked?[...list,index]:list.filter(n=>n!==index))}/><span>{text}</span></label>)}<output>{t.count}: {checked.length} / {checks.length}</output></section>
+  <section className="task-checks" aria-label={t.criteria}><h2>{t.criteria}</h2><p>{t.manual}</p>{checks.map((text,index)=><label key={index}><input type="checkbox" checked={checked.includes(index)} onChange={e=>setChecked(list=>e.target.checked?[...list,index]:list.filter(n=>n!==index))}/><span><TaskText text={text}/></span></label>)}<output>{t.count}: {checked.length} / {checks.length}</output></section>
   {target&&!exercise&&<details className="task-solution"><summary>{t.solution}<ChevronDown size={18}/></summary><WebExample html={target.code} css={target.config.css} language={language}/></details>}
   {bulma&&lesson.can_view_teacher_answers&&<TeacherSolution slug={lesson.slug} taskKey="task-01" language={language} primaryLabel="index.html"/>}
  </>;
