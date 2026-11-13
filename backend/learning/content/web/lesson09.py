@@ -1,33 +1,146 @@
-from .common import lesson,screen,lab,check
-CARD='<div class="demo">\n  <h2>Python basics</h2>\n  <p>Start with clear examples and small steps.</p>\n</div>'
-BASE='.demo { padding: 24px; border: 1px solid #c7bed6; }'
-LESSON=lesson(9,'css-colors','Цвета и фоны','Ranglar va fonlar',
- 'Сделайте читаемую карточку курса, различая цвет текста, фон, прозрачность и фоновое изображение.',
- 'Matn rangi, fon, shaffoflik va fon rasmini ajratib, o‘qiladigan kurs kartasini yarating.',
- 'Селекторы и подключение CSS.','Selektorlar va CSS ulash.',
- 'Применять color/background-color, читать HEX/RGB, сохранять контраст, понимать opacity и основные свойства фонового изображения.',
- 'color/background-color qo‘llash, HEX/RGB o‘qish, kontrastni saqlash, opacity va fon rasmi asoslarini tushunish.',[
- screen('meaning','concept','Цвет должен помогать читать\nКарточке нужны спокойный фон, контрастный текст и различимое действие. Изменение цвета не должно быть единственным способом сообщить ошибку: добавьте понятный текст.\nСначала выберите светлый фон и тёмный текст. Декоративный фон добавим только после проверки читаемости.',
- 'Rang o‘qishga yordam bersin\nKartaga sokin fon, kontrastli matn va farqlanadigan amal kerak. Xatoni faqat rang bilan bildirmang: tushunarli matn qo‘shing.\nAvval och fon va to‘q matn tanlang. Bezak fonini o‘qilish tekshirilgach qo‘shamiz.'),
- screen('foreground','code','color меняет текст\nСвойство color задаёт цвет текста и наследуется многими дочерними элементами. Фон от этого не меняется.\nВ примере заголовок и абзац получают тёмный цвет от .demo, затем h2 получает отдельное правило. Объясните, почему текст отличается.',
- 'color matnni o‘zgartiradi\ncolor matn rangini beradi va ko‘p bola elementlarga meros bo‘ladi. Fon bundan o‘zgarmaydi.\nNamunada sarlavha va abzats .demodan to‘q rang oladi, keyin h2ga alohida qoida beriladi. Matn nega farq qilishini tushuntiring.',CARD,BASE+'\n.demo { color: #25324a; }\nh2 { color: #654296; }'),
- screen('formats','explanation','Один цвет можно записать по-разному\nred — именованный цвет. #ff0000 — HEX с компонентами красного, зелёного и синего. rgb(255, 0, 0) задаёт тот же красный численно. rgba(255, 0, 0, 0.2) добавляет прозрачность.\nНе нужно запоминать сотни кодов. Важнее правильно записать значение и понимать, что последние два варианта могут отличаться прозрачностью, а не оттенком.',
- 'Bir rang turlicha yoziladi\nred nomlangan rang. #ff0000 qizil, yashil va ko‘k qismlardan iborat HEX. rgb(255, 0, 0) shu qizilni son bilan beradi. rgba(255, 0, 0, 0.2) shaffoflik qo‘shadi.\nYuzlab kodni yodlash shart emas. Qiymatni to‘g‘ri yozish va shaffoflik bilan tus farqini tushunish muhim.'),
- lab('background','background-color меняет область за содержимым\nВыберите светлый фон карточки. Тёмный текст остаётся тем же. Padding создаёт пространство, на котором хорошо виден фон.\nПроверьте читаемость заголовка и абзаца после каждого переключения. Не выбирайте пару похожих по яркости цветов.',
- 'background-color mazmun orqasini o‘zgartiradi\nKartaning och fonini tanlang. To‘q matn o‘zgarmaydi. Padding fon ko‘rinadigan bo‘sh joy yaratadi.\nHar almashtirishda sarlavha va abzats o‘qilishini tekshiring. Yorqinligi juda yaqin ikki rangni tanlamang.',CARD,BASE+'\n.demo { color: #25324a; }',property='background-color',values=('#f3ebff','#e6f4ed','#fff2d5')),
- screen('transparent','comparison','Прозрачный фон и прозрачный элемент\nПолупрозрачный background-color влияет на фон. opacity влияет на весь элемент вместе с текстом и детьми. Поэтому opacity: 0.4 делает надпись тоже бледной.\nСравните два результата. Для лёгкой подложки под текст обычно нужен прозрачный цвет фона, а не прозрачность всей карточки.',
- 'Shaffof fon va shaffof element\nYarim shaffof background-color fonga taʼsir qiladi. opacity butun elementga, matn va bolalarga ham taʼsir qiladi. Shu sabab opacity: 0.4 yozuvni ham xira qiladi.\nIkkala natijani solishtiring. Matn ostiga yengil fon uchun odatda butun karta shaffofligi emas, fonning shaffof rangi kerak.',CARD,BASE+'\n.demo { background-color: rgba(101,66,150,.15); }',other_html=CARD,other_css=BASE+'\n.demo { background-color: #654296; opacity: .4; }'),
- screen('image','code','Фон не заменяет содержательное img\nbackground-image подходит декоративной подложке. В примере используется градиент, который не требует загрузки файла. Для фотографии с важным смыслом используйте img и alt.\nЕсли применяется url("images/paper.png"), путь считается относительно CSS-файла. В preview внешние файлы не загружаются; проверьте такой ресурс в своём проекте.',
- 'Fon mazmunli imgni almashtirmaydi\nbackground-image bezak foniga mos. Namuna fayl yuklamaydigan gradientdan foydalanadi. Muhim maʼnoli surat uchun img va alt ishlating.\nurl("images/paper.png") bo‘lsa, yo‘l CSS fayliga nisbatan hisoblanadi. Preview tashqi faylni yuklamaydi; resursni o‘z loyihangizda tekshiring.',CARD,BASE+'\n.demo { background-image: linear-gradient(120deg, #f3ebff, #e6f4ed); }'),
- screen('image-controls','explanation','Управление фоновой картинкой\nbackground-repeat: no-repeat запрещает повтор. background-position: center выбирает положение. background-size: cover заполняет область с возможным обрезанием, contain сохраняет изображение целиком с возможным свободным местом.\nНужный текст не должен быть нарисован внутри фона: он может обрезаться. Добавляйте запасной background-color, если картинка не загрузится.',
- 'Fon rasmini boshqarish\nbackground-repeat: no-repeat takrorni to‘xtatadi. background-position: center joyni tanlaydi. background-size: cover sohani to‘ldiradi, lekin rasmni kesishi mumkin; contain rasmni to‘liq saqlaydi, bo‘sh joy qolishi mumkin.\nKerakli matn fon ichida rasm sifatida bo‘lmasin: kesilishi mumkin. Rasm yuklanmasa, zaxira background-color bo‘lsin.'),
- screen('shorthand','comparison','background — сокращение нескольких свойств\nbackground может задать цвет и другие параметры одновременно. Сокращение также сбрасывает неуказанные фоновые свойства к начальным значениям.\nВ A после градиента задан только background-color — градиент сохранился. В B background сбросил background-image. Это причина «пропавшей» картинки.',
- 'background bir nechta xususiyat qisqartmasi\nbackground rang va boshqa parametrni birga beradi. Qisqartma ko‘rsatilmagan fon xususiyatlarini boshlang‘ich qiymatga qaytaradi.\nAda gradientdan keyin faqat background-color berilgan — gradient saqlangan. Bda background background-imageni tiklagan. Rasm «yo‘qolishi» sababi shu.',CARD,BASE+'\n.demo { background-image: linear-gradient(90deg,#f3ebff,#e6f4ed); background-color: #fff2d5; }',other_html=CARD,other_css=BASE+'\n.demo { background-image: linear-gradient(90deg,#f3ebff,#e6f4ed); background: #fff2d5; }'),
- screen('contrast','explanation','Проверьте цвет вместе с содержимым\nПриглушённая подпись всё равно должна читаться. Ориентир для обычного текста — контраст не ниже 4.5:1, для крупного — 3:1. На практике проверьте пару цветов инструментом контраста, а не только на ярком мониторе.\nУвеличьте страницу, посмотрите на серый текст и ссылку с клавиатуры. Цвет ошибки дополните словами «Введите email».',
- 'Rangni mazmun bilan tekshiring\nXira yordamchi yozuv ham o‘qilsin. Oddiy matn uchun kontrast kamida 4.5:1, yirik matn uchun 3:1 yo‘l-yo‘riq bo‘ladi. Juftlikni faqat yorqin monitorda emas, kontrast vositasida tekshiring.\nSahifani kattalashtiring, kulrang matn va klaviaturadagi havolani ko‘ring. Xato rangini «Email kiriting» matni bilan to‘ldiring.'),
- check('opacity-check','Что станет прозрачным?\nУ div с opacity: 0.5 находятся h2 и p. Сколько из этих двух дочерних элементов будут видны с общей прозрачностью родителя?',
- 'Nima shaffoflashadi?\nopacity: 0.5li div ichida h2 va p bor. Shu ikki bola elementdan nechtasiga ota element shaffofligi taʼsir qiladi?',2,'opacity применяется к результату отрисовки всего элемента с потомками.','opacity butun element va avlodlari chizilgan natijaga qo‘llanadi.'),
- screen('workshop','explanation','Практика: читаемая карточка\nЗа 25 минут оформите карточку курса: светлый фон, тёмный основной текст, выделенный заголовок и ссылка. Используйте один HEX и один RGB/RGBA цвет. Проверьте цветовую пару инструментом контраста.\nСравните фон с rgba и opacity: объясните разницу партнёру. Добавьте необязательный декоративный градиент и затем уберите его: смысл и читаемость должны сохраниться.',
- 'Mashq: o‘qiladigan karta\n25 daqiqada kurs kartasini och fon, to‘q asosiy matn, ajratilgan sarlavha va havola bilan bezang. Bitta HEX va bitta RGB/RGBA rang ishlating. Rang juftini kontrast vositasida tekshiring.\nrgba foni va opacityni solishtirib sherikka tushuntiring. Ixtiyoriy bezak gradientini qo‘shib olib tashlang: maʼno va o‘qilish saqlansin.'),
- screen('summary','summary','Различайте слой текста и слой фона\ncolor меняет текст; background-color — фон; background-image добавляет подложку. opacity делает прозрачным весь элемент. cover может обрезать фон, contain показывает его целиком.\nНазовите причину бледного текста и пропавшего градиента. Следующая тема — размеры и интервалы самого текста.',
- 'Matn va fon qatlamini ajrating\ncolor matnni, background-color fonni o‘zgartiradi; background-image fon rasmi qo‘shadi. opacity butun elementni shaffof qiladi. cover fonni kesishi, contain esa to‘liq ko‘rsatishi mumkin.\nXira matn va yo‘qolgan gradient sababini ayting. Keyingi mavzu — matn o‘lchami va oraliqlari.')])
+"""CSS 09 · Colors and backgrounds — rewritten 2026-11-14 in the owner's style.
+
+Source: teacher's slides css-02 (background-*) and css-03 (opacity).
+Format: «**term** (plain words)», code, result, «Запомните…». No contrast ratios,
+no shorthand-reset subtleties (owner: keep CSS practical for backend students).
+"""
+from .common import lesson, screen, lab, check
+
+CARD = '<div class="card">\n  <h2>Python basics</h2>\n  <p>Start with clear examples.</p>\n</div>'
+BASE = '.card { padding: 24px; border: 1px solid #c7bed6; }'
+BOX = '<div class="box"></div>'
+BOX_CSS = '.box { height: 200px; border: 1px solid #c7bed6; background-color: #f3ebff; background-image: url("images/course.svg"); }'
+
+LESSON = lesson(9, 'css-colors', 'Цвета и фоны', 'Ranglar va fonlar',
+ 'Поменяем цвет текста и фона, запишем цвет разными способами, сделаем общий цвет сайта через переменную и поставим картинку на фон.',
+ 'Matn va fon rangini o‘zgartiramiz, rangni turli usulda yozamiz, o‘zgaruvchi orqali saytning umumiy rangini beramiz va fonga rasm qo‘yamiz.',
+ 'Селекторы и подключение CSS.', 'Selektorlar va CSS ulash.',
+ 'Применять color и background-color, записывать цвет словом, HEX, rgb и rgba, использовать CSS-переменные, opacity и свойства background-image.',
+ 'color va background-color ni qo‘llash, rangni so‘z, HEX, rgb va rgba bilan yozish, CSS o‘zgaruvchilari, opacity va background-image xususiyatlaridan foydalanish.', [
+ screen('intro', 'concept',
+  'Цвет текста и цвет фона\n'
+  'У каждого блока два слоя цвета: **текст** и **фон** (то, что за текстом). За текст отвечает `color`, за фон — `background-color`.\n'
+  'Запомните: color — буквы, background — подложка под ними.',
+  'Matn rangi va fon rangi\n'
+  'Har bir blokda ikki rang qatlami bor: **matn** va **fon** (matn orqasidagi narsa). Matn uchun `color`, fon uchun `background-color` javob beradi.\n'
+  'Eslab qoling: color — harflar, background — ularning ostidagi qatlam.',
+  CARD, BASE + '\n.card { color: #25324a; background-color: #f3ebff; }', topics=('color-color',)),
+ screen('foreground', 'code',
+  'color — цвет текста\n'
+  '**color** (цвет букв) меняет только текст. Если задать color у `.card`, его получат и h2, и p внутри — это называется **наследование** (дети берут цвет у родителя).\n'
+  'Отдельное правило для h2 перекрывает цвет родителя только у заголовка.',
+  'color — matn rangi\n'
+  '**color** (harflar rangi) faqat matnni o‘zgartiradi. color ni `.card` ga bersangiz, ichidagi h2 ham, p ham uni oladi — bu **meros** deyiladi (bolalar rangni otasidan oladi).\n'
+  'h2 uchun alohida qoida ota rangini faqat sarlavhada almashtiradi.',
+  CARD, BASE + '\n.card { color: #25324a; }\nh2 { color: #654296; }', topics=('color-color',)),
+ screen('formats', 'code',
+  'Четыре способа записать цвет\n'
+  '**Слово**: `red`, `blue`, `lightblue`. **HEX** (код из 6 знаков после #): `#ff0000`. **rgb** (сколько красного, зелёного и синего от 0 до 255): `rgb(255, 0, 0)`. **rgba** — то же плюс прозрачность от 0 до 1: `rgba(255, 0, 0, 0.3)`.\n'
+  'Первые три строки — один и тот же красный. Коды запоминать не нужно: их копируют из Figma или из палитры в VS Code.',
+  'Rangni yozishning to‘rt usuli\n'
+  '**So‘z**: `red`, `blue`, `lightblue`. **HEX** (# dan keyin 6 belgili kod): `#ff0000`. **rgb** (0 dan 255 gacha qancha qizil, yashil va ko‘k): `rgb(255, 0, 0)`. **rgba** — xuddi shu va 0 dan 1 gacha shaffoflik: `rgba(255, 0, 0, 0.3)`.\n'
+  'Birinchi uch qator — bir xil qizil. Kodlarni yodlash shart emas: ular Figma dan yoki VS Code palitrasidan nusxalanadi.',
+  '<p class="word">red</p>\n<p class="hex">#ff0000</p>\n<p class="rgb">rgb(255, 0, 0)</p>\n<p class="rgba">rgba(255, 0, 0, 0.3)</p>',
+  'p { padding: 8px; color: white; font-weight: bold; }\n.word { background-color: red; }\n.hex { background-color: #ff0000; }\n.rgb { background-color: rgb(255, 0, 0); }\n.rgba { background-color: rgba(255, 0, 0, 0.3); }',
+  topics=('color-color',)),
+ lab('background',
+  'background-color — цвет фона\n'
+  '**background-color** (цвет подложки) закрашивает всю площадь блока, включая отступ padding. Текст при этом не меняется.\n'
+  'Переключайте цвета и смотрите: фон меняется, буквы — нет.',
+  'background-color — fon rangi\n'
+  '**background-color** (qatlam rangi) blokning butun maydonini, padding ichki chegarasini ham bo‘yaydi. Matn esa o‘zgarmaydi.\n'
+  'Ranglarni almashtiring va qarang: fon o‘zgaradi, harflar — yo‘q.',
+  CARD, BASE + '\n.card { color: #25324a; }', property='background-color', values=('#f3ebff', '#e6f4ed', '#fff2d5', 'lightblue'), selector='.card'),
+ screen('variables', 'code',
+  'CSS-переменные: один цвет на весь сайт\n'
+  '**Переменная** (имя для значения) пишется в `:root` и начинается с двух дефисов: `--main: #654296;`. Использовать — через `var(--main)`.\n'
+  'Здесь заголовок, кнопка и рамка берут один и тот же цвет. Запомните: поменяли цвет в одной строке `:root` — он поменялся везде.',
+  'CSS o‘zgaruvchilari: butun sayt uchun bitta rang\n'
+  '**O‘zgaruvchi** (qiymat uchun nom) `:root` ichida yoziladi va ikki chiziqcha bilan boshlanadi: `--main: #654296;`. Ishlatish — `var(--main)` orqali.\n'
+  'Bu yerda sarlavha, tugma va ramka bir xil rangni oladi. Eslab qoling: `:root` dagi bitta qatorda rangni o‘zgartirsangiz — u hamma joyda o‘zgaradi.',
+  '<div class="card">\n  <h2>Python basics</h2>\n  <button>Join</button>\n</div>',
+  ':root {\n  --main: #654296;\n  --light: #f3ebff;\n}\n.card { padding: 24px; background-color: var(--light); border: 2px solid var(--main); }\nh2 { color: var(--main); }\nbutton { color: white; background-color: var(--main); border: 0; padding: 8px 16px; }'),
+ screen('transparent', 'comparison',
+  'Прозрачный фон или прозрачный блок\n'
+  '**rgba** в фоне делает прозрачным только фон — текст остаётся чётким (вариант A). **opacity** (прозрачность всего блока) делает бледным всё: фон, текст и всё внутри (вариант B).\n'
+  'Запомните: нужна лёгкая подложка — берите rgba. Нужно «потушить» весь блок — opacity.',
+  'Shaffof fon yoki shaffof blok\n'
+  'Fondagi **rgba** faqat fonni shaffof qiladi — matn aniq qoladi (A varianti). **opacity** (butun blok shaffofligi) hammasini xira qiladi: fon, matn va ichidagi hamma narsa (B varianti).\n'
+  'Eslab qoling: yengil qatlam kerak — rgba ni oling. Butun blokni «xiralashtirish» kerak — opacity.',
+  CARD, BASE + '\n.card { background-color: rgba(101, 66, 150, 0.2); }',
+  other_html=CARD, other_css=BASE + '\n.card { background-color: #654296; color: white; opacity: 0.4; }', topics=('color-opacity',)),
+ lab('opacity',
+  'opacity — от 0 до 1\n'
+  '**opacity** принимает число: `1` — обычный блок, `0.5` — наполовину прозрачный, `0` — невидимый, но место на странице он всё равно занимает.\n'
+  'Переключайте значения. Обычно opacity используют для неактивной кнопки или эффекта при наведении.',
+  'opacity — 0 dan 1 gacha\n'
+  '**opacity** son qabul qiladi: `1` — oddiy blok, `0.5` — yarim shaffof, `0` — ko‘rinmaydi, lekin sahifada joyni baribir egallaydi.\n'
+  'Qiymatlarni almashtiring. Odatda opacity faol bo‘lmagan tugma yoki sichqoncha olib borilgandagi effekt uchun ishlatiladi.',
+  CARD, BASE + '\n.card { background-color: #654296; color: white; }', property='opacity', values=('1', '0.7', '0.4', '0'), selector='.card'),
+ screen('image', 'code',
+  'background-image — картинка на фоне\n'
+  '**background-image** ставит картинку под содержимое блока: `url("images/course.svg")`. Путь пишется так же, как в `img src`, но считается от файла CSS.\n'
+  'Обратите внимание: по умолчанию маленькая картинка **повторяется** и заполняет весь блок плиткой.',
+  'background-image — fondagi rasm\n'
+  '**background-image** rasmni blok mazmuni ostiga qo‘yadi: `url("images/course.svg")`. Yo‘l `img src` dagi kabi yoziladi, lekin CSS faylidan hisoblanadi.\n'
+  'Eʼtibor bering: sukut bo‘yicha kichik rasm **takrorlanadi** va butun blokni plitka kabi to‘ldiradi.',
+  BOX, BOX_CSS, topics=('color-image',)),
+ lab('repeat',
+  'background-repeat — повторять или нет\n'
+  '**background-repeat** решает, повторять ли картинку. `repeat` — плиткой во все стороны, `no-repeat` — один раз, `repeat-x` — только по горизонтали, `repeat-y` — только по вертикали.\n'
+  'Чаще всего нужен `no-repeat`.',
+  'background-repeat — takrorlash yoki yo‘q\n'
+  '**background-repeat** rasmni takrorlash-takrorlamaslikni hal qiladi. `repeat` — har tomonga plitka, `no-repeat` — bir marta, `repeat-x` — faqat gorizontal, `repeat-y` — faqat vertikal.\n'
+  'Ko‘pincha `no-repeat` kerak bo‘ladi.',
+  BOX, BOX_CSS, property='background-repeat', values=('repeat', 'no-repeat', 'repeat-x', 'repeat-y'), selector='.box'),
+ lab('position',
+  'background-position — где стоит картинка\n'
+  '**background-position** двигает картинку внутри блока. Пишем два слова: по горизонтали и по вертикали, например `right top` или `center center`.\n'
+  'Работает вместе с `no-repeat`, иначе плитка закроет весь блок.',
+  'background-position — rasm qayerda turadi\n'
+  '**background-position** rasmni blok ichida suradi. Ikki so‘z yozamiz: gorizontal va vertikal bo‘yicha, masalan `right top` yoki `center center`.\n'
+  '`no-repeat` bilan birga ishlaydi, aks holda plitka butun blokni yopadi.',
+  BOX, BOX_CSS + '\n.box { background-repeat: no-repeat; }', property='background-position', values=('left top', 'center center', 'right bottom', 'right top'), selector='.box'),
+ lab('size',
+  'background-size: cover и contain\n'
+  '**background-size** меняет размер картинки на фоне. **cover** (накрыть) — картинка заполняет весь блок, края могут обрезаться. **contain** (вместить) — картинка видна целиком, но могут остаться пустые места.\n'
+  'Запомните: cover — без пустот, но с обрезкой; contain — без обрезки, но с пустотами. Для большого фона сайта обычно берут cover.',
+  'background-size: cover va contain\n'
+  '**background-size** fondagi rasm o‘lchamini o‘zgartiradi. **cover** (yopish) — rasm butun blokni to‘ldiradi, chetlari kesilishi mumkin. **contain** (sig‘dirish) — rasm to‘liq ko‘rinadi, lekin bo‘sh joylar qolishi mumkin.\n'
+  'Eslab qoling: cover — bo‘shliqsiz, lekin kesilgan; contain — kesilmagan, lekin bo‘shliqli. Saytning katta foni uchun odatda cover olinadi.',
+  BOX, BOX_CSS + '\n.box { background-repeat: no-repeat; background-position: center center; }', property='background-size', values=('auto', 'contain', 'cover'), selector='.box'),
+ screen('attachment', 'explanation',
+  'background-attachment: fixed\n'
+  '**background-attachment: fixed** (закрепить фон) — при прокрутке страницы текст едет, а картинка на фоне стоит на месте. Так делают красивую «шапку» сайта.\n'
+  'В маленьком окне урока это не видно — попробуйте у себя на длинной странице: `body { background-image: url("images/course.svg"); background-attachment: fixed; }`.',
+  'background-attachment: fixed\n'
+  '**background-attachment: fixed** (fonni mahkamlash) — sahifa aylantirilganda matn siljiydi, fondagi rasm esa joyida turadi. Saytning chiroyli «sarlavha qismi» shunday qilinadi.\n'
+  'Darsning kichik oynasida buni ko‘rib bo‘lmaydi — uzun sahifada o‘zingiz sinang: `body { background-image: url("images/course.svg"); background-attachment: fixed; }`.'),
+ screen('shorthand', 'code',
+  'background — всё в одну строку\n'
+  '**background** (короткая запись) собирает цвет, картинку, повтор и положение в одно свойство: `background: #f3ebff url("images/course.svg") no-repeat right center;`.\n'
+  'Порядок слов не важен. Если картинка не загрузится, останется цвет.',
+  'background — hammasi bir qatorda\n'
+  '**background** (qisqa yozuv) rang, rasm, takror va joyni bitta xususiyatga yig‘adi: `background: #f3ebff url("images/course.svg") no-repeat right center;`.\n'
+  'So‘zlar tartibi muhim emas. Rasm yuklanmasa, rang qoladi.',
+  CARD, BASE + '\n.card { background: #f3ebff url("images/course.svg") no-repeat right center; background-size: 120px; }',
+  topics=('color-image',)),
+ check('opacity-check',
+  'Что станет прозрачным?\nУ div стоит opacity: 0.5, внутри него h2 и p. Сколько из этих двух элементов станут бледными вместе с div? Введите число.',
+  'Nima shaffoflashadi?\ndiv da opacity: 0.5 turibdi, ichida h2 va p bor. Shu ikki elementdan nechtasi div bilan birga xiralashadi? Sonni kiriting.',
+  2, 'opacity действует на блок целиком вместе со всем, что внутри.', 'opacity blokka ichidagi hamma narsa bilan birga taʼsir qiladi.'),
+ screen('workshop', 'explanation',
+  'Практика: карточка в цветах сайта\n'
+  'Сделайте карточку курса: в `:root` задайте две переменные — основной и светлый цвет. Заголовок и кнопка берут основной цвет, фон карточки — светлый.\n'
+  'Справа в карточке поставьте картинку `images/course.svg` через background: один раз, справа по центру. Поменяйте основной цвет в `:root` и проверьте, что изменилось всё сразу.',
+  'Amaliyot: sayt ranglaridagi karta\n'
+  'Kurs kartasini yarating: `:root` da ikkita o‘zgaruvchi bering — asosiy va och rang. Sarlavha va tugma asosiy rangni, karta foni och rangni oladi.\n'
+  'Kartaning o‘ng tomoniga background orqali `images/course.svg` rasmini qo‘ying: bir marta, o‘ngda o‘rtada. `:root` da asosiy rangni o‘zgartiring va hammasi birdan o‘zgarganini tekshiring.'),
+ screen('summary', 'summary',
+  'Цвета и фоны\n'
+  '`color` — текст, `background-color` — фон. Цвет пишем словом, HEX, rgb или rgba. Общие цвета сайта — в переменных `:root` и `var(--имя)`. rgba делает прозрачным фон, opacity — весь блок.\n'
+  'Картинка на фоне: `background-image`, `no-repeat`, `background-position`, `cover`/`contain`. Следующая тема — шрифты и текст.',
+  'Ranglar va fonlar\n'
+  '`color` — matn, `background-color` — fon. Rangni so‘z, HEX, rgb yoki rgba bilan yozamiz. Saytning umumiy ranglari — `:root` o‘zgaruvchilarida va `var(--nom)` da. rgba fonni, opacity butun blokni shaffof qiladi.\n'
+  'Fondagi rasm: `background-image`, `no-repeat`, `background-position`, `cover`/`contain`. Keyingi mavzu — shriftlar va matn.'),
+])

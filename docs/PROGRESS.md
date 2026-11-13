@@ -697,3 +697,10 @@ Docker не установлен; PostgreSQL integration не запускала
 - 2026-11-14: вся домашка HTML 01–06 (30 задач) заменена на новые в стиле Evol: content/web/html_homework_v2.py (REDESIGNED), `update_html_homework --lesson N`. Проверено: ни одна задача домашки не совпадает по коду с практикой; у всех 30 есть блок «Помощь: теги». Резервные копии наборов: local-backups/html-homework-*-before-redesign.json.
 
 - 2026-11-14: главная — замок и ссылка на урок 0 объединены в одну центрированную «таблетку» со свечением и пульсом («Бесплатное знакомство»); урок 0 — стрелки и счётчик только в режиме презентации; общий ScrollTop.tsx: кнопка «Наверх» на всех страницах, видна после 700px и только при прокрутке вверх.
+
+## 2026-11-14 — CSS: решения владельца и урок 03 (Цвета и фоны)
+- Убрать из CSS: float, sticky/fixed, z-index, rem/em, overflow-wrap, @keyframes/animation, селекторы атрибутов, подробный каскад. Grid — один экран знакомства. Добавить: CSS-переменные, margin: 0 auto, transform, box-shadow, понятный flex-wrap. Сквозной проект — макет logoipsum.
+- css-colors переписан в стиле HTML (16 экранов RU/UZ, слайды css-02/03): цвета (слово/HEX/rgb/rgba), переменные, rgba vs opacity, background-image/repeat/position/size/attachment, background. Установка: `update_css_lesson --lesson 9` (резервная копия local-backups/css-colors-before-rewrite.json).
+- Предпросмотр: url(images/course.svg) в CSS показывает демо-картинку; подсветка терминов включена и для CSS; лаборатория разрешает больше свойств.
+- Нумерация CSS исправлена: 07–16 показываются как 01–10 (раньше 07, 08, 01…08).
+- Проверки: backend 103 OK, frontend 116/117 (WebCourse.test.tsx — известный старый сбой), build OK, Chrome: урок 03 и список CSS.

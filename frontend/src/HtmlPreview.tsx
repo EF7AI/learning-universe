@@ -26,7 +26,7 @@ export function previewDocument(code:string,css="",bulma=false):string {
    if (!attrs.has(attr.name)) el.removeAttribute(attr.name);
   }
  }
- return `<!doctype html><html lang="en"${bulma?' data-theme="light"':''}><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'${stylesheet?' '+stylesheet:''}; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width, initial-scale=1">${stylesheet?`<link rel="stylesheet" href="${stylesheet}">`:''}<style>${baseline}</style><style>${css.replace(/</g,"\\3c ")}</style></head><body>${doc.body.innerHTML}</body></html>`;
+ return `<!doctype html><html lang="en"${bulma?' data-theme="light"':''}><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'${stylesheet?' '+stylesheet:''}; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width, initial-scale=1">${stylesheet?`<link rel="stylesheet" href="${stylesheet}">`:''}<style>${baseline}</style><style>${css.replace(/url\(\s*(["']?)(?:\.\.\/|\.\/)?images\/course\.svg\1\s*\)/g,`url("${demoImage}")`).replace(/</g,"\\3c ")}</style></head><body>${doc.body.innerHTML}</body></html>`;
 }
 export function HtmlCode({code}:{code:string}) {
  return <pre><code>{code.split('\n').map((line,i)=><span className="ref-code-line" key={i}><span aria-hidden="true" className="ref-line-number">{i+1}</span><span>{line.split(/(<[^>]*>)/g).map((part,j)=><span key={j} className={part.startsWith('<')?'ref-token':undefined}>{part}</span>)}</span></span>)}</code></pre>;

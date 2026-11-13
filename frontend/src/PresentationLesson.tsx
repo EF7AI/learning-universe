@@ -21,7 +21,7 @@ function Slide({block,language,slug,subject,preview}:{block:Block;language:Langu
  const [title,...paragraphs]=block.text.split('\n');const t=words[language],type=block.config.slide_type||'explanation';
  const bulma=subject==='bulma';
  const guide = slug === 'html-document' && (block.key === 'file' || block.key === 'live-server') ? block.key : null;
- const prose = <div className="slide-prose">{paragraphs.map((p,i)=><p key={i}>{subject==='html'?<HtmlLessonText text={p}/>:p}</p>)}</div>;
+ const prose = <div className="slide-prose">{paragraphs.map((p,i)=><p key={i}>{subject==='html'||subject==='css'?<HtmlLessonText text={p}/>:p}</p>)}</div>;
  return <><div className="slide-eyebrow">{t[type]}</div><h2>{title}</h2>
  {guide ? <div className="html01-guide-layout">{prose}<HtmlFirstLessonGuide step={guide} language={language}/></div> : prose}
  {guide === 'live-server' && <HtmlFileIconTip language={language}/>}

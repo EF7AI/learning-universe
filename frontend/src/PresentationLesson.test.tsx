@@ -47,3 +47,8 @@ it('keeps text formatting tags in the preview',()=>{
  const p=new DOMParser().parseFromString(html,'text/html').body.querySelector('p')!;
  expect(['sub','sup','b','i','u','s','mark'].map(tag=>p.querySelector(tag)?.textContent)).toEqual(['2','2','b','i','u','10$','7$']);
 });
+it('shows the demo picture for CSS background-image urls',()=>{
+ const html=previewDocument('<div class="a"></div>','.a { background-image: url("images/course.svg"); } .b { background: url(../images/course.svg) no-repeat; }');
+ expect(html).not.toContain('images/course.svg');
+ expect(html.match(/url\("data:image\/svg\+xml,/g)?.length).toBe(2);
+});

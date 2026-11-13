@@ -26,7 +26,7 @@ def validate_config(config):
         control=config.get('control')
         if not isinstance(control,dict):raise ValidationError({'config':'A control descriptor is required.'})
         prop,values,selector=control.get('property'),control.get('values'),control.get('selector')
-        allowed={'tag','start','width','type'} if config['lab']=='html-attribute' else {'selector'} if config['lab']=='css-selector' else {'color','background-color','font-size','padding','margin','border-radius','display','position'}
+        allowed={'tag','start','width','type'} if config['lab']=='html-attribute' else {'selector'} if config['lab']=='css-selector' else {'color','background-color','font-size','padding','margin','border-radius','display','position','opacity','background-repeat','background-position','background-size','box-shadow','border','width','font-weight','font-style','text-align','text-transform','text-decoration','line-height','justify-content','align-items','flex-direction','flex-wrap','gap','transform'}
         if not isinstance(prop,str) or prop not in allowed:raise ValidationError({'config':'Unknown controlled property.'})
         if not isinstance(selector,str) or not re.fullmatch(r'[.#]?[a-zA-Z][a-zA-Z0-9_-]{0,40}',selector):raise ValidationError({'config':'Invalid demo selector.'})
         if not isinstance(values,list) or not 2<=len(values)<=8 or any(not isinstance(v,str) or not re.fullmatch(r'[.#a-zA-Z0-9_(),% -]{1,80}',v) for v in values):raise ValidationError({'config':'Invalid control values.'})
