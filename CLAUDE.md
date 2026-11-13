@@ -31,3 +31,8 @@ Read `AGENTS.md` first (project rules and the full history of approved decisions
 - Frontend: `cd frontend && npm run dev -- --port 5173 --strictPort`
 - Tests: `backend/.venv/bin/python backend/manage.py test learning` (with the env vars above); `cd frontend && npx vitest run`. `src/WebCourse.test.tsx` fails since before 2026-11-14 (known, unrelated).
 - Always back up `backend/local.sqlite3` to `backend/local-backups/` before DB content commands.
+
+## Git / GitHub
+- Remote: https://github.com/EF7AI/learning-universe (PRIVATE), branch `main`. `gh` CLI is logged in as EF7AI.
+- Commit author for this repo: EF7AI with the GitHub noreply email (the account blocks pushes with its real email).
+- When the owner says «сохрани в git и отправь»: check `git status` for secrets (DB, .env, slides are gitignored), commit with a clear message, `git push`.
