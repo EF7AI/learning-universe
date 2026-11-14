@@ -47,13 +47,8 @@ Read `AGENTS.md` first (project rules and the full history of approved decisions
 - All 30 HTML homework tasks redesigned (`content/web/html_homework_v2.py`).
 - CSS 01–10 rewritten + Practice/homework (3+3): `update_css_lesson --lesson N`, `update_css_tasks`.
 - Python: gap sections (`content/python/gaps.py`, `add_python_details`) and new homework tasks 1–5 in all 23 lessons (`python_tasks/homework.py`, `update_python_homework`).
-- NEXT (approved by the owner 2026-11-14, «да» already given — implement without asking again): **Bulma 01–02 revision.**
-  - Switch Bulma lessons from the 4 tabs (theory/code/visualization/practice) to the HTML/CSS format: presentation/notes + «Теория / Практика» tabs (htmlPracticeByLesson mapping + PresentationLesson; remove the bulma-tabs special case if no longer needed).
-  - Rewrite both lessons in the owner style. 01: link Bulma, section/container, columns (responsive), title/subtitle, button, box, spacing helpers (mt-4, p-4). 02: navbar, card, form (field/control/label/help), notification, and a final screen: the same logoipsum landing built with Bulma classes (compare with CSS 10). No «philosophical» headings.
-  - Practice: 3 new tasks per lesson in the Практика tab (Evol-style, «Помощь: понадобятся классы»). Homework: keep the existing 6 bulma-task-* tasks but rewrite their statements Evol-style with `code` markup; make sure practice ≠ homework.
-  - Reference (17 entries): rewrite explanations as «класс (простыми словами)», add has-text-centered, is-centered, image, level.
-  - Bulma CSS is the local MIT stylesheet used only inside previews (bulma=true in previewDocument). Sources: backend/learning/content/bulma_course.py, docs/BULMA_COURSE.md, command seed_bulma.
-- AFTER Bulma: Django by the 23 Uzbek slides — see «Django: context and open questions» below. Ask the questions BEFORE changing anything.
+- Bulma 01–02 revised 2026-11-14 (content/bulma_revision.py, `update_bulma`): Теория/Практика format, practice bulma-practice-01/02, homework texts, 21 reference entries. Awaiting owner review in class.
+- NEXT: Django by the 23 Uzbek slides — see «Django: context and open questions» below. Ask the questions BEFORE changing anything.
 
 ## Django: context and open questions
 - **Owner's own level** (GPT review of his project 4.zip, 2026-10-20): ≈ start of itProger Django lesson 6. Has: project + app, two-level urls.py, views with render(), layout.html + extends/block, static + Bootstrap, named routes + {% url %}. Not yet: context data in templates, models, admin, migrations, forms, CRUD. He learns from these lessons too → every step: file path, full code, key lines explained, what to see in the browser.

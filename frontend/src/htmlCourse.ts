@@ -15,6 +15,8 @@ export const htmlPracticeByLesson: Readonly<Record<string, string>> = {
  'css-position': 'css-practice-08',
  'css-responsive': 'css-practice-09',
  'html-css-project': 'css-practice-10',
+ 'bulma-layout': 'bulma-practice-01',
+ 'bulma-components': 'bulma-practice-02',
 };
 
 export function restoreHtmlBookmark(parts: string[]) {

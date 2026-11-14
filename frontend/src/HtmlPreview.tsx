@@ -9,6 +9,7 @@ export function previewDocument(code:string,css="",bulma=false):string {
  const tags = new Set('header main footer nav section article strong em b i u s mark sub sup small code pre fieldset legend h1 h2 h3 h4 h5 h6 p br hr div span ul ol li a img table caption thead tbody tfoot tr th td form label input textarea select option button'.split(' '));
  const attrs = new Set('id class lang title for name type value placeholder required readonly disabled checked selected multiple min max step rows cols width height alt colspan rowspan scope start accept border'.split(' '));
  if (bulma) {
+  tags.add('figure');
   for (const attr of ['aria-label','aria-describedby','aria-invalid','aria-controls','aria-expanded']) attrs.add(attr);
  }
  for (const el of Array.from(doc.body.querySelectorAll('*'))) {

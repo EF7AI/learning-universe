@@ -2,7 +2,7 @@ import {displayTitle} from './displayTitle';
 import {useEffect,useRef,useState,type FormEvent} from 'react';
 import {ArrowLeft,ArrowRight,BookOpen,Monitor,Maximize,Minimize} from 'lucide-react';
 import {api} from './api';
-import {lessonText,tabs,type Block,type Lesson,type LessonTab} from './learning';
+import {lessonText,type Block,type Lesson} from './learning';
 import type {Language} from './worlds';
 import {WebExample} from './WebExample';
 import {SlideLab} from './SlideLabs';
@@ -21,7 +21,7 @@ function Slide({block,language,slug,subject,preview}:{block:Block;language:Langu
  const [title,...paragraphs]=block.text.split('\n');const t=words[language],type=block.config.slide_type||'explanation';
  const bulma=subject==='bulma';
  const guide = slug === 'html-document' && (block.key === 'file' || block.key === 'live-server') ? block.key : null;
- const prose = <div className="slide-prose">{paragraphs.map((p,i)=><p key={i}>{subject==='html'||subject==='css'?<HtmlLessonText text={p}/>:p}</p>)}</div>;
+ const prose = <div className="slide-prose">{paragraphs.map((p,i)=><p key={i}>{subject==='html'||subject==='css'||subject==='bulma'?<HtmlLessonText text={p}/>:p}</p>)}</div>;
  return <><div className="slide-eyebrow">{t[type]}</div><h2>{title}</h2>
  {guide ? <div className="html01-guide-layout">{prose}<HtmlFirstLessonGuide step={guide} language={language}/></div> : prose}
  {guide === 'live-server' && <HtmlFileIconTip language={language}/>}
@@ -29,22 +29,12 @@ function Slide({block,language,slug,subject,preview}:{block:Block;language:Langu
  {type==='practice'&&<PracticeSlide block={block} language={language} slug={slug} preview={preview}/>}
  {block.config.topics?.length&&(subject==='html'||bulma)?<nav className="slide-related" aria-label={t.reference}>{block.config.topics.map(topic=><a key={topic} href={`?screen=${slug}:${block.key}#/${subject}/reference/${subject}-reference/${topic}`}><BookOpen size={14}/>{t.reference} · {topic.replace(/^[^-]+-/,'')}</a>)}</nav>:null}</>;
 }
-function bulmaTab(block:Block):LessonTab {
- switch(block.config.slide_type) {
-  case 'practice': case 'guided-practice': return 'practice';
-  case 'code': case 'comparison': return 'code';
-  case 'visualization': return 'visualization';
-  default: return 'theory';
- }
-}
 export function PresentationLesson({slug,language,accessStatus,onBack,onLogin}:{slug:string;language:Language;accessStatus:string;onBack:()=>void;onLogin:()=>void}){
- const bulma=slug.startsWith('bulma-');
  const practiceSlug=htmlPracticeByLesson[slug];
  const [showPractice,setShowPractice]=useState(false);
  const [practiceOpened,setPracticeOpened]=useState(false);
  function openPractice(){setPracticeOpened(true);setShowPractice(true)}
- const [tab,setTab]=useState<LessonTab>('theory');
- const [data,setData]=useState<{language:Language;lesson:Lesson}|null>(null),[error,setError]=useState(''),[retry,setRetry]=useState(0),[index,setIndex]=useState(0),[notes,setNotes]=useState(()=>bulma&&!new URLSearchParams(location.search).get('screen')?.startsWith(`${slug}:`)),[fullscreen,setFullscreen]=useState(false);
+ const [data,setData]=useState<{language:Language;lesson:Lesson}|null>(null),[error,setError]=useState(''),[retry,setRetry]=useState(0),[index,setIndex]=useState(0),[notes,setNotes]=useState(false),[fullscreen,setFullscreen]=useState(false);
  const silent=useRef(false),shell=useRef<HTMLElement>(null),t=words[language],common=lessonText[language],preview=new URLSearchParams(location.search).get('preview')==='1';
  useEffect(()=>{let active=true;const quiet=silent.current;silent.current=false;if(!quiet)setData(null);setError('');api<Lesson>(`content/${encodeURIComponent(slug)}/?lang=${language}${preview?'&preview=1':''}`).then(lesson=>{if(active){setData({language,lesson});if(quiet)return;const screen=new URLSearchParams(location.search).get('screen')?.split(':');if(screen?.[0]===slug){const found=lesson.blocks.findIndex(b=>b.key===screen[1]);if(found>=0)setIndex(found)}}}).catch(e=>{if(active)setError(e.message)});return()=>{active=false}},[slug,language,accessStatus,retry,preview]);
  useEffect(()=>{const refresh=()=>{if(!document.hidden){silent.current=true;setRetry(n=>n+1)}};document.addEventListener('visibilitychange',refresh);return()=>document.removeEventListener('visibilitychange',refresh)},[]);
@@ -57,7 +47,7 @@ export function PresentationLesson({slug,language,accessStatus,onBack,onLogin}:{
  const lesson=data.lesson;
  return <section ref={shell} className={`presentation-shell ${notes?'is-notes':'is-slides'}`} onKeyDown={e=>{if(showPractice||notes||e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement||e.target instanceof HTMLTextAreaElement||e.target instanceof HTMLButtonElement||e.target instanceof HTMLAnchorElement)return;if(e.key==='ArrowRight'){e.preventDefault();move(index+1)}if(e.key==='ArrowLeft'){e.preventDefault();move(index-1)}}}>
  <div className="presentation-toolbar">{back}<div className="presentation-actions"><button aria-pressed={!notes} onClick={()=>setNotes(false)}><Monitor size={16}/>{t.slides}</button><button aria-pressed={notes} onClick={()=>setNotes(true)}><BookOpen size={16}/>{t.notes}</button>{document.fullscreenEnabled&&<button aria-label={fullscreen?t.exit:t.fullscreen} title={fullscreen?t.exit:t.fullscreen} onClick={toggleFullscreen}>{fullscreen?<Minimize size={17}/>:<Maximize size={17}/>}</button>}</div></div>
- <div className="presentation-title"><p>{lesson.subject==='bulma'?'BULMA':t.review}</p><h1>{displayTitle(lesson.subject,lesson.title)}</h1><p>{lesson.summary}</p>{bulma&&<a className="text-button" href="#/bulma/tasks">{language==='ru'?'К задачам Bulma':'Bulma masalalariga'}</a>}</div>
+ <div className="presentation-title"><p>{lesson.subject==='bulma'?'BULMA':t.review}</p><h1>{displayTitle(lesson.subject,lesson.title)}</h1><p>{lesson.summary}</p></div>
  {practiceSlug&&!preview&&<nav className="presentation-actions html-lesson-tabs" aria-label={common.content}>
   <button aria-pressed={!showPractice} onClick={()=>setShowPractice(false)}>{common.theory}</button>
   <button aria-pressed={showPractice} onClick={openPractice}>{common.practice}</button>
@@ -65,11 +55,10 @@ export function PresentationLesson({slug,language,accessStatus,onBack,onLogin}:{
  {practiceSlug&&practiceOpened&&!preview&&<div hidden={!showPractice}><TaskView slug={practiceSlug} language={language} accessStatus={accessStatus} onBack={()=>setShowPractice(false)} onLogin={onLogin} embedded/></div>}
  <div hidden={Boolean(practiceSlug&&showPractice&&!preview)}>
  <details className="presentation-objectives"><summary>{common.before} · {common.goal}</summary><p><strong>{common.before}:</strong> {lesson.prerequisites}</p><p><strong>{common.goal}:</strong> {lesson.objectives}</p></details>
- {bulma&&notes?<nav className="screen-index bulma-tabs" aria-label={common.content}>{tabs.map(value=><button key={value} aria-pressed={tab===value} onClick={()=>setTab(value)}>{common[value]}</button>)}</nav>:
- <nav className="screen-index" aria-label={t.screens}>{lesson.blocks.map((b,i)=><button key={b.key} aria-current={index===i?'step':undefined} aria-label={`${i+1}. ${b.text.split('\n')[0]}`} title={b.text.split('\n')[0]} onClick={()=>move(i)}>{String(i+1).padStart(2,'0')}</button>)}</nav>}
- <div className="presentation-screens" tabIndex={0} aria-label={t.screens}>{lesson.blocks.map((block,i)=><article id={`screen-${block.key}`} key={block.key} hidden={notes?bulma&&bulmaTab(block)!==tab:index!==i} className="presentation-slide"><span className="screen-number">{i+1} / {lesson.blocks.length}</span><Slide block={block} language={language} slug={slug} subject={lesson.subject} preview={preview}/></article>)}</div>
- {(!bulma||!notes)&&<div className="screen-navigation"><button disabled={index===0} onClick={()=>move(index-1)}><ArrowLeft size={17}/>{common.previous}</button><span aria-live="polite">{t.count} {index+1} / {lesson.blocks.length}</span><button disabled={index===lesson.blocks.length-1} onClick={()=>move(index+1)}>{common.next}<ArrowRight size={17}/></button></div>}
- {practiceSlug&&!preview&&<button className="lesson-primary html-lesson-practice-link" onClick={()=>{openPractice();shell.current?.scrollIntoView({block:'start'})}}>{language==='ru'?'Перейти к пяти задачам':'Beshta mashqqa o‘tish'}</button>}
+ <nav className="screen-index" aria-label={t.screens}>{lesson.blocks.map((b,i)=><button key={b.key} aria-current={index===i?'step':undefined} aria-label={`${i+1}. ${b.text.split('\n')[0]}`} title={b.text.split('\n')[0]} onClick={()=>move(i)}>{String(i+1).padStart(2,'0')}</button>)}</nav>
+ <div className="presentation-screens" tabIndex={0} aria-label={t.screens}>{lesson.blocks.map((block,i)=><article id={`screen-${block.key}`} key={block.key} hidden={!notes&&index!==i} className="presentation-slide"><span className="screen-number">{i+1} / {lesson.blocks.length}</span><Slide block={block} language={language} slug={slug} subject={lesson.subject} preview={preview}/></article>)}</div>
+ <div className="screen-navigation"><button disabled={index===0} onClick={()=>move(index-1)}><ArrowLeft size={17}/>{common.previous}</button><span aria-live="polite">{t.count} {index+1} / {lesson.blocks.length}</span><button disabled={index===lesson.blocks.length-1} onClick={()=>move(index+1)}>{common.next}<ArrowRight size={17}/></button></div>
+ {practiceSlug&&!preview&&<button className="lesson-primary html-lesson-practice-link" onClick={()=>{openPractice();shell.current?.scrollIntoView({block:'start'})}}>{language==='ru'?'Перейти к задачам практики':'Amaliyot masalalariga o‘tish'}</button>}
  </div>
  </section>;
 }

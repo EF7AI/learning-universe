@@ -507,3 +507,14 @@ TASKS = [
              """).replace("\n", "\n        ")),
          ".navbar-item:focus-visible {\n  outline: 3px solid #167f75;\n  outline-offset: -3px;\n}"),
 ]
+
+
+# 2026-11-14 owner-style revision: lessons, reference and homework statements
+# come from bulma_revision.py (install on an existing DB with `update_bulma`).
+from . import bulma_revision as _revision  # noqa: E402
+
+LESSONS = _revision.LESSONS
+REFERENCE = _revision.REFERENCE
+for _task in TASKS:
+    _task.update(_revision.HOMEWORK[_task["slug"]])
+    _task["solution"] = _task["solution"].replace("-tablet", "")

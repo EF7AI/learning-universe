@@ -27,7 +27,8 @@ function Workspace({lesson,language,draft,onDraft,exercise}:{lesson:Lesson;langu
  const instructions=lesson.blocks.find(b=>b.key===(exercise?exercise+'-instructions':bulma?'task-01-instructions':'instructions'));
  const criteria=exercise?instructions:lesson.blocks.find(b=>b.key==='criteria');
  const cssTask=Boolean(exercise)&&lesson.subject==='css';
- const initialHTML=cssTask?target?.code||'':starter?.code.includes('\n')?starter.code:readableHTML(starter?.code||'');
+ const bulmaTask=Boolean(exercise)&&bulma;
+ const initialHTML=cssTask?target?.code||'':bulmaTask?String(target?.config.starter_html||''):starter?.code.includes('\n')?starter.code:readableHTML(starter?.code||'');
  const initialCSS=cssTask?String(target?.config.starter_css||''):readableCSS(starter?.config.css||'');
  const [html,setHtml]=useState(draft?.html??initialHTML),[css,setCss]=useState(draft?.css??initialCSS);
  const [shown,setShown]=useState({html:draft?.html??initialHTML,css:draft?.css??initialCSS,version:0});
@@ -40,11 +41,11 @@ function Workspace({lesson,language,draft,onDraft,exercise}:{lesson:Lesson;langu
  if((!target&&!bulma)||(!starter&&!exercise)||!instructions||!criteria)return <p role="alert">{t.unavailable}</p>;
  const checks=criteria.text.split('\n').filter(Boolean);
  const dirty=html!==shown.html||css!==shown.css;
- const hasCSS=bulma||lesson.subject==='css'||Boolean(starter?.config.css);
+ const hasCSS=(bulma&&!exercise)||lesson.subject==='css'||Boolean(starter?.config.css);
  function reset(){if(!window.confirm(t.resetQuestion))return;setHtml(initialHTML);setCss(initialCSS);setShown(v=>({html:initialHTML,css:initialCSS,version:v.version+1}));setChecked([]);setNotice('')}
  const sample=target&&<section className="task-target" aria-label={t.target}><h2>{t.target}</h2>
   {!exercise&&<p>{t.targetHint}</p>}
-  <iframe title={t.target} sandbox="" referrerPolicy="no-referrer" srcDoc={previewDocument(target.code,target.config.css)}/>
+  <iframe title={t.target} sandbox="" referrerPolicy="no-referrer" srcDoc={previewDocument(target.code,target.config.css,bulma)}/>
  </section>;
  const output=<div className="ref-output task-output" ref={resultPanel}>
   <div className="ref-toolbar"><span>{exercise?t.result:common.result}</span></div>
@@ -57,9 +58,9 @@ function Workspace({lesson,language,draft,onDraft,exercise}:{lesson:Lesson;langu
   if(exercise)resultPanel.current?.scrollIntoView?.({block:'nearest'});
  }
  return <>
-  {exercise?<div className="task-intro html-exercise-intro"><h2>{target?.text}</h2><ol>{checks.map(text=><li key={text}><TaskText text={text}/></li>)}</ol>{instructions.hint&&<p className="html-task-tags"><strong>{cssTask?(language==='ru'?'Помощь: понадобятся свойства':'Yordam: kerakli xususiyatlar'):(language==='ru'?'Помощь: понадобятся теги':'Yordam: kerakli teglar')}</strong>{instructions.hint.split(/\s+/).filter(Boolean).map(tag=><code key={tag}>{tag}</code>)}</p>}</div>:<div className="task-intro"><p className="ref-eyebrow">{lesson.subject.toUpperCase()}</p><h1>{displayTitle(lesson.subject,lesson.title)}</h1><p>{instructions.text}</p></div>}
+  {exercise?<div className="task-intro html-exercise-intro"><h2>{target?.text}</h2><ol>{checks.map(text=><li key={text}><TaskText text={text}/></li>)}</ol>{instructions.hint&&<p className="html-task-tags"><strong>{cssTask?(language==='ru'?'Помощь: понадобятся свойства':'Yordam: kerakli xususiyatlar'):bulmaTask?(language==='ru'?'Помощь: понадобятся классы':'Yordam: kerakli klasslar'):(language==='ru'?'Помощь: понадобятся теги':'Yordam: kerakli teglar')}</strong>{instructions.hint.split(/\s+/).filter(Boolean).map(tag=><code key={tag}>{tag}</code>)}</p>}</div>:<div className="task-intro"><p className="ref-eyebrow">{lesson.subject.toUpperCase()}</p><h1>{displayTitle(lesson.subject,lesson.title)}</h1><p><TaskText text={instructions.text}/></p></div>}
   {!exercise&&sample}
-  {!exercise&&<details className="task-help"><summary>{t.help}<ChevronDown size={18}/></summary><p>{instructions.hint}</p><a href={`#/${lesson.subject}/reference/${lesson.subject}-reference`}><BookOpen size={16}/>{t.reference}</a>{lesson.related?.map(item=><a key={item.slug} href={`#/${item.subject}/lessons/${item.slug}`}>{t.lesson} · {displayTitle(item.subject,item.title)}</a>)}</details>}
+  {!exercise&&<details className="task-help"><summary>{t.help}<ChevronDown size={18}/></summary>{bulma&&instructions.hint?<p className="html-task-tags"><strong>{language==='ru'?'Помощь: понадобятся классы':'Yordam: kerakli klasslar'}</strong>{instructions.hint.split(/\s+/).filter(Boolean).map(tag=><code key={tag}>{tag}</code>)}</p>:<p>{instructions.hint}</p>}<a href={`#/${lesson.subject}/reference/${lesson.subject}-reference`}><BookOpen size={16}/>{t.reference}</a>{lesson.related?.map(item=><a key={item.slug} href={`#/${item.subject}/lessons/${item.slug}`}>{t.lesson} · {displayTitle(item.subject,item.title)}</a>)}</details>}
   <section className="task-workspace" aria-label={t.editor}><h2>{t.editor}</h2><p className="task-notice">{t.temporary}</p>
    {exercise&&<div className="html-exercise-previews">{sample}{output}</div>}
    <div className="task-editors"><Suspense fallback={<p role="status">{t.loading}</p>}><CodeEditor label={t.html} value={html} mode="html" language={language} onChange={next=>{setHtml(next);setNotice('')}}/>{hasCSS&&<CodeEditor label={t.css} value={css} mode="css" language={language} onChange={next=>{setCss(next);setNotice('')}}/>}</Suspense></div>
@@ -73,7 +74,7 @@ function Workspace({lesson,language,draft,onDraft,exercise}:{lesson:Lesson;langu
   </section>
   <section className="task-checks" aria-label={t.criteria}><h2>{t.criteria}</h2><p>{t.manual}</p>{checks.map((text,index)=><label key={index}><input type="checkbox" checked={checked.includes(index)} onChange={e=>setChecked(list=>e.target.checked?[...list,index]:list.filter(n=>n!==index))}/><span><TaskText text={text}/></span></label>)}<output>{t.count}: {checked.length} / {checks.length}</output></section>
   {target&&!exercise&&<details className="task-solution"><summary>{t.solution}<ChevronDown size={18}/></summary><WebExample html={target.code} css={target.config.css} language={language}/></details>}
-  {bulma&&lesson.can_view_teacher_answers&&<TeacherSolution slug={lesson.slug} taskKey="task-01" language={language} primaryLabel="index.html"/>}
+  {bulma&&!exercise&&lesson.can_view_teacher_answers&&<TeacherSolution slug={lesson.slug} taskKey="task-01" language={language} primaryLabel="index.html"/>}
  </>;
 }
 

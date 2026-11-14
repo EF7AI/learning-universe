@@ -714,3 +714,12 @@ Docker не установлен; PostgreSQL integration не запускала
 - Домашка: задачи 1–5 во всех 23 наборах заменены новыми (115, content/python_tasks/homework.py); раньше это были копии заданий урока. Задачи 6–7 сохранены. Установка `update_python_homework` (меняет и скрытые решения учителя; резервные копии local-backups/python-lesson-NN-tasks-before-homework.json, gitignored). Тест теперь проверяет, что домашка не совпадает с заданиями урока.
 - Тексты Python понимают **жирный** и `код` (OopInlineText), прежнее автовыделение сохранено.
 - Проверки: backend 103 OK (включая запуск всех примеров и 161 решения), frontend 117/118 (старый WebCourse.test.tsx), build OK, Chrome: урок 05 и домашка 05.
+
+## 2026-11-14 — Bulma 01–02 переписаны в стиле владельца
+- Формат как у HTML/CSS: презентация/конспект + вкладки «Теория / Практика» (4 вкладки Bulma убраны). Тексты Bulma понимают **жирный** и `код`.
+- 01 (15 экранов): подключение, section/container, title/subtitle, button, box, columns + размеры, телефон (лаборатория ширины), is-mobile, отступы mt/p, has-text-centered, проверка, сборка страницы.
+- 02 (17 экранов): navbar + is-active (лаборатория), card, каталог, форма field/label/control, textarea/select/checkbox, is-danger/is-success, notification, проверка, итог — лендинг logoipsum на Bulma по шагам (2 правила своего CSS против ~60 в CSS 10).
+- Практика: bulma-practice-01/02 по 3 задачи (ученик пишет HTML с классами, «Помощь: понадобятся классы»). Домашка: 6 задач bulma-task-* — новые формулировки и критерии, решения учителя сохранены (в room-layout убран суффикс -tablet).
+- Справочник: 21 запись «класс (простыми словами)» (+is-vcentered/is-centered, level, image, has-text-centered).
+- Источник content/bulma_revision.py; установка `update_bulma` (идемпотентна, JSON-бэкап). Попутно: API отдаёт starter_css/starter_html (стартовый CSS задачи «Найдите ошибки» CSS 01 раньше не доходил до редактора); кнопка «Перейти к пяти задачам» → «Перейти к задачам практики».
+- Проверки: backend 103 OK, frontend 117/118 (старый WebCourse.test.tsx), Chrome: урок 01 конспект, урок 02 лендинг, практика 02, домашка 05. UZ-тексты не вычитаны носителем.

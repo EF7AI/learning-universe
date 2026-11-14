@@ -14,7 +14,7 @@ def validate_config(config):
             raise ValidationError({'config':'Unknown introduction chapter.'})
     if 'slide_type' in config and (not isinstance(config['slide_type'],str) or config['slide_type'] not in SLIDE_TYPES):
         raise ValidationError({'config':'Unknown slide type.'})
-    for field in ('css','comparison_html','comparison_css'):
+    for field in ('css','comparison_html','comparison_css','starter_css','starter_html'):
         if field in config and (not isinstance(config[field],str) or len(config[field])>20000):
             raise ValidationError({'config':f'Invalid {field}.'})
     if 'lab' in config and (not isinstance(config['lab'],str) or config['lab'] not in LABS):
@@ -49,4 +49,4 @@ def public_config(block):
         return {key:block.config[key] for key in ('output','steps','diagram','table','pdf_page','code_after','task_slug','expected_error','lesson_slug') if key in block.config}
     if block.content.subject.slug not in ('html','css','bulma'): return {}
     validate_config(block.config)
-    return {key:block.config[key] for key in ('slide_type','css','comparison_html','comparison_css','lab','topics','control','intro_scene','intro_chapter') if key in block.config}
+    return {key:block.config[key] for key in ('slide_type','css','comparison_html','comparison_css','starter_css','starter_html','lab','topics','control','intro_scene','intro_chapter') if key in block.config}
