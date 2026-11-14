@@ -17,6 +17,11 @@ Read `AGENTS.md` first (project rules and the full history of approved decisions
 - CSS scope (owner): NO float, sticky/fixed, z-index, rem/em, overflow-wrap, @keyframes/animation, attribute selectors, detailed cascade; grid only as one intro screen. YES variables, margin: 0 auto, transform, box-shadow, flex + gap + wrap, hover/transition. The owner's logoipsum mock-up (frontend/src/assets/html03/landing.jpg, his own illustrations) is the through-project: HTML 03 semantic map → CSS 10 final.
 - Semantics as taught: header = whole top strip (logo, nav, button); nav = only the menu links; several nav allowed (footer has one).
 
+## Mandatory self-check (owner rule, 2026-11-14) — do it automatically, every time
+1. **Style.** Every new/edited lesson screen and task: no «philosophical» headings; «**term** (plain words)», code, result, «Запомните…»; code and key words marked with `` ` `` / `**`. Re-read your text against this before installing.
+2. **«Да» first.** Before any big change (new lessons, rewriting a section, replacing tasks, redesign) send the owner a short table «что / где / зачем» and wait for his explicit «да». Small fixes he directly asked for can be done at once.
+3. **Don't touch accepted work.** OOP 01–05 and lessons he already reviewed/accepted are not rewritten; only additions he approved. Check `git diff --stat` before committing that nothing else changed.
+
 ## Working routine that the owner liked
 1. Audit against his slides (`source-materials/slides/...`) and the DB, then send a short table «что добавить и зачем»; implement only after his «да».
 2. Add, don't rewrite approved content (OOP, accepted lessons). Back up the DB first; content commands are idempotent and write a JSON backup.
@@ -42,7 +47,13 @@ Read `AGENTS.md` first (project rules and the full history of approved decisions
 - All 30 HTML homework tasks redesigned (`content/web/html_homework_v2.py`).
 - CSS 01–10 rewritten + Practice/homework (3+3): `update_css_lesson --lesson N`, `update_css_tasks`.
 - Python: gap sections (`content/python/gaps.py`, `add_python_details`) and new homework tasks 1–5 in all 23 lessons (`python_tasks/homework.py`, `update_python_homework`).
-- NEXT: Django by the 23 Uzbek slides. First step = send the owner a plan for iteration-1 (5 lessons: intro/pip/venv; MVT/app/template; model/admin; static/DRY/block/url; forms/ForeignKey) and get his «да». Existing 47 Codex Django lessons stay until replaced. Bootstrap→Bulma swap in iteration-3 not yet confirmed.
+- NEXT (approved by the owner 2026-11-14, «да» already given — implement without asking again): **Bulma 01–02 revision.**
+  - Switch Bulma lessons from the 4 tabs (theory/code/visualization/practice) to the HTML/CSS format: presentation/notes + «Теория / Практика» tabs (htmlPracticeByLesson mapping + PresentationLesson; remove the bulma-tabs special case if no longer needed).
+  - Rewrite both lessons in the owner style. 01: link Bulma, section/container, columns (responsive), title/subtitle, button, box, spacing helpers (mt-4, p-4). 02: navbar, card, form (field/control/label/help), notification, and a final screen: the same logoipsum landing built with Bulma classes (compare with CSS 10). No «philosophical» headings.
+  - Practice: 3 new tasks per lesson in the Практика tab (Evol-style, «Помощь: понадобятся классы»). Homework: keep the existing 6 bulma-task-* tasks but rewrite their statements Evol-style with `code` markup; make sure practice ≠ homework.
+  - Reference (17 entries): rewrite explanations as «класс (простыми словами)», add has-text-centered, is-centered, image, level.
+  - Bulma CSS is the local MIT stylesheet used only inside previews (bulma=true in previewDocument). Sources: backend/learning/content/bulma_course.py, docs/BULMA_COURSE.md, command seed_bulma.
+- AFTER Bulma: Django by the 23 Uzbek slides. First step = send the owner a plan for iteration-1 (5 lessons: intro/pip/venv; MVT/app/template; model/admin; static/DRY/block/url; forms/ForeignKey) and get his «да». Existing 47 Codex Django lessons stay until replaced. Bootstrap→Bulma swap in iteration-3 not yet confirmed.
 
 ## Running
 - Backend: `DJANGO_DEBUG=1 LU_SQLITE=1 backend/.venv/bin/python backend/manage.py runserver 127.0.0.1:8000`
