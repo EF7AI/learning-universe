@@ -150,11 +150,11 @@ BLOCKS = [
    'Создаём проект: startproject config .\n'
    '`django-admin startproject config .` создаёт **проект** (основу сайта). `config` — имя папки с настройками. **Точка** в конце значит «прямо здесь»: `manage.py` и `config` появятся в текущей папке, без лишней вложенной папки.\n'
    'В Django каждая часть — это **папка с файлами**, и каждый файл отвечает за одну задачу: `settings.py` — настройки, `urls.py` — адреса страниц, `manage.py` — команды. Так же устроено **приложение** (отдельная часть сайта, например блог) — его создадим в следующем уроке. Это называется **разделение задач** (каждый файл делает своё дело).\n'
-   'Нажмите на файлы в схеме: пока нам нужны только `manage.py` и `settings.py`.',
+   'Нажмите на файлы в схеме: пока нам нужны только `manage.py` и `settings.py`. Переключите «Без точки» — увидите, почему точку не забываем.',
    'Loyiha yaratamiz: startproject config .\n'
    '`django-admin startproject config .` **loyihani** (sayt asosini) yaratadi. `config` — sozlamalar papkasining nomi. Oxiridagi **nuqta** «aynan shu yerda» degani: `manage.py` va `config` ortiqcha ichki papkasiz, joriy papkada paydo bo‘ladi.\n'
    'Django da har bir qism — **fayllari bor papka**, har bir fayl bitta vazifaga javob beradi: `settings.py` — sozlamalar, `urls.py` — sahifa manzillari, `manage.py` — buyruqlar. **Ilova** (saytning alohida qismi, masalan blog) ham shunday tuzilgan — uni keyingi darsda yaratamiz. Bu **vazifalarni ajratish** (har bir fayl o‘z ishini qiladi) deyiladi.\n'
-   'Sxemadagi fayllarni bosing: hozircha bizga faqat `manage.py` va `settings.py` kerak.',
+   'Sxemadagi fayllarni bosing: hozircha bizga faqat `manage.py` va `settings.py` kerak. «Nuqtasiz» ni tanlang — nega nuqtani unutmasligimizni ko‘rasiz.',
    'django-admin startproject config .', file='Терминал · (learning_blog)', visual='files'),
  s('runserver', 'code',
    'Запускаем сервер: runserver\n'

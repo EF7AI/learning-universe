@@ -73,8 +73,8 @@ function Venv({language}:Props){
 }
 
 function Files({language}:Props){
- const ru=language==='ru';
- const files:[string,number,string,string][]=[
+ const ru=language==='ru',[dot,setDot]=useState(true);
+ const withDot:[string,number,string,string][]=[
   ['learning_blog/',0,'Папка проекта. Её открываем в VS Code.','Loyiha papkasi. Uni VS Code da ochamiz.'],
   ['.venv/',1,'Окружение: здесь лежит Django. Свой код сюда не пишем.','Muhit: Django shu yerda. O‘z kodimizni bu yerga yozmaymiz.'],
   ['manage.py',1,'Пульт управления проектом: через него запускаем `runserver` и другие команды.','Loyihaning boshqaruv pulti: `runserver` va boshqa buyruqlarni u orqali ishga tushiramiz.'],
@@ -83,9 +83,21 @@ function Files({language}:Props){
   ['urls.py',2,'Адреса страниц сайта. Будем писать в следующем уроке.','Sayt sahifalarining manzillari. Keyingi darsda yozamiz.'],
   ['__init__.py, asgi.py, wsgi.py',2,'Служебные файлы Django. Не трогаем.','Django ning xizmat fayllari. Tegmaymiz.'],
  ];
+ const noDot:[string,number,string,string][]=[
+  ['learning_blog/',0,'Папка проекта, здесь лежит `.venv`.','Loyiha papkasi, `.venv` shu yerda.'],
+  ['.venv/',1,'Окружение — на своём месте.','Muhit — o‘z joyida.'],
+  ['config/',1,'**Лишняя папка.** Без точки Django сам создал папку `config` и положил проект внутрь.','**Ortiqcha papka.** Nuqtasiz Django o‘zi `config` papkasini yaratib, loyihani ichiga joyladi.'],
+  ['manage.py',2,'Пульт ушёл на уровень глубже: перед каждой командой нужен `cd config`.','Pult bir daraja chuqurga ketdi: har bir buyruqdan oldin `cd config` kerak.'],
+  ['config/',2,'Вторая папка `config` внутри первой — легко перепутать, в какую заходить.','Birinchisining ichida ikkinchi `config` — qaysi biriga kirishni adashtirish oson.'],
+  ['settings.py',3,'Настройки — теперь на три уровня вглубь.','Sozlamalar — endi uch daraja ichkarida.'],
+  ['urls.py',3,'Адреса страниц — тоже глубоко.','Sahifa manzillari — ular ham chuqurda.'],
+ ];
+ const files=dot?withDot:noDot;
  const [active,setActive]=useState(2);
+ const show=(d:boolean)=>{setDot(d);setActive(2);};
  return <div className="slide-lab djv djv-files">
-  <div className="djv-tree">{files.map(([name,depth],i)=><button key={name} style={{paddingLeft:12+depth*20}} aria-pressed={active===i} onClick={()=>setActive(i)}>{name.endsWith('/')?<Folder size={15}/>:<FileText size={15}/>}{name}</button>)}</div>
+  <div className="lab-controls"><button aria-pressed={dot} onClick={()=>show(true)}>{ru?'С точкой: startproject config .':'Nuqta bilan: startproject config .'}</button><button aria-pressed={!dot} onClick={()=>show(false)}>{ru?'Без точки: startproject config':'Nuqtasiz: startproject config'}</button></div>
+  <div className="djv-tree">{files.map(([name,depth],i)=><button key={i} style={{paddingLeft:12+depth*20}} aria-pressed={active===i} className={!dot&&i===2?'djv-extra':undefined} onClick={()=>setActive(i)}>{name.endsWith('/')?<Folder size={15}/>:<FileText size={15}/>}{name}</button>)}</div>
   <p className="djv-caption"><HtmlLessonText text={files[active][ru?2:3]}/></p>
  </div>;
 }
