@@ -69,6 +69,11 @@ Read `AGENTS.md` first (project rules and the full history of approved decisions
   5. Tasks/reference for Django: redo per new lessons (practice ≠ homework, teacher solutions)?
   6. Start with iteration-1 only and review it in class before continuing? (recommended) First step = send the owner a plan for iteration-1 (5 lessons: intro/pip/venv; MVT/app/template; model/admin; static/DRY/block/url; forms/ForeignKey) and get his «да». Existing 47 Codex Django lessons stay until replaced. Bootstrap→Bulma swap in iteration-3 not yet confirmed.
 
+## Other open points (not decided yet)
+- All Uzbek texts written 2026-11-14 are by Claude — not yet proof-read by a native speaker; tell the owner when relevant.
+- Deployment not done: options discussed earlier = director's server (preferred if it has Linux/VPS + HTTPS + PostgreSQL + backups) or paid Render; free tier only for demos. Code goes via GitHub; the DB (accounts) is migrated separately. See docs/DEPLOY_PILOT.md. Don't deploy without the owner.
+- Ideas offered for luring students into free lesson 0, NOT approved yet: badge «Урок 0 — бесплатно» on the HTML «Уроки» card; hint in the login dialog for guests; a short Telegram link to lesson 0.
+
 ## Running
 - Backend: `DJANGO_DEBUG=1 LU_SQLITE=1 backend/.venv/bin/python backend/manage.py runserver 127.0.0.1:8000`
 - Frontend: `cd frontend && npm run dev -- --port 5173 --strictPort`
