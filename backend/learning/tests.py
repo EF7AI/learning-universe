@@ -149,8 +149,8 @@ class BrowserOriginTests(TestCase):
 
 class OopLesson01RevisionTests(TestCase):
     def setUp(self):
-        call_command('update_oop_intro',stdout=StringIO())
-        call_command('update_oop_lesson01',stdout=StringIO())
+        for name in ('update_oop_intro','update_oop_methods','update_oop_remaining','update_oop_revision'):
+            call_command(name,stdout=StringIO())
         self.teacher=User.objects.create_superuser('oop-teacher','oop@example.com','Oop-test-only-551!')
         AccessRequest.objects.create(user=self.teacher,status='approved')
         self.client.force_login(self.teacher)
@@ -167,3 +167,16 @@ class OopLesson01RevisionTests(TestCase):
         for key in ('movie','card','pizza'):
             self.assertEqual(self.client.get(f'/api/content/oop-lesson-41-tasks/teacher-solution/{key}/').status_code,200)
         self.assertEqual(self.client.get('/api/content/oop-practice-01/teacher-solution/book/').status_code,200)
+    def test_lessons_02_05_revised(self):
+        for slug,practice,homework,keys in [('oop-methods-state','oop-practice-02','oop-lesson-42-tasks',('elevator','account','shopping')),
+                ('oop-encapsulation-composition','oop-practice-03','oop-lesson-43-tasks',('phonebook','order','thermostat')),
+                ('oop-inheritance','oop-practice-04','oop-lesson-44-tasks',('staff','notify','zoo')),
+                ('oop-shop-project','oop-practice-05','oop-lesson-45-tasks',('book','readers','library'))]:
+            lesson=self.client.get(f'/api/content/{slug}/?lang=uz').json()
+            text=json.dumps(lesson,ensure_ascii=False)
+            self.assertTrue(any(b['config'].get('oop_visual') for b in lesson['blocks']),slug)
+            self.assertTrue(any(b['config'].get('task_slug')==practice and b['config'].get('practice_tab') for b in lesson['blocks']),slug)
+            for word in ('hujjat','Hujjat','PDF','@property'):
+                self.assertNotIn(word,text,slug)
+            for key in keys:
+                self.assertEqual(self.client.get(f'/api/content/{homework}/teacher-solution/{key}/').status_code,200,key)

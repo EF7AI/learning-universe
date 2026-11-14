@@ -9,7 +9,7 @@ import {PythonWorkspace} from './PythonWorkspace';
 import {TeacherSolution} from './TeacherSolution';
 import {Code} from './LessonView';
 import {OopInlineText} from './OopText';
-const taskLessons:Record<string,string>={'oop-practice-01':'oop-class-instance','oop-lesson-41-tasks':'oop-class-instance','oop-lesson-42-tasks':'oop-methods-state','oop-lesson-43-tasks':'oop-encapsulation-composition','oop-lesson-44-tasks':'oop-inheritance','oop-lesson-45-tasks':'oop-shop-project'};
+const taskLessons:Record<string,string>={'oop-practice-01':'oop-class-instance','oop-practice-02':'oop-methods-state','oop-practice-03':'oop-encapsulation-composition','oop-practice-04':'oop-inheritance','oop-practice-05':'oop-shop-project','oop-lesson-41-tasks':'oop-class-instance','oop-lesson-42-tasks':'oop-methods-state','oop-lesson-43-tasks':'oop-encapsulation-composition','oop-lesson-44-tasks':'oop-inheritance','oop-lesson-45-tasks':'oop-shop-project'};
 const legacySlugs=new Set(['oop-task-book','oop-task-phone','oop-task-errors']);
 export function PythonTaskView({slug,language,accessStatus,onBack,onLogin}:{slug:string;language:Language;accessStatus:string;onBack:()=>void;onLogin:()=>void}){
  const [lesson,setLesson]=useState<Lesson|null>(null),[error,setError]=useState(''),[retry,setRetry]=useState(0);const t=lessonText[language];

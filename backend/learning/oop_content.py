@@ -24,7 +24,7 @@ def validate_config(config):
         reject('Unknown linked task.')
     if 'lesson_slug' in config and config['lesson_slug'] not in ('oop-class-instance','oop-methods-state','oop-encapsulation-composition','oop-inheritance','oop-shop-project'):
         reject('Unknown linked lesson.')
-    if 'oop_visual' in config and config['oop_visual'] not in {'objects','principles','class-object','vocab','init-steps','self','courier'}:
+    if 'oop_visual' in config and config['oop_visual'] not in {'objects','principles','class-object','vocab','init-steps','self','courier','class-attr','shared-list','method-self','return-print','str-toggle','has-is','price-guard','method-lookup','super-steps','poly-loop','classes-map','cart'}:
         reject('Unknown OOP visual.')
     if 'practice_tab' in config and config['practice_tab'] is not True:
         reject('practice_tab must be true.')
