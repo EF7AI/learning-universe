@@ -3,9 +3,21 @@ from django.core.exceptions import ValidationError
 import re
 STAGES=('goal','prerequisites','architecture','files','implementation','explanation','execution','result','practice','project')
 LABS={'request','workspace','routing','relations','mtv','table-keys','migration','ownership','pages'}
+# 2026-11-14: lessons rewritten in the HTML/CSS notes format (owner's style).
+NOTES_SLIDES={'concept','explanation','code','practice','summary'}
+NOTES_VISUALS={'static-dynamic','request','mtv-cafe','venv','files','it-worked'}
+def validate_notes(config):
+    def fail():raise ValidationError({'config':'Invalid Django notes screen.'})
+    if set(config)-{'slide_type','file','output','alt_code','alt_file','alt_output','visual'}:fail()
+    if config.get('slide_type') not in NOTES_SLIDES:fail()
+    if 'visual' in config and config['visual'] not in NOTES_VISUALS:fail()
+    for key,limit in (('file',160),('alt_file',160),('output',4000),('alt_output',4000),('alt_code',8000)):
+        if key in config and (not isinstance(config[key],str) or len(config[key])>limit):fail()
 def validate_config(config, kind='lesson'):
     def fail():raise ValidationError({'config':'Invalid Django lesson metadata.'})
     if not isinstance(config,dict):fail()
+    if kind=='lesson' and 'slide_type' in config:
+        return validate_notes(config)
     allowed = {'file', 'output'}
     if kind == 'lesson':
         allowed |= {'django_stage', 'django_lab', 'django_files'}

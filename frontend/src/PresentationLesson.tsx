@@ -9,6 +9,9 @@ import {SlideLab} from './SlideLabs';
 import {HtmlLessonText} from './HtmlLessonText';
 import {TaskView} from './TaskView';
 import {htmlPracticeByLesson} from './htmlCourse';
+import {Code} from './LessonView';
+import {DjangoVisual} from './DjangoVisuals';
+import {DjangoPractice} from './DjangoPractice';
 import {HtmlFileIconTip, HtmlFirstLessonGuide} from './HtmlFirstLessonGuide';
 import './presentation.css';
 const words={ru:{slides:'Презентация',notes:'Конспект',screens:'Экраны урока',back:'К урокам',fullscreen:'На весь экран',exit:'Выйти из полного экрана',reference:'Открыть в справочнике',review:'Урок для проверки преподавателем',count:'Экран',compareA:'Вариант A',compareB:'Вариант B',concept:'Идея',explanation:'Объяснение',code:'Код и результат',comparison:'Сравнение',visualization:'Лаборатория',practice:'Практика','guided-practice':'Практика',summary:'Итог',offline:'Вводите только ответ на вопрос. Проверка вашего файла выполняется с преподавателем.'},uz:{slides:'Taqdimot',notes:'Konspekt',screens:'Dars ekranlari',back:'Darslarga',fullscreen:'To‘liq ekran',exit:'To‘liq ekrandan chiqish',reference:'Qo‘llanmada ochish',review:'O‘qituvchi tekshiruvi uchun dars',count:'Ekran',compareA:'A varianti',compareB:'B varianti',concept:'G‘oya',explanation:'Tushuntirish',code:'Kod va natija',comparison:'Solishtirish',visualization:'Laboratoriya',practice:'Mashq','guided-practice':'Mashq',summary:'Yakun',offline:'Faqat savol javobini kiriting. Faylingiz o‘qituvchi bilan tekshiriladi.'}};
@@ -21,11 +24,11 @@ function Slide({block,language,slug,subject,preview}:{block:Block;language:Langu
  const [title,...paragraphs]=block.text.split('\n');const t=words[language],type=block.config.slide_type||'explanation';
  const bulma=subject==='bulma';
  const guide = slug === 'html-document' && (block.key === 'file' || block.key === 'live-server') ? block.key : null;
- const prose = <div className="slide-prose">{paragraphs.map((p,i)=><p key={i}>{subject==='html'||subject==='css'||subject==='bulma'?<HtmlLessonText text={p}/>:p}</p>)}</div>;
+ const prose = <div className="slide-prose">{paragraphs.map((p,i)=><p key={i}>{subject==='html'||subject==='css'||subject==='bulma'||subject==='django'?<HtmlLessonText text={p}/>:p}</p>)}</div>;
  return <><div className="slide-eyebrow">{t[type]}</div><h2>{title}</h2>
  {guide ? <div className="html01-guide-layout">{prose}<HtmlFirstLessonGuide step={guide} language={language}/></div> : prose}
  {guide === 'live-server' && <HtmlFileIconTip language={language}/>}
- {type==='visualization'?<SlideLab block={block} language={language} bulma={bulma}/>:type==='comparison'?<div className="slide-comparison"><div><h3>{t.compareA}</h3><WebExample html={block.code} css={block.config.css} language={language} bulma={bulma} readable={!bulma}/></div><div><h3>{t.compareB}</h3><WebExample html={block.config.comparison_html||''} css={block.config.comparison_css} language={language} bulma={bulma} readable={!bulma}/></div></div>:block.code?<WebExample html={block.code} css={block.config.css} language={language} bulma={bulma} readable={!bulma}/>:null}
+ {subject==='django'?<>{block.code&&(block.config.alt_code?<div className="dj-code-pair"><Code code={block.code} label={block.config.file} output={block.config.output} language={language}/><Code code={block.config.alt_code} label={block.config.alt_file} output={block.config.alt_output} language={language}/></div>:<div className="dj-code-single"><Code code={block.code} label={block.config.file} output={block.config.output} language={language}/></div>)}{block.config.visual&&<DjangoVisual kind={block.config.visual} language={language}/>}</>:type==='visualization'?<SlideLab block={block} language={language} bulma={bulma}/>:type==='comparison'?<div className="slide-comparison"><div><h3>{t.compareA}</h3><WebExample html={block.code} css={block.config.css} language={language} bulma={bulma} readable={!bulma}/></div><div><h3>{t.compareB}</h3><WebExample html={block.config.comparison_html||''} css={block.config.comparison_css} language={language} bulma={bulma} readable={!bulma}/></div></div>:block.code?<WebExample html={block.code} css={block.config.css} language={language} bulma={bulma} readable={!bulma}/>:null}
  {type==='practice'&&<PracticeSlide block={block} language={language} slug={slug} preview={preview}/>}
  {block.config.topics?.length&&(subject==='html'||bulma)?<nav className="slide-related" aria-label={t.reference}>{block.config.topics.map(topic=><a key={topic} href={`?screen=${slug}:${block.key}#/${subject}/reference/${subject}-reference/${topic}`}><BookOpen size={14}/>{t.reference} · {topic.replace(/^[^-]+-/,'')}</a>)}</nav>:null}</>;
 }
@@ -47,12 +50,12 @@ export function PresentationLesson({slug,language,accessStatus,onBack,onLogin}:{
  const lesson=data.lesson;
  return <section ref={shell} className={`presentation-shell ${notes?'is-notes':'is-slides'}`} onKeyDown={e=>{if(showPractice||notes||e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement||e.target instanceof HTMLTextAreaElement||e.target instanceof HTMLButtonElement||e.target instanceof HTMLAnchorElement)return;if(e.key==='ArrowRight'){e.preventDefault();move(index+1)}if(e.key==='ArrowLeft'){e.preventDefault();move(index-1)}}}>
  <div className="presentation-toolbar">{back}<div className="presentation-actions"><button aria-pressed={!notes} onClick={()=>setNotes(false)}><Monitor size={16}/>{t.slides}</button><button aria-pressed={notes} onClick={()=>setNotes(true)}><BookOpen size={16}/>{t.notes}</button>{document.fullscreenEnabled&&<button aria-label={fullscreen?t.exit:t.fullscreen} title={fullscreen?t.exit:t.fullscreen} onClick={toggleFullscreen}>{fullscreen?<Minimize size={17}/>:<Maximize size={17}/>}</button>}</div></div>
- <div className="presentation-title"><p>{lesson.subject==='bulma'?'BULMA':t.review}</p><h1>{displayTitle(lesson.subject,lesson.title)}</h1><p>{lesson.summary}</p></div>
+ <div className="presentation-title"><p>{lesson.subject==='bulma'?'BULMA':lesson.subject==='django'?'DJANGO':t.review}</p><h1>{displayTitle(lesson.subject,lesson.title)}</h1><p>{lesson.summary}</p></div>
  {practiceSlug&&!preview&&<nav className="presentation-actions html-lesson-tabs" aria-label={common.content}>
   <button aria-pressed={!showPractice} onClick={()=>setShowPractice(false)}>{common.theory}</button>
   <button aria-pressed={showPractice} onClick={openPractice}>{common.practice}</button>
  </nav>}
- {practiceSlug&&practiceOpened&&!preview&&<div hidden={!showPractice}><TaskView slug={practiceSlug} language={language} accessStatus={accessStatus} onBack={()=>setShowPractice(false)} onLogin={onLogin} embedded/></div>}
+ {practiceSlug&&practiceOpened&&!preview&&<div hidden={!showPractice}>{slug.startsWith('django-')?<DjangoPractice slug={practiceSlug} language={language} accessStatus={accessStatus}/>:<TaskView slug={practiceSlug} language={language} accessStatus={accessStatus} onBack={()=>setShowPractice(false)} onLogin={onLogin} embedded/>}</div>}
  <div hidden={Boolean(practiceSlug&&showPractice&&!preview)}>
  <details className="presentation-objectives"><summary>{common.before} · {common.goal}</summary><p><strong>{common.before}:</strong> {lesson.prerequisites}</p><p><strong>{common.goal}:</strong> {lesson.objectives}</p></details>
  <nav className="screen-index" aria-label={t.screens}>{lesson.blocks.map((b,i)=><button key={b.key} aria-current={index===i?'step':undefined} aria-label={`${i+1}. ${b.text.split('\n')[0]}`} title={b.text.split('\n')[0]} onClick={()=>move(i)}>{String(i+1).padStart(2,'0')}</button>)}</nav>

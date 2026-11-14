@@ -80,6 +80,8 @@ def content(request):
         items = items.exclude(slug__in=[*practice_slugs, 'html-task-navigation'])
     if request.GET.get('subject') == 'css' and request.GET.get('kind') == 'exercise':
         items = items.exclude(slug__startswith='css-practice-')
+    if request.GET.get('subject') == 'django' and request.GET.get('kind') == 'exercise':
+        items = items.exclude(slug__startswith='django-practice-')
     if request.GET.get('subject') == 'bulma' and request.GET.get('kind') == 'exercise':
         items = items.exclude(slug__startswith='bulma-practice-')
     if not approved:

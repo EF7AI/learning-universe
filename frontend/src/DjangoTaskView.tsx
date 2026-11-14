@@ -3,6 +3,7 @@ import {ArrowLeft, Download} from 'lucide-react';
 import {api} from './api';
 import {lessonText, type Lesson} from './learning';
 import {TeacherSolution} from './TeacherSolution';
+import {TaskText} from './TaskText';
 import type {Language} from './worlds';
 
 export function DjangoTaskView({slug, language, accessStatus, onBack, onLogin}:{
@@ -49,7 +50,7 @@ export function DjangoTaskView({slug, language, accessStatus, onBack, onLogin}:{
    const [title,...paragraphs]=block.text.split('\n\n');
    return <article className="dj-note-card" key={block.key}>
     <h2>{title}</h2>
-    <div className="dj-explanation">{paragraphs.map((paragraph,i)=><p key={i}>{paragraph}</p>)}</div>
+    <div className="dj-explanation">{paragraphs.map((paragraph,i)=><p key={i}><TaskText text={paragraph}/></p>)}</div>
     {data.can_view_teacher_answers&&<TeacherSolution key={language} slug={slug} taskKey={block.key.replace(/-instructions$/,'')} language={language} primaryLabel={block.config.file}/>}
    </article>;
   })}

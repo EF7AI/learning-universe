@@ -723,3 +723,12 @@ Docker не установлен; PostgreSQL integration не запускала
 - Справочник: 21 запись «класс (простыми словами)» (+is-vcentered/is-centered, level, image, has-text-centered).
 - Источник content/bulma_revision.py; установка `update_bulma` (идемпотентна, JSON-бэкап). Попутно: API отдаёт starter_css/starter_html (стартовый CSS задачи «Найдите ошибки» CSS 01 раньше не доходил до редактора); кнопка «Перейти к пяти задачам» → «Перейти к задачам практики».
 - Проверки: backend 103 OK, frontend 117/118 (старый WebCourse.test.tsx), Chrome: урок 01 конспект, урок 02 лендинг, практика 02, домашка 05. UZ-тексты не вычитаны носителем.
+
+## 2026-11-14 — Django 01 переписан в стиле владельца
+- Формат HTML/CSS (презентация/конспект + «Теория / Практика») для `django-01-request` (список `djangoNotesLessons` в htmlCourse.ts); уроки 02+ пока в старом формате Codex.
+- 15 экранов по узбекской it1-01 + аналогия кафе из русской django-01 (роли MTV исправлены: View — повар, Model — склад, Template — подача). Убраны история, HTTP-статусы, порт 8001, схема category_id.
+- uv: установка; окружение двумя способами — 1) `uv venv venv` + активация + `uv pip install django`, 2) `uv init --bare` + `uv add django` + `uv run` (без активации). Порт 8000. Экран частых ошибок (PowerShell ExecutionPolicy, нет (venv), забыли точку, порт занят).
+- Новые схемы (DjangoVisuals.tsx): статическая/динамическая страница, путь запроса, MTV-кафе, окружение, карта файлов, стартовая страница.
+- Практика `django-practice-01` (3 задачи на своём компьютере), домашка `django-lesson-01-tasks` заменена: 3 проекта двумя способами + решение учителя.
+- Все команды проверены на macOS: Django 6.1.3, uv 0.12.5, стартовая страница на ru/uz. Windows-команды не запускались на реальном Windows.
+- Источник content/django/lesson01_v2.py; установка `update_django_lesson01` (после seed_django_lessons на новой БД). Проверки: backend 103 OK, frontend 117/118 (старый WebCourse.test.tsx), Chrome: экраны 1, 8, практика.
