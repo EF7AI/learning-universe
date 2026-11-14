@@ -53,7 +53,21 @@ Read `AGENTS.md` first (project rules and the full history of approved decisions
   - Practice: 3 new tasks per lesson in the Практика tab (Evol-style, «Помощь: понадобятся классы»). Homework: keep the existing 6 bulma-task-* tasks but rewrite their statements Evol-style with `code` markup; make sure practice ≠ homework.
   - Reference (17 entries): rewrite explanations as «класс (простыми словами)», add has-text-centered, is-centered, image, level.
   - Bulma CSS is the local MIT stylesheet used only inside previews (bulma=true in previewDocument). Sources: backend/learning/content/bulma_course.py, docs/BULMA_COURSE.md, command seed_bulma.
-- AFTER Bulma: Django by the 23 Uzbek slides. First step = send the owner a plan for iteration-1 (5 lessons: intro/pip/venv; MVT/app/template; model/admin; static/DRY/block/url; forms/ForeignKey) and get his «да». Existing 47 Codex Django lessons stay until replaced. Bootstrap→Bulma swap in iteration-3 not yet confirmed.
+- AFTER Bulma: Django by the 23 Uzbek slides — see «Django: context and open questions» below. Ask the questions BEFORE changing anything.
+
+## Django: context and open questions
+- **Owner's own level** (GPT review of his project 4.zip, 2026-10-20): ≈ start of itProger Django lesson 6. Has: project + app, two-level urls.py, views with render(), layout.html + extends/block, static + Bootstrap, named routes + {% url %}. Not yet: context data in templates, models, admin, migrations, forms, CRUD. He learns from these lessons too → every step: file path, full code, key lines explained, what to see in the browser.
+- **Sources compared:**
+  - RU slides django-01…28 (`source-materials/slides/ru/django-*.pdf`): academy site (1–6) → blog (7–18) → shop (19–28), function-based views, Bulma in 22.
+  - UZ slides (`source-materials/slides/uz/django-it*-*.pdf/.txt`, manifest docs/source-manifest-uz.json) — newer, NOT a translation of RU: it1 (5) basics: intro/pip/venv; project/MVT/app/template; model/DB/admin/superuser; static/DRY/{% block %}/url; forms/ForeignKey. it2 (7) Blog: Article+slug list/detail; signup/login/logout; ModelForm create + author; edit/delete only by author; search/filter; like/dislike; comments. it3 (11) multi-vendor e-commerce: CustomUser+roles; profile/avatar/LoginRequiredMixin/media/messages; password reset/change; catalog category/product/images CBV; seller-only CRUD + mixins; search/filter/sort/pagination; cart in DB; checkout/order/stock; seller orders/status; reviews after delivery. Uses Bootstrap.
+  - Current site: 47 Codex lessons (fundamentals + «Reading Room» publishing project), ten-part DjangoLessonView, runnable checkpoints in examples/django-course, 47 tasks, 38 reference entries. Codex claimed «28 Uzbek Django slides» — wrong, those are Russian.
+- **Questions to ask the owner before building (get answers, then a plan table, then «да»):**
+  1. Allocation: the plan has 47 Django sessions (21 + 23 + 3) but the UZ course has 23 decks. 1 deck = 1 lesson (and what fills the rest: practice/projects/reserve), or ~2 sessions per deck?
+  2. The 47 existing Codex lessons: archive (unpublish) when replaced, or keep some (which)?
+  3. Iteration-3 front-end: keep Bootstrap as in the slides, or Bulma (students learned Bulma)?
+  4. Keep the ten-part DjangoLessonView format and downloadable runnable checkpoints, or switch to the HTML/CSS-style «Теория / Практика»?
+  5. Tasks/reference for Django: redo per new lessons (practice ≠ homework, teacher solutions)?
+  6. Start with iteration-1 only and review it in class before continuing? (recommended) First step = send the owner a plan for iteration-1 (5 lessons: intro/pip/venv; MVT/app/template; model/admin; static/DRY/block/url; forms/ForeignKey) and get his «да». Existing 47 Codex Django lessons stay until replaced. Bootstrap→Bulma swap in iteration-3 not yet confirmed.
 
 ## Running
 - Backend: `DJANGO_DEBUG=1 LU_SQLITE=1 backend/.venv/bin/python backend/manage.py runserver 127.0.0.1:8000`
