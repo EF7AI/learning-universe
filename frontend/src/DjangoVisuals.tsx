@@ -4,7 +4,7 @@ import type {Language} from './worlds';
 import {HtmlLessonText} from './HtmlLessonText';
 import './djangoVisuals.css';
 
-export type DjangoVisualKind='static-dynamic'|'request'|'mtv-cafe'|'venv'|'files'|'it-worked';
+export type DjangoVisualKind='static-dynamic'|'request'|'mtv-cafe'|'venv'|'files'|'it-worked'|'run-ways';
 type Props={language:Language};
 
 /** Step-by-step scheme with «Следующий шаг» and «Сначала». */
@@ -76,7 +76,8 @@ function Files({language}:Props){
  const ru=language==='ru';
  const files:[string,number,string,string][]=[
   ['learning_blog/',0,'Папка проекта. Её открываем в VS Code.','Loyiha papkasi. Uni VS Code da ochamiz.'],
-  ['venv/ (или .venv/)',1,'Окружение: здесь лежит Django. Свой код сюда не пишем.','Muhit: Django shu yerda. O‘z kodimizni bu yerga yozmaymiz.'],
+  ['.venv/',1,'Окружение: здесь лежит Django. Свой код сюда не пишем.','Muhit: Django shu yerda. O‘z kodimizni bu yerga yozmaymiz.'],
+  ['pyproject.toml',1,'Список библиотек проекта. Его ведёт uv: после `uv add django` здесь есть Django.','Loyiha kutubxonalari ro‘yxati. Uni uv yuritadi: `uv add django` dan keyin bu yerda Django bor.'],
   ['manage.py',1,'Пульт управления проектом: через него запускаем `runserver` и другие команды.','Loyihaning boshqaruv pulti: `runserver` va boshqa buyruqlarni u orqali ishga tushiramiz.'],
   ['config/',1,'Папка настроек всего сайта — её имя мы дали в `startproject config .`','Butun sayt sozlamalari papkasi — nomini `startproject config .` da berdik.'],
   ['settings.py',2,'Настройки: язык `LANGUAGE_CODE`, часовой пояс `TIME_ZONE`, список приложений.','Sozlamalar: til `LANGUAGE_CODE`, vaqt mintaqasi `TIME_ZONE`, ilovalar ro‘yxati.'],
@@ -85,8 +86,26 @@ function Files({language}:Props){
  ];
  const [active,setActive]=useState(2);
  return <div className="slide-lab djv djv-files">
-  <div className="djv-tree">{files.map(([name,depth],i)=><button key={name} style={{paddingLeft:12+depth*20}} aria-pressed={active===i} onClick={()=>setActive(i)}>{name.endsWith('/')||name.startsWith('venv')?<Folder size={15}/>:<FileText size={15}/>}{name}</button>)}</div>
+  <div className="djv-tree">{files.map(([name,depth],i)=><button key={name} style={{paddingLeft:12+depth*20}} aria-pressed={active===i} onClick={()=>setActive(i)}>{name.endsWith('/')?<Folder size={15}/>:<FileText size={15}/>}{name}</button>)}</div>
   <p className="djv-caption"><HtmlLessonText text={files[active][ru?2:3]}/></p>
+ </div>;
+}
+
+function RunWays({language}:Props){
+ const ru=language==='ru',[inside,setInside]=useState(true);
+ const rows:[string,string,string][]=[
+  [ru?'Запустить сервер':'Serverni ishga tushirish','python manage.py runserver','uv run python manage.py runserver'],
+  [ru?'Миграции':'Migratsiyalar','python manage.py migrate','uv run python manage.py migrate'],
+  [ru?'Создать приложение':'Ilova yaratish','python manage.py startapp blog','uv run python manage.py startapp blog'],
+  [ru?'Создать админа':'Admin yaratish','python manage.py createsuperuser','uv run python manage.py createsuperuser'],
+  [ru?'Поставить библиотеку':'Kutubxona o‘rnatish','uv add pillow','uv add pillow'],
+ ];
+ return <div className="slide-lab djv">
+  <div className="lab-controls"><button aria-pressed={inside} onClick={()=>setInside(true)}>{ru?'Активировал — в комнате':'Faollashtirdim — xonada'}</button><button aria-pressed={!inside} onClick={()=>setInside(false)}>{ru?'Не активировал — снаружи':'Faollashtirmadim — tashqarida'}</button></div>
+  <div className="djv-terminal"><span className="djv-prompt">{inside?'(learning-blog) ':''}learning_blog %</span></div>
+  <table className="djv-table"><thead><tr><th>{ru?'Что делаем':'Nima qilamiz'}</th><th>{ru?'Как пишем':'Qanday yozamiz'}</th></tr></thead>
+   <tbody>{rows.map(([what,short,full])=><tr key={what}><td>{what}</td><td><code>{inside?short:full}</code></td></tr>)}</tbody></table>
+  <p className="djv-caption"><HtmlLessonText text={inside?(ru?'В начале строки `(learning-blog)` — вы внутри окружения, пишем коротко.':'Qator boshida `(learning-blog)` — siz muhit ichidasiz, qisqa yozamiz.'):(ru?'Надписи нет — вы снаружи. Перед каждой командой Python и Django пишем `uv run`. Установка библиотек всегда через `uv add`.':'Yozuv yo‘q — siz tashqaridasiz. Har bir Python va Django buyrug‘i oldidan `uv run` yozamiz. Kutubxonalar doim `uv add` orqali o‘rnatiladi.')}/></p>
  </div>;
 }
 
@@ -106,5 +125,6 @@ export function DjangoVisual({kind,language}:{kind:DjangoVisualKind;language:Lan
   case 'venv':return <Venv language={language}/>;
   case 'files':return <Files language={language}/>;
   case 'it-worked':return <ItWorked language={language}/>;
+  case 'run-ways':return <RunWays language={language}/>;
  }
 }

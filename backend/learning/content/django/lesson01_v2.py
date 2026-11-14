@@ -2,9 +2,9 @@
 
 Sources: UZ deck django-it1-01 (order: Django → terminal → uv → venv → install →
 startproject → runserver) + the café analogy from RU django-01 (MTV roles fixed).
-Two ways to create the environment, both with uv (owner's choice):
-  1) uv venv venv + manual activation + uv pip install django;
-  2) uv init --bare + uv add django + uv run … (no manual activation).
+Owner's decision: one way to create the environment (uv init --bare + uv add django),
+two ways to run commands — main: activate .venv and write short commands;
+fallback: uv run … (no activation, never hits the PowerShell script error).
 All commands were run on Django 6.1.3 / uv 0.12 (macOS) on 2026-11-14.
 """
 SLUG = 'django-01-request'
@@ -18,18 +18,12 @@ def s(key, slide, ru, uz, code='', file='', output='', alt_code='', alt_file='',
                 visualization='', correct_answer=str(answer), config=config, ru=ru, uz=uz, hint_ru=hint_ru, hint_uz=hint_uz)
 
 
-V1 = '''mkdir learning_blog
-cd learning_blog
-uv venv venv
-source venv/bin/activate
-uv pip install django
-django-admin --version'''
-V1_WIN = V1.replace('source venv/bin/activate', 'venv\\Scripts\\activate')
-V2 = '''mkdir learning_blog
+CREATE = '''mkdir learning_blog
 cd learning_blog
 uv init --bare
-uv add django
-uv run django-admin --version'''
+uv add django'''
+ACTIVATE_MAC = 'source .venv/bin/activate\ndjango-admin --version'
+ACTIVATE_WIN = '.venv\\Scripts\\activate\ndjango-admin --version'
 RUN_OUTPUT = '''System check identified no issues (0 silenced).
 
 You have 18 unapplied migration(s). ...
@@ -39,13 +33,13 @@ Quit the server with CONTROL-C.'''
 
 INFO = dict(
     ru=dict(title='01 · Знакомство с Django: первый проект',
-            summary='Зачем нужен фреймворк, как Django отвечает браузеру, MTV на примере кафе. Ставим uv, создаём окружение двумя способами и запускаем первый проект.',
+            summary='Зачем нужен фреймворк, как Django отвечает браузеру, MTV на примере кафе. Ставим uv, создаём окружение, учимся запускать команды после активации или через uv run и запускаем первый проект.',
             prerequisites='HTML и CSS, функции и import в Python. Нужны установленные Python 3.12+ и VS Code.',
-            objectives='Объяснить, чем сайт на Django отличается от HTML-страницы; установить uv; создать окружение (uv venv или uv init); установить Django; создать проект config и увидеть стартовую страницу на 127.0.0.1:8000.'),
+            objectives='Объяснить, чем сайт на Django отличается от HTML-страницы; установить uv; создать окружение через uv init --bare и uv add django; запускать команды после активации или через uv run; создать проект config и увидеть стартовую страницу на 127.0.0.1:8000.'),
     uz=dict(title='01 · Django bilan tanishuv: birinchi loyiha',
-            summary='Freymvork nima uchun kerak, Django brauzerga qanday javob beradi, kafe misolida MTV. uv o‘rnatamiz, muhitni ikki usulda yaratamiz va birinchi loyihani ishga tushiramiz.',
+            summary='Freymvork nima uchun kerak, Django brauzerga qanday javob beradi, kafe misolida MTV. uv o‘rnatamiz, muhit yaratamiz, buyruqlarni faollashtirishdan keyin yoki uv run orqali ishga tushirishni o‘rganamiz va birinchi loyihani ishga tushiramiz.',
             prerequisites='HTML va CSS, Python da funksiyalar va import. Python 3.12+ va VS Code o‘rnatilgan bo‘lishi kerak.',
-            objectives='Django saytining HTML sahifadan farqini tushuntirish; uv o‘rnatish; muhit yaratish (uv venv yoki uv init); Django o‘rnatish; config loyihasini yaratib, 127.0.0.1:8000 da boshlang‘ich sahifani ko‘rish.'),
+            objectives='Django saytining HTML sahifadan farqini tushuntirish; uv o‘rnatish; uv init --bare va uv add django orqali muhit yaratish; buyruqlarni faollashtirishdan keyin yoki uv run orqali ishga tushirish; config loyihasini yaratib, 127.0.0.1:8000 da boshlang‘ich sahifani ko‘rish.'),
 )
 
 BLOCKS = [
@@ -98,11 +92,13 @@ BLOCKS = [
    'cd Desktop\nmkdir projects\ncd projects\nls\ncd ..', file='Терминал · macOS',
    alt_code='cd Desktop\nmkdir projects\ncd projects\ndir\ncd ..', alt_file='Терминал · Windows'),
  s('uv', 'code',
-   'uv — установщик библиотек\n'
-   '**Библиотека** (готовый код, который кто-то написал) — например, сам Django. Ставить библиотеки будем через **uv** (быстрый установщик для Python): он делает то же, что стандартный pip, но примерно в 10 раз быстрее.\n'
+   'pip и uv — установщики библиотек\n'
+   '**Библиотека** (готовый код, который кто-то написал) — например, сам Django. Её ставят командой. **pip** (стандартный установщик, приходит вместе с Python): `pip install django`. Почти все инструкции в интернете написаны с pip — эту команду нужно узнавать.\n'
+   '**uv** (новый установщик) делает то же самое, но примерно в 10 раз быстрее и сам создаёт окружение. Запомните: `pip install django` и `uv pip install django` — одно и то же действие. В курсе используем uv.\n'
    'uv ставится один раз на компьютер. После установки **закройте и откройте терминал заново**, потом проверьте: `uv --version` должен показать номер версии.',
-   'uv — kutubxonalar o‘rnatuvchisi\n'
-   '**Kutubxona** (kimdir yozgan tayyor kod) — masalan, Django ning o‘zi. Kutubxonalarni **uv** (Python uchun tez o‘rnatuvchi) orqali o‘rnatamiz: u standart pip qiladigan ishni qiladi, lekin taxminan 10 baravar tezroq.\n'
+   'pip va uv — kutubxonalar o‘rnatuvchilari\n'
+   '**Kutubxona** (kimdir yozgan tayyor kod) — masalan, Django ning o‘zi. U buyruq bilan o‘rnatiladi. **pip** (Python bilan birga keladigan standart o‘rnatuvchi): `pip install django`. Internetdagi deyarli barcha ko‘rsatmalar pip bilan yozilgan — bu buyruqni tanish kerak.\n'
+   '**uv** (yangi o‘rnatuvchi) xuddi shu ishni qiladi, lekin taxminan 10 baravar tezroq va muhitni o‘zi yaratadi. Eslab qoling: `pip install django` va `uv pip install django` — bir xil amal. Kursda uv dan foydalanamiz.\n'
    'uv kompyuterga bir marta o‘rnatiladi. O‘rnatgandan keyin **terminalni yopib, qayta oching**, so‘ng tekshiring: `uv --version` versiya raqamini ko‘rsatishi kerak.',
    'curl -LsSf https://astral.sh/uv/install.sh | sh\nuv --version', file='Терминал · macOS', output='uv 0.12.5',
    alt_code='powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"\nuv --version',
@@ -117,36 +113,37 @@ BLOCKS = [
    'Nima uchun: eski loyihaga Django 4, yangisiga Django 6 kerak. Hammasini butun kompyuterga o‘rnatsak, versiyalar aralashib ketadi va loyihalardan biri buziladi. Muhit bilan har bir loyihaning o‘z qutisi bor.\n'
    'Eslab qoling: bitta muhit — bitta loyiha uchun. Muhit papkasiga o‘z kodimizni yozmaymiz. Sxemani almashtirib, solishtiring.',
    visual='venv'),
- s('variant-1', 'code',
-   'Способ 1: uv venv и активация\n'
-   'Создаём папку проекта и в ней окружение `uv venv venv` (последнее слово — имя папки окружения). Затем **активируем** (включаем) его — команда разная для Mac и Windows.\n'
-   'Запомните: если окружение включено, в начале строки терминала видно `(venv)`. Только тогда ставим Django: `uv pip install django`. Проверка — `django-admin --version`.\n'
-   'Новый терминал — окружение снова выключено, активируйте ещё раз.',
-   '1-usul: uv venv va faollashtirish\n'
-   'Loyiha papkasini va uning ichida `uv venv venv` muhitini yaratamiz (oxirgi so‘z — muhit papkasining nomi). Keyin uni **faollashtiramiz** (yoqamiz) — buyruq Mac va Windows da har xil.\n'
-   'Eslab qoling: muhit yoqilgan bo‘lsa, terminal qatori boshida `(venv)` ko‘rinadi. Faqat shundan keyin Django ni o‘rnatamiz: `uv pip install django`. Tekshirish — `django-admin --version`.\n'
-   'Yangi terminal — muhit yana o‘chiq, uni qayta faollashtiring.',
-   V1, file='Терминал · macOS', output='(venv) learning_blog % django-admin --version\n6.1.3',
-   alt_code=V1_WIN, alt_file='PowerShell · Windows', alt_output='(venv) PS C:\\learning_blog> django-admin --version\n6.1.3'),
- s('variant-2', 'code',
-   'Способ 2: uv init и uv run — новый стандарт\n'
-   '`uv init --bare` превращает папку в проект uv: появляется **pyproject.toml** (список библиотек проекта). `uv add django` сам создаёт окружение `.venv`, ставит Django и записывает его в этот список.\n'
-   'Активировать ничего не нужно: команду начинаем с **uv run** (запустить внутри окружения проекта). Поэтому команды одинаковые на Mac и Windows, и ошибки активации на Windows не бывает.\n'
-   'Запомните: в способе 2 перед каждой командой Django пишем `uv run`.',
-   '2-usul: uv init va uv run — yangi standart\n'
-   '`uv init --bare` papkani uv loyihasiga aylantiradi: **pyproject.toml** (loyiha kutubxonalari ro‘yxati) paydo bo‘ladi. `uv add django` o‘zi `.venv` muhitini yaratadi, Django ni o‘rnatadi va uni shu ro‘yxatga yozadi.\n'
-   'Hech narsani faollashtirish shart emas: buyruqni **uv run** (loyiha muhiti ichida ishga tushirish) bilan boshlaymiz. Shuning uchun buyruqlar Mac da ham, Windows da ham bir xil, Windows dagi faollashtirish xatosi esa bo‘lmaydi.\n'
-   'Eslab qoling: 2-usulda har bir Django buyrug‘i oldidan `uv run` yozamiz.',
-   V2, file='Терминал · macOS и Windows', output='6.1.3'),
+ s('create', 'code',
+   'Создаём окружение: uv init и uv add\n'
+   '`uv init` (создать проект uv в этой папке) — появляется файл **pyproject.toml** (список библиотек проекта). `--bare` (по-английски «голый») — только этот файл, без лишних `main.py` и `README.md`: структуру Django потом создаст `startproject`.\n'
+   '`uv add django` сам создаёт окружение — папку `.venv` — и ставит в неё Django. Команды одинаковые на Mac и Windows.\n'
+   'Запомните: слово с `--` впереди — **флаг** (дополнительная настройка команды).',
+   'Muhit yaratamiz: uv init va uv add\n'
+   '`uv init` (shu papkada uv loyihasini yaratish) — **pyproject.toml** (loyiha kutubxonalari ro‘yxati) fayli paydo bo‘ladi. `--bare` (inglizcha «yalang‘och») — faqat shu fayl, ortiqcha `main.py` va `README.md` siz: Django tuzilmasini keyin `startproject` yaratadi.\n'
+   '`uv add django` muhitni — `.venv` papkasini — o‘zi yaratadi va unga Django ni o‘rnatadi. Buyruqlar Mac da ham, Windows da ham bir xil.\n'
+   'Eslab qoling: oldida `--` bo‘lgan so‘z — **flag** (buyruqning qo‘shimcha sozlamasi).',
+   CREATE, file='Терминал · macOS и Windows', output='Initialized project `learning-blog`\nCreating virtual environment at: .venv\n + django==6.1.3'),
+ s('run-ways', 'code',
+   'Как запускать команды: активация или uv run\n'
+   'Окружение — как **комната**, где стоит Django. **Активация** (включить окружение) — вы зашли в комнату: в начале строки появится `(learning-blog)`, и дальше команды пишутся коротко: `python manage.py runserver`. Новый терминал — вы снова снаружи, активируйте ещё раз.\n'
+   '**uv run** (выполнить внутри окружения) — вы не заходите, а каждый раз просите uv: «выполни в комнате». Тогда `uv run` пишется перед каждой командой.\n'
+   'В курсе основной путь — активация, `uv run` — запасной. Ни того, ни другого — ошибка `No module named \'django\'`: снаружи комнаты Django нет.',
+   'Buyruqlarni qanday ishga tushiramiz: faollashtirish yoki uv run\n'
+   'Muhit — Django turgan **xona** kabi. **Faollashtirish** (muhitni yoqish) — siz xonaga kirdingiz: qator boshida `(learning-blog)` paydo bo‘ladi, keyin buyruqlar qisqa yoziladi: `python manage.py runserver`. Yangi terminal — siz yana tashqaridasiz, qayta faollashtiring.\n'
+   '**uv run** (muhit ichida bajarish) — siz kirmaysiz, har safar uv dan so‘raysiz: «xonada bajar». Unda `uv run` har bir buyruq oldidan yoziladi.\n'
+   'Kursda asosiy yo‘l — faollashtirish, `uv run` — zaxira. Ikkalasi ham bo‘lmasa — `No module named \'django\'` xatosi: xonadan tashqarida Django yo‘q.',
+   ACTIVATE_MAC, file='Активация · macOS', output='(learning-blog) learning_blog % django-admin --version\n6.1.3',
+   alt_code=ACTIVATE_WIN, alt_file='Активация · Windows', alt_output='(learning-blog) PS C:\\learning_blog> django-admin --version\n6.1.3',
+   visual='run-ways'),
  s('startproject', 'code',
    'Создаём проект: startproject config .\n'
    '`django-admin startproject config .` создаёт **проект** (основу сайта). `config` — имя папки с настройками. **Точка** в конце значит «прямо здесь»: `manage.py` и `config` появятся в текущей папке, без лишней вложенной папки.\n'
-   'Слева команда для способа 1, справа — для способа 2. Результат одинаковый. Нажмите на файлы в схеме: пока нам нужны только `manage.py` и `settings.py`.',
+   'Слева — команда после активации, справа — та же через `uv run`. Результат одинаковый. Нажмите на файлы в схеме: пока нам нужны только `manage.py` и `settings.py`.',
    'Loyiha yaratamiz: startproject config .\n'
    '`django-admin startproject config .` **loyihani** (sayt asosini) yaratadi. `config` — sozlamalar papkasining nomi. Oxiridagi **nuqta** «aynan shu yerda» degani: `manage.py` va `config` ortiqcha ichki papkasiz, joriy papkada paydo bo‘ladi.\n'
-   'Chapda 1-usul uchun buyruq, o‘ngda — 2-usul uchun. Natija bir xil. Sxemadagi fayllarni bosing: hozircha bizga faqat `manage.py` va `settings.py` kerak.',
-   'django-admin startproject config .', file='Способ 1 · (venv) включён',
-   alt_code='uv run django-admin startproject config .', alt_file='Способ 2 · uv run', visual='files'),
+   'Chapda — faollashtirishdan keyingi buyruq, o‘ngda — o‘sha buyruq `uv run` orqali. Natija bir xil. Sxemadagi fayllarni bosing: hozircha bizga faqat `manage.py` va `settings.py` kerak.',
+   'django-admin startproject config .', file='После активации · (learning-blog)',
+   alt_code='uv run django-admin startproject config .', alt_file='Без активации · uv run', visual='files'),
  s('runserver', 'code',
    'Запускаем сервер: runserver\n'
    '`python manage.py runserver` запускает **сервер разработки** (Django на вашем компьютере). Откройте в браузере `http://127.0.0.1:8000/` — увидите ракету и надпись об успешной установке.\n'
@@ -154,17 +151,26 @@ BLOCKS = [
    'Serverni ishga tushiramiz: runserver\n'
    '`python manage.py runserver` **ishlab chiqish serverini** (kompyuteringizdagi Django) ishga tushiradi. Brauzerda `http://127.0.0.1:8000/` ni oching — raketa va muvaffaqiyatli o‘rnatish haqidagi yozuvni ko‘rasiz.\n'
    'Server ishlayotganda terminal band — bu normal, u so‘rovlarni kutadi. To‘xtatish — **Ctrl + C**. `unapplied migrations` haqidagi qizil qatorga hozircha tegmaymiz: bu maʼlumotlar bazasi haqida, keyinroq ko‘ramiz.',
-   'python manage.py runserver', file='Способ 1 · (venv) включён', output=RUN_OUTPUT,
-   alt_code='uv run python manage.py runserver', alt_file='Способ 2 · uv run', visual='it-worked'),
+   'python manage.py runserver', file='После активации · (learning-blog)', output=RUN_OUTPUT,
+   alt_code='uv run python manage.py runserver', alt_file='Без активации · uv run', visual='it-worked'),
  s('errors', 'explanation',
    'Частые ошибки\n'
-   '**django-admin не найден** (`command not found` или «не является командой») — окружение не включено, нет `(venv)`. Активируйте его или пишите через `uv run`. **uv не найден** — после установки uv не перезапустили терминал.\n'
-   '**Windows: «выполнение сценариев отключено»** при активации — PowerShell запрещает скрипты. Один раз выполните `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` и активируйте снова. Или используйте способ 2.\n'
-   '**Забыли точку** — появилась папка `config` внутри `config`. Удалите её и повторите с точкой. **That port is already in use** — сервер уже запущен в другом терминале: остановите его Ctrl + C.',
+   '**No module named django** или **django-admin не найден** — окружение не включено: нет `(learning-blog)` в начале строки. Активируйте его или пишите через `uv run`. **uv не найден** — после установки uv не перезапустили терминал.\n'
+   '**Windows: «выполнение сценариев отключено»** при активации — PowerShell запрещает скрипты. Исправляется **один раз на компьютер**: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. Нельзя исправить — пишите через `uv run`.\n'
+   '**Забыли точку** — появилась папка `config` внутри `config`: удалите её и повторите с точкой. **That port is already in use** — сервер уже запущен в другом терминале: остановите его Ctrl + C. В интернете встретите `python -m venv venv` — это старый способ создать окружение, результат тот же.',
    'Ko‘p uchraydigan xatolar\n'
-   '**django-admin topilmadi** (`command not found` yoki «buyruq emas») — muhit yoqilmagan, `(venv)` yo‘q. Uni faollashtiring yoki `uv run` orqali yozing. **uv topilmadi** — uv o‘rnatilgandan keyin terminal qayta ochilmagan.\n'
-   '**Windows: faollashtirishda «skriptlarni bajarish o‘chirilgan»** — PowerShell skriptlarni taqiqlaydi. Bir marta `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` ni bajaring va qayta faollashtiring. Yoki 2-usuldan foydalaning.\n'
-   '**Nuqtani unutdingiz** — `config` ichida yana `config` papkasi paydo bo‘ldi. Uni o‘chiring va nuqta bilan qaytaring. **That port is already in use** — server boshqa terminalda allaqachon ishlayapti: uni Ctrl + C bilan to‘xtating.'),
+   '**No module named django** yoki **django-admin topilmadi** — muhit yoqilmagan: qator boshida `(learning-blog)` yo‘q. Uni faollashtiring yoki `uv run` orqali yozing. **uv topilmadi** — uv o‘rnatilgandan keyin terminal qayta ochilmagan.\n'
+   '**Windows: faollashtirishda «skriptlarni bajarish o‘chirilgan»** — PowerShell skriptlarni taqiqlaydi. **Kompyuterda bir marta** tuzatiladi: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. Tuzatib bo‘lmasa — `uv run` orqali yozing.\n'
+   '**Nuqtani unutdingiz** — `config` ichida yana `config` papkasi paydo bo‘ldi: uni o‘chiring va nuqta bilan qaytaring. **That port is already in use** — server boshqa terminalda allaqachon ishlayapti: uni Ctrl + C bilan to‘xtating. Internetda `python -m venv venv` ni uchratasiz — bu muhit yaratishning eski usuli, natija o‘sha.'),
+ s('cmd', 'explanation',
+   'Windows: в CMD этой ошибки нет\n'
+   'Ошибку «выполнение сценариев отключено» выдаёт только **PowerShell** (терминал Windows по умолчанию). Он из соображений безопасности не запускает файлы-скрипты `.ps1`, а активация в нём — как раз такой скрипт.\n'
+   '**CMD** (старая командная строка Windows) при активации запускает файл `activate.bat` — на него этот запрет не действует. Команда та же: `.venv\\Scripts\\activate`.\n'
+   'В VS Code: в панели терминала нажмите стрелку рядом с `+` и выберите **Command Prompt**.',
+   'Windows: CMD da bu xato yo‘q\n'
+   '«Skriptlarni bajarish o‘chirilgan» xatosini faqat **PowerShell** (Windows ning standart terminali) beradi. U xavfsizlik uchun `.ps1` skript fayllarini ishga tushirmaydi, undagi faollashtirish esa aynan shunday skript.\n'
+   '**CMD** (Windows ning eski buyruq qatori) faollashtirishda `activate.bat` faylini ishga tushiradi — bu taqiq unga taʼsir qilmaydi. Buyruq o‘sha: `.venv\\Scripts\\activate`.\n'
+   'VS Code da: terminal panelida `+` yonidagi strelkani bosing va **Command Prompt** ni tanlang.'),
  s('check-dot', 'practice',
    'Сколько папок config?\nВы написали `django-admin startproject config` **без точки**. Сколько папок с именем `config` появится? Введите число.',
    'Nechta config papkasi?\nSiz `django-admin startproject config` ni **nuqtasiz** yozdingiz. `config` nomli nechta papka paydo bo‘ladi? Sonni kiriting.',
@@ -176,10 +182,10 @@ BLOCKS = [
    answer=8000, hint_ru='По умолчанию Django слушает http://127.0.0.1:8000/.', hint_uz='Odatda Django http://127.0.0.1:8000/ ni tinglaydi.'),
  s('summary', 'summary',
    'Итог урока\n'
-   'Фреймворк собирает страницу для каждого пользователя → Django: запрос → Python → HTML → MTV: View (повар), Model (склад), Template (подача) → терминал → uv → окружение: способ 1 `uv venv venv` + активация, способ 2 `uv init --bare` + `uv add django` + `uv run` → `startproject config .` → `runserver` → `127.0.0.1:8000` → Ctrl + C.\n'
+   'Фреймворк собирает страницу для каждого пользователя → Django: запрос → Python → HTML → MTV: View (повар), Model (склад), Template (подача) → терминал → pip и uv → окружение: `uv init --bare` + `uv add django` → активация `(learning-blog)` или `uv run` → `startproject config .` → `runserver` → `127.0.0.1:8000` → Ctrl + C.\n'
    'Следующий урок — своя первая страница: приложение, view и адрес.',
    'Dars yakuni\n'
-   'Freymvork sahifani har bir foydalanuvchi uchun yig‘adi → Django: so‘rov → Python → HTML → MTV: View (oshpaz), Model (ombor), Template (tortish) → terminal → uv → muhit: 1-usul `uv venv venv` + faollashtirish, 2-usul `uv init --bare` + `uv add django` + `uv run` → `startproject config .` → `runserver` → `127.0.0.1:8000` → Ctrl + C.\n'
+   'Freymvork sahifani har bir foydalanuvchi uchun yig‘adi → Django: so‘rov → Python → HTML → MTV: View (oshpaz), Model (ombor), Template (tortish) → terminal → pip va uv → muhit: `uv init --bare` + `uv add django` → faollashtirish `(learning-blog)` yoki `uv run` → `startproject config .` → `runserver` → `127.0.0.1:8000` → Ctrl + C.\n'
    'Keyingi dars — o‘zimizning birinchi sahifa: ilova, view va manzil.'),
 ]
 
@@ -190,26 +196,26 @@ def task(ru, uz, ru_steps, uz_steps, code, check_ru, check_uz):
 
 # Практика (class work on the student's own computer).
 PRACTICE = (
- task('Первый проект: способ 1', 'Birinchi loyiha: 1-usul',
+ task('Первый проект', 'Birinchi loyiha',
       ('На рабочем столе создайте папку `my_site` и откройте её в VS Code.',
-       'В терминале создайте окружение `uv venv venv`, активируйте его и проверьте, что видно `(venv)`.',
-       'Установите Django, создайте проект `config` с точкой и запустите сервер.'),
+       'Создайте окружение: `uv init --bare` и `uv add django`. Активируйте его и проверьте, что видно `(my-site)`.',
+       'Создайте проект `config` с точкой и запустите сервер.'),
       ('Ish stolida `my_site` papkasini yarating va uni VS Code da oching.',
-       'Terminalda `uv venv venv` muhitini yarating, faollashtiring va `(venv)` ko‘rinishini tekshiring.',
-       'Django ni o‘rnating, nuqta bilan `config` loyihasini yarating va serverni ishga tushiring.'),
-      'uv venv venv\nsource venv/bin/activate      # Windows: venv\\Scripts\\activate\nuv pip install django\ndjango-admin startproject config .\npython manage.py runserver',
+       'Muhit yarating: `uv init --bare` va `uv add django`. Uni faollashtiring va `(my-site)` ko‘rinishini tekshiring.',
+       'Nuqta bilan `config` loyihasini yarating va serverni ishga tushiring.'),
+      'uv init --bare\nuv add django\nsource .venv/bin/activate      # Windows: .venv\\Scripts\\activate\ndjango-admin startproject config .\npython manage.py runserver',
       'В браузере на 127.0.0.1:8000 видна ракета. Сервер останавливается Ctrl + C.',
       'Brauzerda 127.0.0.1:8000 da raketa ko‘rinadi. Server Ctrl + C bilan to‘xtaydi.'),
- task('Тот же проект: способ 2', 'Shu loyiha: 2-usul',
-      ('Создайте рядом вторую папку `my_site2` и откройте её в VS Code.',
-       'Сделайте проект через `uv init --bare` и `uv add django`. Ничего не активируйте.',
-       'Создайте проект `config` и запустите сервер через `uv run`. Откройте файл `pyproject.toml` и найдите в нём Django.'),
-      ('Yonida ikkinchi `my_site2` papkasini yarating va uni VS Code da oching.',
-       '`uv init --bare` va `uv add django` orqali loyiha qiling. Hech narsani faollashtirmang.',
-       '`config` loyihasini yarating va serverni `uv run` orqali ishga tushiring. `pyproject.toml` faylini ochib, undan Django ni toping.'),
-      'uv init --bare\nuv add django\nuv run django-admin startproject config .\nuv run python manage.py runserver',
-      'Ракета на 127.0.0.1:8000. В `pyproject.toml` есть строка с `django`.',
-      '127.0.0.1:8000 da raketa. `pyproject.toml` da `django` qatori bor.'),
+ task('Без активации: uv run', 'Faollashtirishsiz: uv run',
+      ('Откройте **новый** терминал в папке `my_site` — окружение здесь выключено, `(my-site)` нет.',
+       'Напишите `python manage.py runserver` и прочитайте ошибку.',
+       'Теперь запустите тот же сервер через `uv run`. Откройте `pyproject.toml` и найдите в нём Django.'),
+      ('`my_site` papkasida **yangi** terminal oching — bu yerda muhit o‘chiq, `(my-site)` yo‘q.',
+       '`python manage.py runserver` ni yozing va xatoni o‘qing.',
+       'Endi o‘sha serverni `uv run` orqali ishga tushiring. `pyproject.toml` ni ochib, undan Django ni toping.'),
+      'python manage.py runserver        # No module named django\nuv run python manage.py runserver',
+      'Первая команда даёт ошибку (`No module named django` или `command not found`), вторая запускает сервер. В `pyproject.toml` есть строка с `django`.',
+      'Birinchi buyruq xato beradi (`No module named django` yoki `command not found`), ikkinchisi serverni ishga tushiradi. `pyproject.toml` da `django` qatori bor.'),
  task('Стартовая страница на своём языке', 'Boshlang‘ich sahifa o‘z tilingizda',
       ('В проекте `my_site` откройте `config/settings.py` и найдите строку `LANGUAGE_CODE`.',
        'Замените `\'en-us\'` на `\'ru\'` или `\'uz\'`, а `TIME_ZONE` — на `\'Asia/Tashkent\'`. Сохраните файл.',
@@ -227,23 +233,23 @@ HOMEWORK = dict(
  summary_ru='Три проекта с нуля: каждый в своей папке и со своим окружением.',
  summary_uz='Noldan uchta loyiha: har biri o‘z papkasida va o‘z muhiti bilan.',
  ru='Три проекта с нуля\n\n'
-    'Создайте три проекта Django: `cafe_site`, `school_site` и `shop_site`. Каждый — в своей папке и со своим окружением. Два проекта сделайте способом 1 (`uv venv venv` и активация), один — способом 2 (`uv init --bare` и `uv run`).\n\n'
+    'Создайте три проекта Django: `cafe_site`, `school_site` и `shop_site`. Каждый — в своей папке и со своим окружением: `uv init --bare` и `uv add django`. В двух проектах активируйте окружение и пишите команды коротко, в одном — без активации, через `uv run`.\n\n'
     'В каждом проекте поменяйте `LANGUAGE_CODE` в `config/settings.py` на свой язык и запустите сервер. Сделайте скриншот стартовой страницы для каждого проекта.\n\n'
-    'Проверьте себя: в каждой папке лежат `manage.py`, `config` и папка окружения (`venv` или `.venv`); нет папки `config` внутри `config`; сервер останавливается Ctrl + C.',
+    'Проверьте себя: в каждой папке лежат `manage.py`, `config`, `pyproject.toml` и `.venv`; нет папки `config` внутри `config`; сервер останавливается Ctrl + C.',
  uz='Noldan uchta loyiha\n\n'
-    'Uchta Django loyihasini yarating: `cafe_site`, `school_site` va `shop_site`. Har biri — o‘z papkasida va o‘z muhiti bilan. Ikkita loyihani 1-usulda (`uv venv venv` va faollashtirish), bittasini — 2-usulda (`uv init --bare` va `uv run`) qiling.\n\n'
+    'Uchta Django loyihasini yarating: `cafe_site`, `school_site` va `shop_site`. Har biri — o‘z papkasida va o‘z muhiti bilan: `uv init --bare` va `uv add django`. Ikkita loyihada muhitni faollashtiring va buyruqlarni qisqa yozing, bittasida — faollashtirmasdan, `uv run` orqali.\n\n'
     'Har bir loyihada `config/settings.py` dagi `LANGUAGE_CODE` ni o‘z tilingizga almashtiring va serverni ishga tushiring. Har bir loyihaning boshlang‘ich sahifasidan skrinshot oling.\n\n'
-    'O‘zingizni tekshiring: har bir papkada `manage.py`, `config` va muhit papkasi (`venv` yoki `.venv`) bor; `config` ichida `config` papkasi yo‘q; server Ctrl + C bilan to‘xtaydi.',
- solution='''# cafe_site and school_site: way 1
+    'O‘zingizni tekshiring: har bir papkada `manage.py`, `config`, `pyproject.toml` va `.venv` bor; `config` ichida `config` papkasi yo‘q; server Ctrl + C bilan to‘xtaydi.',
+ solution='''# cafe_site and school_site: with activation
 mkdir cafe_site
 cd cafe_site
-uv venv venv
-source venv/bin/activate      # Windows: venv\\Scripts\\activate
-uv pip install django
+uv init --bare
+uv add django
+source .venv/bin/activate      # Windows: .venv\\Scripts\\activate
 django-admin startproject config .
 python manage.py runserver
 
-# shop_site: way 2
+# shop_site: without activation
 mkdir shop_site
 cd shop_site
 uv init --bare
