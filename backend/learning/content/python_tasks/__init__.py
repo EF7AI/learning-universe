@@ -3,6 +3,7 @@ from copy import deepcopy
 from importlib import import_module
 from learning.content.python_course import LESSONS
 from .applied import T
+from .homework import H
 
 def short_title(text):
     title=text.split(". ")[0]
@@ -15,6 +16,10 @@ for lesson in LESSONS:
     # Five stages spread across the whole lesson, preserving its order.
     indexes=[round(i*(len(groups)-1)/4) for i in range(5)]
     tasks=[]
+    # 2026-11-14: homework must differ from the in-lesson exercises -> new tasks 1–5.
+    if number in H:
+        indexes=[]
+        tasks=[{**deepcopy(item),'origin':'homework-2026-11','starter':''} for item in H[number]]
     for index in indexes:
         public,solution=groups[index][0];d=deepcopy(public)
         tasks.append(dict(title_ru=short_title(d['prompt_ru']),title_uz=short_title(d['prompt_uz']),

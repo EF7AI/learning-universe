@@ -1,4 +1,5 @@
 from io import StringIO
+from importlib import import_module
 from django.test import TestCase,SimpleTestCase
 from django.contrib.auth.models import User
 from django.core.management import call_command
@@ -21,7 +22,11 @@ class PythonTaskSourcesTests(SimpleTestCase):
                     self.assertEqual(run.stdout,task['expected_output'])
             for block in task_blocks(c):
                 self.assertNotIn('solution',block['config']);self.assertNotIn('solution_files',block['config'])
-            self.assertTrue(all(t['origin']=='local-rehearsal' for t in c['tasks'][:5]))
+            self.assertTrue(all(t['origin']=='homework-2026-11' for t in c['tasks'][:5]))
+            # Homework must not repeat the in-lesson «Закрепить» exercises.
+            module=import_module(f"learning.content.python.lesson{c['number']:02}")
+            lesson_solutions={' '.join(s.split()) for s in module.SOLUTIONS.values()}
+            self.assertFalse([t['key'] for t in c['tasks'][:5] if ' '.join(t['solution'].split()) in lesson_solutions])
 
 class PythonTaskAccessTests(TestCase):
     @classmethod

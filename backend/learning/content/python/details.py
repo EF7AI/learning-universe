@@ -183,3 +183,6 @@ def apply_details(lessons):
                 continue
             index = next(i for i,b in enumerate(lesson['blocks']) if b['key'] == after)
             lesson['blocks'].insert(index + 1, deepcopy(block))
+
+# 2026-11-14 owner-approved gap fill (teacher slides 2–7).
+from . import gaps  # noqa: E402,F401

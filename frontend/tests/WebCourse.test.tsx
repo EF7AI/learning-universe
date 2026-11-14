@@ -56,5 +56,5 @@ it('keeps semantic project HTML and applies CSS without enabling scripts or requ
  }
  const final=course.find(l=>l.slug==='html-css-project')!.blocks.find(b=>b.key==='complete')!;
  const doc=new DOMParser().parseFromString(previewDocument(final.code,final.config.css),'text/html');
- expect(doc.querySelector('header')).toBeTruthy();expect(doc.querySelector('main')).toBeTruthy();expect(doc.querySelectorAll('article').length).toBe(2);
+ expect(doc.querySelector('header')).toBeTruthy();expect(doc.querySelector('main')).toBeTruthy();expect(doc.querySelector('footer')).toBeTruthy();expect(doc.querySelectorAll('nav').length).toBe(2);
 });
