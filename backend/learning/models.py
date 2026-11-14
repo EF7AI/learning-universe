@@ -152,7 +152,7 @@ class TeacherTaskSolution(models.Model):
         constraints=[models.UniqueConstraint(fields=['content','task_key'],name='unique_teacher_task_solution')]
     def clean(self):
         subject = self.content.subject.slug if self.content_id else None
-        if self.content_id and (subject not in {"python", "django", "bulma"} or self.content.kind != "exercise"):
+        if self.content_id and (subject not in {"python", "django", "bulma", "oop"} or self.content.kind != "exercise"):
             raise ValidationError("Teacher solutions belong to supported exercise collections.")
         if subject == "bulma":
             if not isinstance(self.files, list) or (self.files and (

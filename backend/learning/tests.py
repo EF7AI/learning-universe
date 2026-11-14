@@ -146,3 +146,24 @@ class BrowserOriginTests(TestCase):
                 token=response.json()['csrfToken']
                 foreign=client.post('/api/login/',body,content_type='application/json',HTTP_HOST='127.0.0.1:8000',HTTP_ORIGIN='https://untrusted.example',HTTP_X_CSRFTOKEN=token)
                 self.assertEqual(foreign.status_code,403)
+
+class OopLesson01RevisionTests(TestCase):
+    def setUp(self):
+        call_command('update_oop_intro',stdout=StringIO())
+        call_command('update_oop_lesson01',stdout=StringIO())
+        self.teacher=User.objects.create_superuser('oop-teacher','oop@example.com','Oop-test-only-551!')
+        AccessRequest.objects.create(user=self.teacher,status='approved')
+        self.client.force_login(self.teacher)
+    def test_visuals_practice_and_teacher_solutions(self):
+        lesson=self.client.get('/api/content/oop-class-instance/?lang=ru').json()
+        visuals={b['config'].get('oop_visual') for b in lesson['blocks']}
+        self.assertTrue({'objects','principles','class-object','vocab','init-steps','self','courier'}<=visuals)
+        self.assertFalse(any(b['key']=='identity' or 'pdf_page' in b['config'] for b in lesson['blocks']))
+        self.assertNotIn('документ',json.dumps(lesson,ensure_ascii=False).lower())
+        listing=self.client.get('/api/content/?subject=oop&kind=exercise&lang=ru').json()['items']
+        self.assertNotIn('oop-practice-01',[i['slug'] for i in listing])
+        tasks=self.client.get('/api/content/oop-lesson-41-tasks/?lang=ru').json()
+        self.assertTrue(tasks['can_view_teacher_answers'])
+        for key in ('movie','card','pizza'):
+            self.assertEqual(self.client.get(f'/api/content/oop-lesson-41-tasks/teacher-solution/{key}/').status_code,200)
+        self.assertEqual(self.client.get('/api/content/oop-practice-01/teacher-solution/book/').status_code,200)

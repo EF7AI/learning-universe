@@ -82,6 +82,8 @@ def content(request):
         items = items.exclude(slug__startswith='css-practice-')
     if request.GET.get('subject') == 'django' and request.GET.get('kind') == 'exercise':
         items = items.exclude(slug__startswith='django-practice-')
+    if request.GET.get('subject') == 'oop' and request.GET.get('kind') == 'exercise':
+        items = items.exclude(slug__startswith='oop-practice-')
     if request.GET.get('subject') == 'bulma' and request.GET.get('kind') == 'exercise':
         items = items.exclude(slug__startswith='bulma-practice-')
     if not approved:
@@ -135,7 +137,7 @@ def content_detail(request,slug):
                 related.append({'slug':lesson.slug,'subject':lesson.subject.slug,'title':title.title,
                     'topics':{topic:b.key for b,_ in reversed(lesson_blocks) for topic in b.config.get('topics',[])}})
     return JsonResponse({'slug':item.slug,'subject':item.subject.slug,'kind':item.kind,'is_example':item.is_example,
-        'can_view_teacher_answers':item.subject.slug in ('python','django','bulma') and item.kind=='exercise' and may_read_teacher_solutions(request.user),
+        'can_view_teacher_answers':item.subject.slug in ('python','django','bulma','oop') and item.kind=='exercise' and may_read_teacher_solutions(request.user),
         'related':related,'title':translation.title,'summary':translation.summary,'prerequisites':translation.prerequisites,'objectives':translation.objectives,
         'blocks':[{'key':block.key,'kind':block.kind,'text':text.text,'hint':text.hint,'code':block.code,
                    'visualization':block.visualization,'config':public_config(block)}
@@ -188,7 +190,7 @@ def teacher_solution(request,slug,key):
     result=readable_content(slug,'ru')
     if not result:return JsonResponse({'error':'not_found'},status=404)
     item,_,blocks=result
-    if item.subject.slug not in ('python','django','bulma') or item.kind!='exercise':return JsonResponse({'error':'not_found'},status=404)
+    if item.subject.slug not in ('python','django','bulma','oop') or item.kind!='exercise':return JsonResponse({'error':'not_found'},status=404)
     if not any(b.key==key+'-instructions' for b,_ in blocks):return JsonResponse({'error':'not_found'},status=404)
     solution=TeacherTaskSolution.objects.filter(content=item,task_key=key).first()
     if not solution:return JsonResponse({'error':'not_found'},status=404)

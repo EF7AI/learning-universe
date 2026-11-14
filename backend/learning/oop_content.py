@@ -20,10 +20,14 @@ def validate_config(config):
         reject('Invalid code placement.')
     if 'pdf_page' in config and (type(config['pdf_page']) is not int or not 6 <= config['pdf_page'] <= 77):
         reject('Invalid source page.')
-    if 'task_slug' in config and config['task_slug'] not in ('oop-task-book','oop-task-phone','oop-lesson-41-tasks','oop-lesson-42-tasks','oop-lesson-43-tasks','oop-lesson-44-tasks','oop-lesson-45-tasks'):
+    if 'task_slug' in config and config['task_slug'] not in ('oop-task-book','oop-task-phone','oop-lesson-41-tasks','oop-lesson-42-tasks','oop-lesson-43-tasks','oop-lesson-44-tasks','oop-lesson-45-tasks','oop-practice-01','oop-practice-02','oop-practice-03','oop-practice-04','oop-practice-05'):
         reject('Unknown linked task.')
     if 'lesson_slug' in config and config['lesson_slug'] not in ('oop-class-instance','oop-methods-state','oop-encapsulation-composition','oop-inheritance','oop-shop-project'):
         reject('Unknown linked lesson.')
+    if 'oop_visual' in config and config['oop_visual'] not in {'objects','principles','class-object','vocab','init-steps','self','courier'}:
+        reject('Unknown OOP visual.')
+    if 'practice_tab' in config and config['practice_tab'] is not True:
+        reject('practice_tab must be true.')
     if 'steps' not in config:
         return
     steps = config['steps']
