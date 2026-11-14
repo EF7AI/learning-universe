@@ -77,7 +77,6 @@ function Files({language}:Props){
  const files:[string,number,string,string][]=[
   ['learning_blog/',0,'Папка проекта. Её открываем в VS Code.','Loyiha papkasi. Uni VS Code da ochamiz.'],
   ['.venv/',1,'Окружение: здесь лежит Django. Свой код сюда не пишем.','Muhit: Django shu yerda. O‘z kodimizni bu yerga yozmaymiz.'],
-  ['pyproject.toml',1,'Список библиотек проекта. Его ведёт uv: после `uv add django` здесь есть Django.','Loyiha kutubxonalari ro‘yxati. Uni uv yuritadi: `uv add django` dan keyin bu yerda Django bor.'],
   ['manage.py',1,'Пульт управления проектом: через него запускаем `runserver` и другие команды.','Loyihaning boshqaruv pulti: `runserver` va boshqa buyruqlarni u orqali ishga tushiramiz.'],
   ['config/',1,'Папка настроек всего сайта — её имя мы дали в `startproject config .`','Butun sayt sozlamalari papkasi — nomini `startproject config .` da berdik.'],
   ['settings.py',2,'Настройки: язык `LANGUAGE_CODE`, часовой пояс `TIME_ZONE`, список приложений.','Sozlamalar: til `LANGUAGE_CODE`, vaqt mintaqasi `TIME_ZONE`, ilovalar ro‘yxati.'],
@@ -93,19 +92,18 @@ function Files({language}:Props){
 
 function RunWays({language}:Props){
  const ru=language==='ru',[inside,setInside]=useState(true);
- const rows:[string,string,string][]=[
-  [ru?'Запустить сервер':'Serverni ishga tushirish','python manage.py runserver','uv run python manage.py runserver'],
-  [ru?'Миграции':'Migratsiyalar','python manage.py migrate','uv run python manage.py migrate'],
-  [ru?'Создать приложение':'Ilova yaratish','python manage.py startapp blog','uv run python manage.py startapp blog'],
-  [ru?'Создать админа':'Admin yaratish','python manage.py createsuperuser','uv run python manage.py createsuperuser'],
-  [ru?'Поставить библиотеку':'Kutubxona o‘rnatish','uv add pillow','uv add pillow'],
+ const rows:[string,string][]=[
+  [ru?'Запустить сервер':'Serverni ishga tushirish','python manage.py runserver'],
+  [ru?'Миграции':'Migratsiyalar','python manage.py migrate'],
+  [ru?'Создать приложение':'Ilova yaratish','python manage.py startapp blog'],
+  [ru?'Создать админа':'Admin yaratish','python manage.py createsuperuser'],
  ];
  return <div className="slide-lab djv">
-  <div className="lab-controls"><button aria-pressed={inside} onClick={()=>setInside(true)}>{ru?'Активировал — в комнате':'Faollashtirdim — xonada'}</button><button aria-pressed={!inside} onClick={()=>setInside(false)}>{ru?'Не активировал — снаружи':'Faollashtirmadim — tashqarida'}</button></div>
-  <div className="djv-terminal"><span className="djv-prompt">{inside?'(learning-blog) ':''}learning_blog %</span></div>
-  <table className="djv-table"><thead><tr><th>{ru?'Что делаем':'Nima qilamiz'}</th><th>{ru?'Как пишем':'Qanday yozamiz'}</th></tr></thead>
-   <tbody>{rows.map(([what,short,full])=><tr key={what}><td>{what}</td><td><code>{inside?short:full}</code></td></tr>)}</tbody></table>
-  <p className="djv-caption"><HtmlLessonText text={inside?(ru?'В начале строки `(learning-blog)` — вы внутри окружения, пишем коротко.':'Qator boshida `(learning-blog)` — siz muhit ichidasiz, qisqa yozamiz.'):(ru?'Надписи нет — вы снаружи. Перед каждой командой Python и Django пишем `uv run`. Установка библиотек всегда через `uv add`.':'Yozuv yo‘q — siz tashqaridasiz. Har bir Python va Django buyrug‘i oldidan `uv run` yozamiz. Kutubxonalar doim `uv add` orqali o‘rnatiladi.')}/></p>
+  <div className="lab-controls"><button aria-pressed={inside} onClick={()=>setInside(true)}>{ru?'Активировал — в комнате':'Faollashtirdim — xonada'}</button><button aria-pressed={!inside} onClick={()=>setInside(false)}>{ru?'Новый терминал — снаружи':'Yangi terminal — tashqarida'}</button></div>
+  <div className="djv-terminal"><span className="djv-prompt">{inside?'(learning_blog) ':''}learning_blog %</span> python manage.py runserver{!inside&&<div className="djv-error">ModuleNotFoundError: No module named 'django'</div>}</div>
+  <table className="djv-table"><thead><tr><th>{ru?'Что делаем':'Nima qilamiz'}</th><th>{ru?'Команда':'Buyruq'}</th><th>{ru?'Результат':'Natija'}</th></tr></thead>
+   <tbody>{rows.map(([what,cmd])=><tr key={what}><td>{what}</td><td><code>{cmd}</code></td><td className={inside?'djv-ok':'djv-bad'}>{inside?(ru?'работает':'ishlaydi'):(ru?'ошибка':'xato')}</td></tr>)}</tbody></table>
+  <p className="djv-caption"><HtmlLessonText text={inside?(ru?'В начале строки `(learning_blog)` — вы внутри окружения, все команды Django работают.':'Qator boshida `(learning_blog)` — siz muhit ichidasiz, Django ning barcha buyruqlari ishlaydi.'):(ru?'Надписи нет — вы снаружи, Django здесь нет. Сначала активируйте: `source .venv/bin/activate` (Windows: `.venv\\Scripts\\activate`).':'Yozuv yo‘q — siz tashqaridasiz, bu yerda Django yo‘q. Avval faollashtiring: `source .venv/bin/activate` (Windows: `.venv\\Scripts\\activate`).')}/></p>
  </div>;
 }
 

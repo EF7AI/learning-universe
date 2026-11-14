@@ -42,3 +42,6 @@
 .djv-table th,.djv-table td{text-align:left;padding:9px 10px;border-bottom:1px solid #ffffff20}
 .djv-table th{font-size:12px;color:var(--highlight);font-weight:600}
 .djv-table code{font:13px 'JetBrains Mono',monospace;color:#ffd38a}
+.djv-error{color:#ff8a80;margin-top:6px}
+.djv-ok{color:#7ee2b8}
+.djv-bad{color:#ff8a80}

@@ -48,7 +48,7 @@ Read `AGENTS.md` first (project rules and the full history of approved decisions
 - CSS 01–10 rewritten + Practice/homework (3+3): `update_css_lesson --lesson N`, `update_css_tasks`.
 - Python: gap sections (`content/python/gaps.py`, `add_python_details`) and new homework tasks 1–5 in all 23 lessons (`python_tasks/homework.py`, `update_python_homework`).
 - Bulma 01–02 revised 2026-11-14 (content/bulma_revision.py, `update_bulma`): Теория/Практика format, practice bulma-practice-01/02, homework texts, 21 reference entries. Awaiting owner review in class.
-- Django 01 rewritten 2026-11-14 (content/django/lesson01_v2.py, `update_django_lesson01`): notes format; environment = uv init --bare + uv add django; run commands after activating .venv (main) or with uv run (fallback); PowerShell fix once per PC, CMD has no such error; port 8000; lessons 02+: short commands + auto hint «без активации: uv run …» under terminal blocks, project learning_blog/config. Owner decisions: HTML/CSS format for Django; new lessons replace old ones one by one; 02+ still old Codex (they use port 8001).
+- Django 01 rewritten 2026-11-14 (content/django/lesson01_v2.py, `update_django_lesson01`): notes format; environment = `uv venv` (.venv) + activation + `uv pip install django`, short commands after activation (uv init/uv run NOT used, no uv run hints in 02+); PowerShell fix once per PC, CMD has no such error; port 8000; project learning_blog/config. Owner decisions: HTML/CSS format for Django; new lessons replace old ones one by one; 02+ still old Codex (they use port 8001).
 - NEXT: Django by the 23 Uzbek slides — see «Django: context and open questions» below. Ask the questions BEFORE changing anything.
 
 ## Django: context and open questions
