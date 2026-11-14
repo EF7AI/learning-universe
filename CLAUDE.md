@@ -13,7 +13,23 @@ Read `AGENTS.md` first (project rules and the full history of approved decisions
 - Code examples use simple English text; prose is RU/UZ. No CSS in HTML lessons' examples (except given table borders).
 - Lesson «Практика» = class work. Section «Задачи» = homework and must be DIFFERENT tasks (Evol-style: realistic page, short statement, «Помощь: теги»).
 - OOP is considered good — do not touch.
-- Python: content/order from Stepik «Поколение Python», explanation style of the OOP PDF. Known gaps: `for` over strings, slicing.
+- Python: content/order from Stepik «Поколение Python», explanation style of the OOP PDF. Gaps from his slides were filled 2026-11-14 (owner excluded recursion, dict comprehensions, «Zen of Python»).
+- CSS scope (owner): NO float, sticky/fixed, z-index, rem/em, overflow-wrap, @keyframes/animation, attribute selectors, detailed cascade; grid only as one intro screen. YES variables, margin: 0 auto, transform, box-shadow, flex + gap + wrap, hover/transition. The owner's logoipsum mock-up (frontend/src/assets/html03/landing.jpg, his own illustrations) is the through-project: HTML 03 semantic map → CSS 10 final.
+- Semantics as taught: header = whole top strip (logo, nav, button); nav = only the menu links; several nav allowed (footer has one).
+
+## Working routine that the owner liked
+1. Audit against his slides (`source-materials/slides/...`) and the DB, then send a short table «что добавить и зачем»; implement only after his «да».
+2. Add, don't rewrite approved content (OOP, accepted lessons). Back up the DB first; content commands are idempotent and write a JSON backup.
+3. Run every code example/solution and compare the output; use only constructs already taught by that lesson.
+4. Check visually in Chrome (Claude in Chrome is connected; he is logged in on 127.0.0.1:5173). He spots misalignment quickly.
+5. Update docs/PROGRESS.md, then commit + push. Answer him in short Russian.
+
+## Pitfalls already found (don't repeat)
+- Preview sanitizer (frontend/src/HtmlPreview.tsx) has a tag allowlist — a missing tag deletes the element WITH its text. `url(images/course.svg)` in CSS maps to the demo picture.
+- Markup `**bold**` / `` `code` ``: HTML/CSS lessons use HtmlLessonText, tasks use TaskText (auto-highlights code), Python/OOP use OopInlineText. Single `*italic*` is not supported.
+- displayTitle offsets: CSS stored 07–16 → shown 01–10; store titles with the stored number.
+- Lesson block keys must be unique per lesson (DB constraint). Lab controls are allowlisted in backend/learning/web_content.py.
+- Python inline-practice solutions must be registered in the lesson module `SOLUTIONS` (gaps.py does it).
 - Django: rebuild by the 23 Uzbek "iteration" slides (5 basics + 7 blog + 11 e-commerce); the owner is still learning Django himself, so lessons must be step-by-step. Not started yet — needs his go-ahead per part.
 
 ## Sources (local, gitignored)
@@ -24,7 +40,9 @@ Read `AGENTS.md` first (project rules and the full history of approved decisions
 ## Status (2026-11-14)
 - HTML 01–06 audited against slides and extended (text formatting, comments, lorem, target, semantic tags on the owner's logoipsum mock-up, login form). Commands: `update_html_additions`, `update_html_homework --lesson N`.
 - All 30 HTML homework tasks redesigned (`content/web/html_homework_v2.py`).
-- CSS 01–10 rewritten + Practice/homework (3+3). Python: gap sections (gaps.py) and new homework 1–5 (python_tasks/homework.py) done 2026-11-14. Next: Django by the Uzbek slides (needs owner go-ahead per part).
+- CSS 01–10 rewritten + Practice/homework (3+3): `update_css_lesson --lesson N`, `update_css_tasks`.
+- Python: gap sections (`content/python/gaps.py`, `add_python_details`) and new homework tasks 1–5 in all 23 lessons (`python_tasks/homework.py`, `update_python_homework`).
+- NEXT: Django by the 23 Uzbek slides. First step = send the owner a plan for iteration-1 (5 lessons: intro/pip/venv; MVT/app/template; model/admin; static/DRY/block/url; forms/ForeignKey) and get his «да». Existing 47 Codex Django lessons stay until replaced. Bootstrap→Bulma swap in iteration-3 not yet confirmed.
 
 ## Running
 - Backend: `DJANGO_DEBUG=1 LU_SQLITE=1 backend/.venv/bin/python backend/manage.py runserver 127.0.0.1:8000`
