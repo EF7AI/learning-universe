@@ -7,10 +7,10 @@ def entry(key,title,ru,uz,hint_ru,hint_uz,code,output,lesson):
     ENTRIES.append(item)
 L41='oop-class-instance';L42='oop-methods-state';L43='oop-encapsulation-composition';L44='oop-inheritance';L45='oop-shop-project'
 entry('basics-class','class · Dog()',
- 'Класс описывает структуру и действия. Вызов класса создаёт отдельный объект.',
- 'Klass tuzilma va amallarni tasvirlaydi. Klass chaqiruvi alohida obyekt yaratadi.',
- 'pass нужен для пока пустого тела. Два вызова Dog() дают два объекта; присваивание переменной само по себе объект не создаёт.',
- 'pass hozircha bo‘sh tana uchun kerak. Ikki Dog() ikki obyekt beradi; o‘zgaruvchiga yozishning o‘zi obyekt yaratmaydi.',
+ 'Класс (чертёж) описывает, какими будут объекты. Dog() (вызов класса) создаёт новый объект по этому чертежу.',
+ 'Klass (chizma) obyektlar qanday bo‘lishini tasvirlaydi. Dog() (klassni chaqirish) shu chizma bo‘yicha yangi obyekt yaratadi.',
+ 'rex = Dog() и spot = Dog() — два разных объекта, поэтому rex is spot даёт False. pass ставим, пока в классе ничего нет. Запомните: каждый вызов Dog() — новый объект.',
+ 'rex = Dog() va spot = Dog() — ikki xil obyekt, shuning uchun rex is spot False beradi. Klassda hali hech narsa bo‘lmasa, pass yozamiz. Eslab qoling: har bir Dog() chaqiruvi — yangi obyekt.',
  '''class Dog:
     pass
 
@@ -18,10 +18,10 @@ rex = Dog()
 spot = Dog()
 print(rex is spot)''','False\n',L41)
 entry('basics-init','__init__',
- 'Инициализирует данные нового объекта: принимает параметры и сохраняет атрибуты.',
- 'Yangi obyekt ma’lumotini boshlang‘ich sozlaydi: parametr olib atribut saqlaydi.',
- '__init__ — инициализатор, не метод возврата готового объекта. Он не должен возвращать число или строку.',
- '__init__ — boshlang‘ich sozlovchi; tayyor obyektni qaytaradigan metod emas. Son yoki satr qaytarmasin.',
+ '__init__ (заполнение нового объекта) получает значения и записывает их в объект через self.',
+ '__init__ (yangi obyektni to‘ldirish) qiymatlarni oladi va ularni self orqali obyektga yozadi.',
+ 'Student("Madina", 20): Python создаёт пустой объект, вызывает __init__, и тот записывает self.name = "Madina", self.age = 20. Запомните: __init__ только заполняет объект, return в нём не пишем.',
+ 'Student("Madina", 20): Python bo‘sh obyekt yaratadi, __init__ ni chaqiradi, u self.name = "Madina", self.age = 20 deb yozadi. Eslab qoling: __init__ faqat obyektni to‘ldiradi, unda return yozmaymiz.',
  '''class Student:
     def __init__(self, name, age):
         self.name = name
@@ -30,10 +30,10 @@ entry('basics-init','__init__',
 s = Student("Madina", 20)
 print(s.name, s.age)''','Madina 20\n',L41)
 entry('basics-self','self',
- 'Первый параметр обычного метода указывает на текущий объект.',
- 'Oddiy metodning birinchi parametri joriy obyektni ko‘rsatadi.',
- 'a.rename(...) автоматически передаёт a в self. Не передавайте a ещё раз. name — параметр вызова, self.name — сохранённые данные.',
- 'a.rename(...) a ni avtomatik selfga uzatadi. a ni yana uzatmang. name — chaqiruv parametri, self.name — saqlangan ma’lumot.',
+ 'self (тот объект, с которым сейчас работаем) — первый параметр каждого метода.',
+ 'self (hozir ishlayotgan obyekt) — har bir metodning birinchi parametri.',
+ 'В a.rename("Aziz") Python сам подставляет a вместо self, поэтому меняется только a.name, а b.name остаётся "Timur". Запомните: name — то, что передали в скобках, self.name — то, что хранится в объекте.',
+ 'a.rename("Aziz") da Python self o‘rniga o‘zi a ni qo‘yadi, shuning uchun faqat a.name o‘zgaradi, b.name esa "Timur" bo‘lib qoladi. Eslab qoling: name — qavsda berilgan qiymat, self.name — obyektda saqlangan qiymat.',
  '''class Student:
     def __init__(self, name):
         self.name = name
@@ -47,10 +47,10 @@ a.rename("Aziz")
 print(a.name)
 print(b.name)''','Aziz\nTimur\n',L41)
 entry('basics-default','battery=100',
- 'Значение по умолчанию используется, если аргумент не передан.',
- 'Argument uzatilmasa standart qiymat ishlatiladi.',
- 'Параметры со значением по умолчанию идут после обязательных. self.is_on можно задать внутри __init__, не принимая его параметром.',
- 'Standart qiymatli parametr majburiylardan keyin yoziladi. self.is_onni parametrsiz __init__ ichida belgilash mumkin.',
+ 'Значение по умолчанию (battery=100) берётся, если при создании объекта его не передали.',
+ 'Standart qiymat (battery=100) obyekt yaratilganda u berilmasa ishlatiladi.',
+ 'Phone("Samsung") — батарею не передали, поэтому battery = 100. Phone("Xiaomi", 40) — передали, поэтому 40. self.is_on = False записан прямо в __init__: каждый телефон сначала выключен. Запомните: параметры со значением по умолчанию пишем в конце.',
+ 'Phone("Samsung") — batareya berilmadi, shuning uchun battery = 100. Phone("Xiaomi", 40) — berildi, shuning uchun 40. self.is_on = False to‘g‘ridan-to‘g‘ri __init__ da yozilgan: har bir telefon avval o‘chiq. Eslab qoling: standart qiymatli parametrlar oxirida yoziladi.',
  '''class Phone:
     def __init__(self, brand, battery=100):
         self.brand = brand
@@ -61,10 +61,10 @@ print(Phone("Samsung").battery)
 print(Phone("Xiaomi", 40).battery)
 print(Phone("Samsung").is_on)''','100\n40\nFalse\n',L41)
 entry('basics-reference','a = b · is',
- 'Присваивание может дать вторую ссылку на тот же объект, а не копию.',
- 'Qiymat yozish nusxa emas, o‘sha obyektga ikkinchi havolani berishi mumkin.',
- 'is проверяет, один ли это объект. Изменение через одну ссылку видно через другую. Это не создание нового экземпляра.',
- 'is bitta obyekt ekanini tekshiradi. Bir havola orqali o‘zgarish boshqasidan ko‘rinadi. Yangi nusxa yaratilmaydi.',
+ 'b = a (ещё одно имя) не делает копию: a и b указывают на один и тот же объект.',
+ 'b = a (yana bitta nom) nusxa yaratmaydi: a va b bitta obyektni ko‘rsatadi.',
+ 'Меняем b.value на 20 — и a.value тоже 20, потому что объект один. a is b даёт True. Запомните: новый объект создаёт только вызов класса Box(...).',
+ 'b.value ni 20 qilamiz — a.value ham 20, chunki obyekt bitta. a is b True beradi. Eslab qoling: yangi obyektni faqat Box(...) chaqiruvi yaratadi.',
  '''class Box:
     def __init__(self, value):
         self.value = value
@@ -75,10 +75,10 @@ b.value = 20
 print(a.value)
 print(a is b)''','20\nTrue\n',L41)
 entry('attributes-instance','self.name · self.grades',
- 'Атрибуты экземпляра хранят данные конкретного объекта.',
- 'Nusxa atributlari aniq obyektning ma’lumotini saqlaydi.',
- 'Собственные списки создавайте внутри __init__. Тогда изменение одного студента не меняет список другого.',
- 'Shaxsiy ro‘yxatni __init__ ichida yarating. Bir talaba ro‘yxati o‘zgarsa boshqasiniki o‘zgarmaydi.',
+ 'Атрибут объекта (self.name, self.grades) — данные, которые есть только у этого объекта.',
+ 'Obyekt atributi (self.name, self.grades) — faqat shu obyektda bo‘lgan ma’lumot.',
+ 'self.grades = [] стоит внутри __init__, поэтому у каждого студента свой список: оценка одного не попадает к другому. Запомните: личные списки создаём в __init__.',
+ 'self.grades = [] __init__ ichida turibdi, shuning uchun har bir talabaning o‘z ro‘yxati bor: birining bahosi boshqasiga tushmaydi. Eslab qoling: shaxsiy ro‘yxatlar __init__ da yaratiladi.',
  '''class Student:
     def __init__(self, name):
         self.name = name
@@ -90,10 +90,10 @@ a.grades.append(5)
 print(a.grades)
 print(b.grades)''','[5]\n[]\n',L42)
 entry('attributes-class','Student.school',
- 'Атрибут класса хранится в теле класса и может быть общей настройкой.',
- 'Klass atributi klass tanasida saqlanadi va umumiy sozlama bo‘lishi mumkin.',
- 'В этих обычных классах объект читает school из класса, если у него нет своего school. Общую настройку меняйте через Student.school.',
- 'Bu oddiy klasslarda obyektning o‘z schooli bo‘lmasa, klassdan o‘qiladi. Umumiy sozlamani Student.school orqali o‘zgartiring.',
+ 'Атрибут класса (school = ... в теле класса) — одно общее значение для всех объектов.',
+ 'Klass atributi (klass tanasidagi school = ...) — barcha obyektlar uchun bitta umumiy qiymat.',
+ 'У a и b нет своего school, поэтому Python берёт его из класса. Меняем Student.school — и оба печатают "Python School". Запомните: общее значение меняем через имя класса.',
+ 'a va b da o‘z school i yo‘q, shuning uchun Python uni klassdan oladi. Student.school ni o‘zgartiramiz — ikkalasi ham "Python School" chiqaradi. Eslab qoling: umumiy qiymat klass nomi orqali o‘zgartiriladi.',
  '''class Student:
     school = "IT Academy"
 
@@ -106,10 +106,10 @@ Student.school = "Python School"
 print(a.school)
 print(b.school)''','Python School\nPython School\n',L42)
 entry('attributes-shadow','a.school = ...',
- 'Запись через объект может затенить одноимённый атрибут класса.',
- 'Obyekt orqali yozish klassdagi shu nomli atributni berkitishi mumkin.',
- 'Для обычных атрибутов здесь a.school создаётся в a. Student.school и b.school не меняются. Это не правило для всех дескрипторов Python.',
- 'Bu oddiy atributlarda a.school a ichida yaratiladi. Student.school va b.school o‘zgarmaydi. Bu barcha Python deskriptorlari uchun to‘liq qoida emas.',
+ 'a.school = ... (запись через объект) создаёт свой school только у a. Общий school в классе не меняется.',
+ 'a.school = ... (obyekt orqali yozish) faqat a da o‘z school ini yaratadi. Klassdagi umumiy school o‘zgarmaydi.',
+ 'После записи a видит свой "New School", а b и Student по-прежнему видят "IT Academy". Запомните: Python сначала ищет атрибут в объекте, потом в классе.',
+ 'Yozgandan keyin a o‘zining "New School" ini ko‘radi, b va Student esa avvalgidek "IT Academy" ni ko‘radi. Eslab qoling: Python atributni avval obyektda, keyin klassda qidiradi.',
  '''class Student:
     school = "IT Academy"
 
@@ -120,10 +120,10 @@ print(a.school)
 print(b.school)
 print(Student.school)''','New School\nIT Academy\nIT Academy\n',L42)
 entry('attributes-count','Student.count += 1',
- 'Общий счётчик изменяют через имя класса, а не self.count.',
- 'Umumiy hisoblagich self.count emas, klass nomi orqali o‘zgartiriladi.',
- 'Счётчик показывает число инициализаций в этом примере, а не количество ещё существующих объектов. self.count += 1 создал бы личное значение.',
- 'Misolda hisoblagich boshlang‘ich sozlashlar sonini ko‘rsatadi, hozir mavjud obyektlar sonini emas. self.count += 1 shaxsiy qiymat yaratardi.',
+ 'Общий счётчик (count в классе) увеличиваем через имя класса: Student.count += 1.',
+ 'Umumiy hisoblagich (klassdagi count) klass nomi orqali oshiriladi: Student.count += 1.',
+ 'Student() вызвали два раза — count = 2. friend = a новый объект не создаёт, поэтому счётчик не растёт. Запомните: self.count += 1 создал бы личный count у объекта, а общий остался бы 0.',
+ 'Student() ikki marta chaqirildi — count = 2. friend = a yangi obyekt yaratmaydi, shuning uchun hisoblagich oshmaydi. Eslab qoling: self.count += 1 obyektda shaxsiy count yaratardi, umumiysi esa 0 bo‘lib qolardi.',
  '''class Student:
     count = 0
 
@@ -135,10 +135,10 @@ b = Student()
 friend = a
 print(Student.count)''','2\n',L42)
 entry('methods-call','def method(self, value)',
- 'Обычный метод выполняет действие с данными текущего объекта.',
- 'Oddiy metod joriy obyekt ma’lumoti bilan amal bajaradi.',
- 'Скобки вызывают метод. После c.increment() состояние сохраняется в c.value между вызовами.',
- 'Qavs metodni chaqiradi. c.increment()dan keyin holat c.valueda chaqiruvlar orasida saqlanadi.',
+ 'Метод (функция внутри класса) работает с данными своего объекта через self.',
+ 'Metod (klass ichidagi funksiya) self orqali o‘z obyektining ma’lumoti bilan ishlaydi.',
+ 'Каждый c.increment() добавляет 1 к c.value. Значение хранится в объекте, поэтому после двух вызовов там 2. Запомните: без скобок метод не выполняется.',
+ 'Har bir c.increment() c.value ga 1 qo‘shadi. Qiymat obyektda saqlanadi, shuning uchun ikki chaqiruvdan keyin u yerda 2. Eslab qoling: qavssiz metod bajarilmaydi.',
  '''class Counter:
     def __init__(self):
         self.value = 0
@@ -151,10 +151,10 @@ c.increment()
 c.increment()
 print(c.value)''','2\n',L42)
 entry('methods-return','return · print',
- 'return отдаёт результат вызывающему коду; print показывает текст.',
- 'return natijani chaqiruvchi kodga beradi; print matnni ko‘rsatadi.',
- 'Если метод только печатает, его результат обычно None. Число из return можно сохранить и использовать в следующем вычислении.',
- 'Metod faqat chop etsa, natijasi odatda None. return qaytargan sonni saqlab keyingi hisobda ishlatish mumkin.',
+ 'return (отдать результат) возвращает значение туда, где вызвали метод. print только показывает текст на экране.',
+ 'return (natijani qaytarish) qiymatni metod chaqirilgan joyga qaytaradi. print esa faqat ekranga matn chiqaradi.',
+ 'r.area() вернул 12, мы сохранили его в result и посчитали result + 5 = 17. Если бы area только печатал, result был бы None. Запомните: нужен результат дальше — пишите return.',
+ 'r.area() 12 ni qaytardi, biz uni result ga saqladik va result + 5 = 17 ni hisobladik. Agar area faqat chop etganida, result None bo‘lardi. Eslab qoling: natija keyin kerak bo‘lsa — return yozing.',
  '''class Rectangle:
     def __init__(self, width, height):
         self.width = width
@@ -168,10 +168,10 @@ result = r.area()
 print(result)
 print(result + 5)''','12\n17\n',L42)
 entry('methods-str','__str__',
- 'Возвращает понятную подпись для print(obj), str(obj) и f-строки.',
- 'print(obj), str(obj) va f-satr uchun tushunarli matn qaytaradi.',
- '__str__ должен вернуть str, а не напечатать его. Вывод списка объектов использует другое представление; пока печатайте элементы по одному.',
- '__str__ satrni chop etmasdan qaytarsin. Obyektlar ro‘yxati boshqa ko‘rinishdan foydalanadi; hozir elementlarni bittadan chiqaring.',
+ '__str__ (текст объекта) — что покажет print(b) вместо <__main__.Book object ...>.',
+ '__str__ (obyekt matni) — print(b) <__main__.Book object ...> o‘rniga nima ko‘rsatishi.',
+ 'print(b) и f"Read: {b}" сами вызывают __str__ и берут его строку. Запомните: в __str__ пишем return строки, а не print.',
+ 'print(b) va f"Read: {b}" o‘zlari __str__ ni chaqirib, uning satrini oladi. Eslab qoling: __str__ da print emas, satrni return qilamiz.',
  '''class Book:
     def __init__(self, title, author):
         self.title = title
@@ -184,10 +184,10 @@ b = Book("Small Book", "Sam")
 print(b)
 print(f"Read: {b}")''','«Small Book», Sam\nRead: «Small Book», Sam\n',L43)
 entry('composition-list','self.songs = [] · add(song)',
- 'Композиция: один объект может хранить список других объектов: «имеет», а не «является».',
- 'Kompozitsiya: bir obyekt boshqa obyektlar ro‘yxatini saqlashi mumkin: «ega», «o‘zi hisoblanadi» emas.',
- 'Список хранит ссылки на Song. Для подсчёта читаем song.seconds. Пустой плейлист возвращает 0.',
- 'Ro‘yxat Songga havolalar saqlaydi. Hisoblashda song.seconds o‘qiladi. Bo‘sh pleylist 0 qaytaradi.',
+ 'Композиция («имеет»): объект хранит внутри себя другие объекты. Плейлист имеет песни.',
+ 'Kompozitsiya («ega»): obyekt o‘z ichida boshqa obyektlarni saqlaydi. Pleylist qo‘shiqlarga ega.',
+ 'p.add(Song(60)) кладёт песню в список self.songs. total_seconds проходит по списку и складывает song.seconds: 60 + 90 = 150. Запомните: пустой плейлист даёт 0.',
+ 'p.add(Song(60)) qo‘shiqni self.songs ro‘yxatiga qo‘yadi. total_seconds ro‘yxatni aylanib song.seconds ni qo‘shadi: 60 + 90 = 150. Eslab qoling: bo‘sh pleylist 0 beradi.',
  '''class Song:
     def __init__(self, seconds):
         self.seconds = seconds
@@ -211,10 +211,10 @@ p.add(Song(60))
 p.add(Song(90))
 print(p.total_seconds())''','150\n',L43)
 entry('composition-pair','(product, quantity)',
- 'Пара хранит товар и количество. Цикл распаковывает её в две переменные.',
- 'Juft mahsulot va miqdorni saqlaydi. Sikl uni ikki o‘zgaruvchiga ajratadi.',
- 'Это обычный кортеж, не дополнительный класс. price × quantity — стоимость товаров строки; доставку добавляем отдельно.',
- 'Bu oddiy kortej, qo‘shimcha klass emas. price × quantity qator mahsulotlar qiymati, yetkazish alohida qo‘shiladi.',
+ 'Пара (product, quantity) — товар и сколько штук. Цикл for product, quantity in items сразу разбирает пару на две переменные.',
+ '(product, quantity) jufti — mahsulot va necha dona. for product, quantity in items sikli juftni darhol ikki o‘zgaruvchiga ajratadi.',
+ 'Считаем: 100 × 2 = 200, 50 × 3 = 150, всего 350. Это обычный кортеж, отдельный класс для пары не нужен. Запомните: цена × количество — стоимость одной строки корзины.',
+ 'Hisoblaymiz: 100 × 2 = 200, 50 × 3 = 150, jami 350. Bu oddiy kortej, juft uchun alohida klass kerak emas. Eslab qoling: narx × miqdor — savatning bitta qatori qiymati.',
  '''class Product:
     def __init__(self, price):
         self.price = price
@@ -225,10 +225,10 @@ for product, quantity in items:
     total += product.price * quantity
 print(total)''','350\n',L43)
 entry('rules-price','set_price(price)',
- 'Инкапсуляция: объединяем проверку и изменение цены в методе. Отказ сохраняет старую цену.',
- 'Inkapsulyatsiya: tekshiruv va narxni o‘zgartirishni metodda birlashtiramiz. Rad etilsa oldingi narx qoladi.',
- 'Входные цены здесь — целые числа. Проверка положительности не проверяет все типы. Прямая запись p.price обойдёт этот метод: используем согласованный интерфейс.',
- 'Kirish narxlari bu yerda butun son. Musbatlik tekshiruvi barcha turlarni tekshirmaydi. p.pricega bevosita yozish metodni chetlab o‘tadi: kelishilgan interfeysni ishlatamiz.',
+ 'set_price (метод с проверкой) сначала проверяет цену и только потом записывает её в объект.',
+ 'set_price (tekshiruvli metod) avval narxni tekshiradi, keyin uni obyektga yozadi.',
+ 'set_price(0) не проходит проверку и вызывает ValueError, а цена остаётся 10000. __init__ тоже вызывает set_price, поэтому плохую цену нельзя задать и при создании. Запомните: меняем цену только через set_price, а не через p.price = ...',
+ 'set_price(0) tekshiruvdan o‘tmaydi va ValueError chiqaradi, narx esa 10000 bo‘lib qoladi. __init__ ham set_price ni chaqiradi, shuning uchun yomon narxni yaratishda ham berib bo‘lmaydi. Eslab qoling: narx faqat set_price orqali o‘zgartiriladi, p.price = ... orqali emas.',
  '''class Product:
     def __init__(self, price):
         self.set_price(price)
@@ -244,33 +244,11 @@ try:
 except ValueError:
     print("ValueError")
 print(p.price)''','ValueError\n10000\n',L43)
-entry('rules-property','@property · @price.setter',
- 'Дополнительное знакомство: чтение и запись атрибута могут вызывать методы.',
- 'Qo‘shimcha tanishuv: atributni o‘qish va yozish metod chaqirishi mumkin.',
- 'Внутри setter пишите self._price, иначе self.price снова вызовет setter. Подчёркивание — соглашение. В нашем магазине используется обычный set_price, property не требуется.',
- 'Setter ichida self._price yozing, aks holda self.price setterni yana chaqiradi. Pastki chiziq — kelishuv. Do‘konimiz oddiy set_price ishlatadi, property shart emas.',
- '''class Product:
-    def __init__(self, price):
-        self.price = price
-
-    @property
-    def price(self):
-        return self._price
-
-    @price.setter
-    def price(self, value):
-        if value <= 0:
-            raise ValueError("Price must be positive")
-        self._price = value
-
-p = Product(10000)
-p.price = 12000
-print(p.price)''','12000\n',L43)
 entry('inheritance-parent','class Dog(Animal)',
- 'Наследование: наследник использует общие поля и методы родителя: связь «является разновидностью».',
- 'Vorislik: voris ota klassning umumiy maydon va metodlaridan foydalanadi: «bir turi» aloqasi.',
- 'Если Dog не определяет __init__, в этом примере используется Animal.__init__. Данные сохраняются в одном объекте Dog, отдельное животное не создаётся.',
- 'Dog __init__ yozmasa, bu misolda Animal.__init__ ishlaydi. Ma’lumot bitta Dogda saqlanadi, alohida hayvon yaratilmaydi.',
+ 'Наследование (class Dog(Animal)): Dog получает всё, что есть в Animal. Собака является животным.',
+ 'Vorislik (class Dog(Animal)): Dog Animal dagi hamma narsani oladi. It — hayvon.',
+ 'В Dog только pass, но rex.sleep() работает: Python не нашёл sleep в Dog и взял его из Animal. isinstance(rex, Animal) даёт True. Запомните: общее пишем в родителе один раз.',
+ 'Dog da faqat pass, lekin rex.sleep() ishlaydi: Python sleep ni Dog da topmadi va Animal dan oldi. isinstance(rex, Animal) True beradi. Eslab qoling: umumiy narsa otada bir marta yoziladi.',
  '''class Animal:
     def __init__(self, name):
         self.name = name
@@ -286,10 +264,10 @@ rex = Dog("Rex")
 print(rex.sleep())
 print(isinstance(rex, Animal))''','Rex sleeps\nTrue\n',L44)
 entry('inheritance-super','super().__init__(...)',
- 'Наследник дополняет инициализацию родителя своими атрибутами.',
- 'Voris ota sozlashini o‘z atributlari bilan to‘ldiradi.',
- 'В нашей простой цепочке super вызывает подходящий метод родителя для того же объекта. self дополнительно в скобках не передаётся.',
- 'Sodda zanjirimizda super o‘sha obyekt uchun mos ota metodini chaqiradi. Qavsga yana self uzatilmaydi.',
+ 'super().__init__(name) (вызвать __init__ родителя) — родитель записывает name, наследник добавляет своё.',
+ 'super().__init__(name) (otaning __init__ ini chaqirish) — ota name ni yozadi, voris o‘zinikini qo‘shadi.',
+ 'Dog("Rex", "shepherd"): сначала Animal записывает self.name, потом Dog записывает self.breed. Всё хранится в одном объекте. Запомните: self в super().__init__(...) не передаём.',
+ 'Dog("Rex", "shepherd"): avval Animal self.name ni yozadi, keyin Dog self.breed ni yozadi. Hammasi bitta obyektda saqlanadi. Eslab qoling: super().__init__(...) ga self berilmaydi.',
  '''class Animal:
     def __init__(self, name):
         self.name = name
@@ -303,10 +281,10 @@ class Dog(Animal):
 rex = Dog("Rex", "shepherd")
 print(rex.name, rex.breed)''','Rex shepherd\n',L44)
 entry('inheritance-override','override · super().info()',
- 'Переопределение заменяет метод или дополняет его вызовом super().',
- 'Qayta yozish metodni almashtiradi yoki super() bilan to‘ldiradi.',
- 'Верните результат родителя плюс своё дополнение. Переопределение в Dog не меняет метод самого Animal.',
- 'Ota natijasiga o‘z qo‘shimchangizni qo‘shib qaytaring. Dogdagi qayta yozish Animalning o‘z metodini o‘zgartirmaydi.',
+ 'Переопределение (свой метод с тем же именем) заменяет метод родителя. super().info() позволяет взять ответ родителя и дополнить его.',
+ 'Qayta yozish (xuddi shu nomli o‘z metodi) ota metodini almashtiradi. super().info() ota javobini olib, uni to‘ldirish imkonini beradi.',
+ 'Dog().info() берёт "Animal" у родителя и добавляет ": dog". Animal().info() по-прежнему даёт "Animal". Запомните: изменение в наследнике не трогает родителя.',
+ 'Dog().info() otadan "Animal" ni olib, ": dog" qo‘shadi. Animal().info() avvalgidek "Animal" beradi. Eslab qoling: vorisdagi o‘zgarish otaga tegmaydi.',
  '''class Animal:
     def info(self):
         return "Animal"
@@ -319,10 +297,10 @@ class Dog(Animal):
 print(Animal().info())
 print(Dog().info())''','Animal\nAnimal: dog\n',L44)
 entry('inheritance-polymorphism','item.delivery_cost()',
- 'Полиморфизм: одинаковый вызов выбирает разное поведение у разных объектов.',
- 'Polimorfizm: bir xil chaqiruv turli obyektlarda turli xatti-harakatni tanlaydi.',
- 'Цикл не проверяет каждый тип через if. Физическая доставка 5000, цифровая 0 — правило нашего учебного проекта, не универсальный тариф.',
- 'Sikl har turni if bilan tekshirmaydi. Jismoniy yetkazish 5000, raqamli 0 — o‘quv loyihamiz qoidasi, umumiy tarif emas.',
+ 'Полиморфизм (один вызов — разный результат): разные объекты отвечают на delivery_cost() по-своему.',
+ 'Polimorfizm (bitta chaqiruv — har xil natija): har xil obyektlar delivery_cost() ga o‘zicha javob beradi.',
+ 'Цикл просто вызывает product.delivery_cost(): обычный товар даёт 5000, цифровой берёт метод родителя и даёт 0. Запомните: if для каждого типа не нужен — каждый класс знает свою цену доставки.',
+ 'Sikl shunchaki product.delivery_cost() ni chaqiradi: oddiy mahsulot 5000 beradi, raqamlisi ota metodini olib 0 beradi. Eslab qoling: har bir tur uchun if kerak emas — har bir klass o‘z yetkazish narxini biladi.',
  '''class Product:
     def delivery_cost(self):
         return 0
@@ -339,10 +317,10 @@ class DigitalProduct(Product):
 for product in [PhysicalProduct(), DigitalProduct()]:
     print(product.delivery_cost())''','5000\n0\n',L44)
 entry('shop-total','Cart.total()',
- 'Корзина складывает стоимость каждой строки и доставку за строку.',
- 'Savat har qator qiymati va qator yetkazishini qo‘shadi.',
- 'В примере Product — сокращённый товар с параметром доставки для показа формулы; полные два наследника разобраны в уроке45. Вызов total не меняет список.',
- 'Misoldagi Product formulani ko‘rsatish uchun yetkazish parametrli qisqa mahsulot. To‘liq ikki voris 45-darsda bor. total ro‘yxatni o‘zgartirmaydi.',
+ 'Cart.total() (сумма корзины) складывает по каждой строке: цена × количество + доставка.',
+ 'Cart.total() (savat summasi) har bir qator bo‘yicha qo‘shadi: narx × miqdor + yetkazish.',
+ 'Строка 1: 10000 × 2 + 5000 = 25000. Строка 2: 30000 × 1 + 0 = 30000. Всего 55000. Пустая корзина даёт 0. Запомните: total только считает, список товаров не меняет.',
+ '1-qator: 10000 × 2 + 5000 = 25000. 2-qator: 30000 × 1 + 0 = 30000. Jami 55000. Bo‘sh savat 0 beradi. Eslab qoling: total faqat hisoblaydi, mahsulotlar ro‘yxatini o‘zgartirmaydi.',
  '''class Product:
     def __init__(self, price, delivery):
         self.price = price
@@ -374,10 +352,10 @@ cart.add(Product(30000, 0))
 print(cart.total())
 print(Cart().total())''','55000\n0\n',L45)
 entry('errors-attribute','AttributeError',
- 'Обращение к отсутствующему атрибуту вызывает AttributeError.',
- 'Mavjud bo‘lmagan atributga murojaat AttributeError beradi.',
- 'Проверьте написание, self при сохранении и вызов super().__init__ в наследнике. Не каждый объект имеет все возможные атрибуты.',
- 'Imlo, saqlashdagi self va vorisdagi super().__init__ni tekshiring. Har obyektda barcha atribut bo‘lavermaydi.',
+ 'AttributeError (нет такого атрибута) — просим у объекта то, чего в нём нет.',
+ 'AttributeError (bunday atribut yo‘q) — obyektdan unda yo‘q narsani so‘raymiz.',
+ 'У s есть только name, а мы читаем s.age. Что проверить: опечатку в имени, есть ли self. при записи в __init__, вызван ли super().__init__ в наследнике.',
+ 's da faqat name bor, biz esa s.age ni o‘qiyapmiz. Nimani tekshirish kerak: nomdagi xatoni, __init__ da yozishda self. bormi, vorisda super().__init__ chaqirilganmi.',
  '''class Student:
     def __init__(self, name):
         self.name = name
@@ -388,10 +366,10 @@ try:
 except AttributeError:
     print("AttributeError")''','AttributeError\n',L41)
 entry('errors-self','TypeError · self',
- 'В определении обычного метода нужен параметр для автоматически переданного объекта.',
- 'Oddiy metod ta’rifida avtomatik uzatilgan obyekt uchun parametr kerak.',
- 'Вызов .area() передаёт объект. def area() без self не принимает этот аргумент. Исправьте на def area(self), а не на передачу self вручную при вызове.',
- '.area() chaqiruvi obyekt uzatadi. selfsiz def area() uni olmaydi. Chaqiruvda selfni qo‘lda uzatish emas, def area(self) deb tuzatish kerak.',
+ 'TypeError из-за self: метод написан без self, а Python всё равно передаёт ему объект.',
+ 'self tufayli TypeError: metod self siz yozilgan, Python esa baribir unga obyektni beradi.',
+ 'Rectangle().area() передаёт объект, но def area() не принимает ни одного параметра — ошибка. Запомните: исправляем на def area(self), а при вызове self не пишем.',
+ 'Rectangle().area() obyektni beradi, lekin def area() birorta ham parametr qabul qilmaydi — xato. Eslab qoling: def area(self) deb tuzatamiz, chaqirishda esa self yozmaymiz.',
  '''class Rectangle:
     def area():
         return 12
@@ -401,10 +379,10 @@ try:
 except TypeError:
     print("TypeError")''','TypeError\n',L42)
 entry('errors-shared','grades = []',
- 'Изменяемый список в теле класса может случайно стать общим для всех экземпляров.',
- 'Klass tanasidagi o‘zgaruvchan ro‘yxat tasodifan barcha nusxalar uchun umumiy bo‘lishi mumkin.',
- 'Этот пример намеренно ошибочен для личных оценок. append меняет найденный общий список. Исправление показано в разделе атрибутов: self.grades = [] внутри __init__.',
- 'Bu misol shaxsiy baholar uchun ataylab noto‘g‘ri. append topilgan umumiy ro‘yxatni o‘zgartiradi. Tuzatish atributlar bo‘limida: __init__ ichida self.grades = [].',
+ 'Ошибка: список grades = [] в теле класса — один общий список для всех студентов.',
+ 'Xato: klass tanasidagi grades = [] — barcha talabalar uchun bitta umumiy ro‘yxat.',
+ 'Добавили 5 студенту a, а print(b.grades) тоже показывает [5]. Запомните: личный список пишем в __init__ как self.grades = [].',
+ 'a talabaga 5 qo‘shdik, print(b.grades) ham [5] ko‘rsatadi. Eslab qoling: shaxsiy ro‘yxat __init__ da self.grades = [] deb yoziladi.',
  '''class Student:
     grades = []
 

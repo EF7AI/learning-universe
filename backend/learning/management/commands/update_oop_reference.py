@@ -13,6 +13,8 @@ class Command(BaseCommand):
             ('ru','ООП · Справочник','Короткие объяснения, код и проверенный вывод по пяти урокам ООП. Выберите тему или найдите нужное понятие.'),
             ('uz','OOP · Qo‘llanma','Beshta OOP darsi bo‘yicha qisqa izoh, kod va tekshirilgan natija. Mavzuni tanlang yoki kerakli tushunchani qidiring.')]:
             ContentTranslation.objects.update_or_create(content=item,language=lang,defaults={'title':title,'summary':summary})
+        # entries removed from the reference (e.g. @property) are deleted, kept ones keep their ids
+        item.blocks.exclude(key__in=[d['key'] for d in ENTRIES]).delete()
         for position,data in enumerate(ENTRIES,1):
             b,_=LessonBlock.objects.get_or_create(content=item,key=data['key'],defaults={'position':position,'kind':'theory'})
             # Position is stable; updates preserve block identities.

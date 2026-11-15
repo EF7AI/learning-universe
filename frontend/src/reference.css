@@ -44,3 +44,6 @@
 /* Override the older OOP code/output grid within the new reading layout. */
 .reference-shell[data-subject] .ref-detail .ref-reading-code .code-example{display:block}
 .reference-shell[data-subject] .ref-detail .ref-reading-code .oop-output{border-left:0;border-top:1px solid #ffffff25}
+
+/* Keyboard focus on an entry header stays inside it and does not cover the opened code. */
+.ref-summary:focus-visible{outline:2px solid var(--ring);outline-offset:-4px;border-radius:14px}

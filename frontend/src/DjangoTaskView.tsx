@@ -39,7 +39,7 @@ export function DjangoTaskView({slug, language, accessStatus, onBack, onLogin}:{
  return <section className="lesson-shell django-lesson django-tasks">
   {back}
   <div className="dj-lesson-heading">
-   <p className="dj-eyebrow">DJANGO / {ru?'ПРАКТИКА':'AMALIYOT'}</p>
+   
    <h1>{data.title}</h1><p>{data.summary}</p>
    {lesson&&<div className="dj-task-links">
     <a className="text-button" href={`#/django/lessons/${lesson.slug}`}>{ru?'Открыть урок':'Darsni ochish'}</a>

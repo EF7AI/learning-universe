@@ -10,7 +10,8 @@ from .oop_content import validate_config
 
 class ReferenceExampleTests(SimpleTestCase):
     def test_every_example_runs_and_matches_its_published_output(self):
-        self.assertEqual(len(ENTRIES),24)
+        self.assertEqual(len(ENTRIES),23)
+        self.assertNotIn('@', ''.join(e['code'] for e in ENTRIES))  # no decorators in the course
         self.assertEqual(len({e['key'].split('-')[0] for e in ENTRIES}),8)
         for entry in ENTRIES:
             with self.subTest(key=entry['key']):
@@ -43,7 +44,7 @@ class ReferenceAccessTests(TestCase):
         for lang in ('ru','uz'):
             r=self.client.get(url+'?lang='+lang);self.assertEqual(r.status_code,200)
             data=r.json();payloads.append(data)
-            self.assertEqual(len(data['blocks']),24)
+            self.assertEqual(len(data['blocks']),23)
             self.assertEqual(len(data['related']),5)
             self.assertTrue(all(b['config']['lesson_slug'] in {l['slug'] for l in data['related']} for b in data['blocks']))
             self.assertNotIn('correct_answer',r.content.decode())

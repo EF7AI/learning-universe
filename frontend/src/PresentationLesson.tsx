@@ -50,7 +50,7 @@ export function PresentationLesson({slug,language,accessStatus,onBack,onLogin}:{
  const lesson=data.lesson;
  return <section ref={shell} className={`presentation-shell ${notes?'is-notes':'is-slides'}`} onKeyDown={e=>{if(showPractice||notes||e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement||e.target instanceof HTMLTextAreaElement||e.target instanceof HTMLButtonElement||e.target instanceof HTMLAnchorElement)return;if(e.key==='ArrowRight'){e.preventDefault();move(index+1)}if(e.key==='ArrowLeft'){e.preventDefault();move(index-1)}}}>
  <div className="presentation-toolbar">{back}<div className="presentation-actions"><button aria-pressed={!notes} onClick={()=>setNotes(false)}><Monitor size={16}/>{t.slides}</button><button aria-pressed={notes} onClick={()=>setNotes(true)}><BookOpen size={16}/>{t.notes}</button>{document.fullscreenEnabled&&<button aria-label={fullscreen?t.exit:t.fullscreen} title={fullscreen?t.exit:t.fullscreen} onClick={toggleFullscreen}>{fullscreen?<Minimize size={17}/>:<Maximize size={17}/>}</button>}</div></div>
- <div className="presentation-title"><p>{lesson.subject==='bulma'?'BULMA':lesson.subject==='django'?'DJANGO':t.review}</p><h1>{displayTitle(lesson.subject,lesson.title)}</h1><p>{lesson.summary}</p></div>
+ <div className="presentation-title"><h1>{displayTitle(lesson.subject,lesson.title)}</h1><p>{lesson.summary}</p></div>
  {practiceSlug&&!preview&&<nav className="presentation-actions html-lesson-tabs" aria-label={common.content}>
   <button aria-pressed={!showPractice} onClick={()=>setShowPractice(false)}>{common.theory}</button>
   <button aria-pressed={showPractice} onClick={openPractice}>{common.practice}</button>
