@@ -46,3 +46,16 @@
 .djv-ok{color:#7ee2b8}
 .djv-bad{color:#ff8a80}
 .djv-tree button.djv-extra{color:#ff8a80}
+.djv-project-box{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--ring);border-radius:12px;font-size:13px}
+.djv-project-box span{opacity:.8}
+.djv-apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.djv-apps button{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border:1px dashed #ffffff50;border-radius:10px;background:transparent;color:inherit;font:13px 'JetBrains Mono',monospace}
+.djv-apps button[aria-pressed=true]{border-style:solid;border-color:var(--ring);background:color-mix(in srgb,var(--ring) 14%,transparent)}
+.djv-tree .djv-new{color:#7ee2b8}
+.djv-row{display:flex;align-items:center;gap:8px;padding:6px 12px;font:13px 'JetBrains Mono',monospace}
+.djv-line{padding:2px 6px;border-radius:6px;opacity:.7}
+.djv-line.is-match{opacity:1;background:color-mix(in srgb,#7ee2b8 22%,transparent);color:#7ee2b8}
+.djv-h1{font-size:22px;margin:0 0 6px}
+.djv-404{color:#c62828}
+@media(max-width:800px){.djv-apps{grid-template-columns:1fr 1fr}}
+.dj-practice-part{margin:32px 0 4px;font-size:20px;color:var(--highlight)}

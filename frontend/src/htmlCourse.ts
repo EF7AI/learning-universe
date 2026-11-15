@@ -18,10 +18,11 @@ export const htmlPracticeByLesson: Readonly<Record<string, string>> = {
  'bulma-layout': 'bulma-practice-01',
  'bulma-components': 'bulma-practice-02',
  'django-01-request': 'django-practice-01',
+ 'django-02-project-app': 'django-practice-02',
 };
 
 /** Django lessons already rewritten in the HTML/CSS notes format. */
-export const djangoNotesLessons: ReadonlySet<string> = new Set(['django-01-request']);
+export const djangoNotesLessons: ReadonlySet<string> = new Set(['django-01-request','django-02-project-app']);
 
 export function restoreHtmlBookmark(parts: string[]) {
  if (parts[0] !== 'html') return parts[2] || null;

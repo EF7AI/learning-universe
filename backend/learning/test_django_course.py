@@ -158,3 +158,28 @@ class AccessTests(TestCase):
         access.status = "revoked"
         access.save(update_fields=["status"])
         self.assertEqual(self.client.get(solution_path).status_code, 403)
+
+
+class Lesson02RewriteTests(TestCase):
+    """Django 02 (2026-11-15, UZ it1-02): notes screens, practice + workshop, homework with teacher files."""
+    def test_lesson02_installs_idempotently(self):
+        from .content.django import lesson02_v2 as L
+        from .models import TeacherTaskSolution
+        call_command('seed_subjects', stdout=StringIO())
+        call_command('seed_django_lessons', publish=True, stdout=StringIO())
+        call_command('seed_django_tasks', stdout=StringIO())
+        for _ in range(2):
+            call_command('update_django_lesson02', stdout=StringIO())
+        lesson = Content.objects.get(slug=L.SLUG)
+        self.assertEqual(lesson.blocks.count(), len(L.BLOCKS))
+        self.assertEqual(lesson.translations.get(language='ru').title, L.INFO['ru']['title'])
+        practice = Content.objects.get(slug=L.PRACTICE_SLUG)
+        keys = list(practice.blocks.values_list('key', flat=True))
+        self.assertEqual(sum(k.endswith('-instructions') for k in keys), 6)
+        self.assertIn('work-01-instructions', keys)
+        self.assertIn('task-01-solution-5', keys)
+        self.assertEqual([r.slug for r in practice.related.all()], [L.SLUG])
+        solution = TeacherTaskSolution.objects.get(content__slug=L.HOMEWORK_SLUG, task_key='task-01')
+        self.assertEqual([f['name'] for f in solution.files][:2], ['menu/views.py', 'config/urls.py'])
+        visuals = {b['config'].get('visual') for b in L.BLOCKS} - {None}
+        self.assertEqual(visuals, {'mvt-flow', 'project-apps', 'startapp-files', 'templates-where', 'first-page', 'url-match'})

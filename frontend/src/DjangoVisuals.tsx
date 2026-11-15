@@ -1,10 +1,10 @@
 import {useState,type ReactElement} from 'react';
-import {ArrowRight,RotateCcw,Globe,Cpu,FileCode2,ChefHat,Warehouse,UtensilsCrossed,User,Folder,FileText} from 'lucide-react';
+import {ArrowRight,RotateCcw,Globe,Cpu,FileCode2,ChefHat,Warehouse,UtensilsCrossed,User,Folder,FileText,Route,Database,LayoutTemplate} from 'lucide-react';
 import type {Language} from './worlds';
 import {HtmlLessonText} from './HtmlLessonText';
 import './djangoVisuals.css';
 
-export type DjangoVisualKind='static-dynamic'|'request'|'mtv-cafe'|'venv'|'files'|'it-worked'|'run-ways';
+export type DjangoVisualKind='static-dynamic'|'request'|'mtv-cafe'|'venv'|'files'|'it-worked'|'run-ways'|'mvt-flow'|'project-apps'|'startapp-files'|'templates-where'|'first-page'|'url-match';
 type Props={language:Language};
 
 /** Step-by-step scheme with «Следующий шаг» and «Сначала». */
@@ -127,6 +127,97 @@ function ItWorked({language}:Props){
  </div>;
 }
 
+/* ===== Lesson 02 (2026-11-15) ===== */
+
+function MvtFlow({language}:Props){
+ const ru=language==='ru';
+ return <Steps language={language} items={ru?[
+  {icon:<Globe/>,title:'Браузер',text:'Пользователь открывает адрес `127.0.0.1:8000/` — браузер отправляет **запрос**.'},
+  {icon:<Route/>,title:'urls.py',text:'Django ищет адрес в списке `urlpatterns` и находит строку `path(\'\', home)`: значит, вызвать функцию `home`.'},
+  {icon:<Cpu/>,title:'View',text:'Функция `home` в `blog/views.py` решает, что показать. Если нужны данные — просит их у Model.'},
+  {icon:<Database/>,title:'Model',text:'**Model** берёт данные из базы (посты, товары). Сегодня этот шаг пропускаем — подключим в уроке 03.'},
+  {icon:<LayoutTemplate/>,title:'Template',text:'`render` берёт шаблон `home.html` и собирает из него готовый HTML.'},
+  {icon:<Globe/>,title:'Страница',text:'Браузер получает HTML и показывает страницу. Путь: URL → View → Model → Template → браузер.'},
+ ]:[
+  {icon:<Globe/>,title:'Brauzer',text:'Foydalanuvchi `127.0.0.1:8000/` manzilini ochadi — brauzer **so‘rov** yuboradi.'},
+  {icon:<Route/>,title:'urls.py',text:'Django manzilni `urlpatterns` ro‘yxatidan qidiradi va `path(\'\', home)` qatorini topadi: demak, `home` funksiyasini chaqirish kerak.'},
+  {icon:<Cpu/>,title:'View',text:'`blog/views.py` dagi `home` funksiyasi nimani ko‘rsatishni hal qiladi. Maʼlumot kerak bo‘lsa — Model dan so‘raydi.'},
+  {icon:<Database/>,title:'Model',text:'**Model** bazadan maʼlumot oladi (postlar, mahsulotlar). Bugun bu qadamni o‘tkazib yuboramiz — 03-darsda ulaymiz.'},
+  {icon:<LayoutTemplate/>,title:'Template',text:'`render` `home.html` shablonini olib, undan tayyor HTML yig‘adi.'},
+  {icon:<Globe/>,title:'Sahifa',text:'Brauzer HTML ni oladi va sahifani ko‘rsatadi. Yo‘l: URL → View → Model → Template → brauzer.'},
+ ]}/>;
+}
+
+function ProjectApps({language}:Props){
+ const ru=language==='ru',[active,setActive]=useState(1);
+ const apps:[string,string,string,string][]=[
+  ['users','/login/','Вход, регистрация, профиль пользователя.','Kirish, ro‘yxatdan o‘tish, foydalanuvchi profili.'],
+  ['blog','/blog/','Статьи и комментарии. Его мы создаём сегодня.','Maqolalar va izohlar. Uni bugun yaratamiz.'],
+  ['shop','/shop/','Товары, категории, поиск.','Mahsulotlar, kategoriyalar, qidiruv.'],
+  ['orders','/orders/','Корзина и заказы покупателей.','Xaridorlarning savati va buyurtmalari.'],
+ ];
+ return <div className="slide-lab djv">
+  <div className="djv-project-box"><Folder size={18}/><strong>config</strong><span>{ru?'проект: settings.py + urls.py — общие для всего сайта':'loyiha: settings.py + urls.py — butun sayt uchun umumiy'}</span></div>
+  <div className="djv-apps">{apps.map(([name],i)=><button key={name} aria-pressed={active===i} onClick={()=>setActive(i)}><Folder size={15}/>{name}</button>)}</div>
+  <p className="djv-caption"><HtmlLessonText text={`**${apps[active][0]}** (${ru?'приложение':'ilova'}) · ${ru?'адрес':'manzil'} \`${apps[active][1]}\` — ${apps[active][ru?2:3]}`}/></p>
+ </div>;
+}
+
+function StartappFiles({language}:Props){
+ const ru=language==='ru',[active,setActive]=useState(3);
+ const files:[string,number,string,string,boolean][]=[
+  ['learning_blog/',0,'Папка проекта.','Loyiha papkasi.',false],
+  ['blog/',1,'**Новая папка** — приложение `blog`. Её создала команда `startapp blog`.','**Yangi papka** — `blog` ilovasi. Uni `startapp blog` buyrug‘i yaratdi.',true],
+  ['migrations/',2,'Изменения базы данных. Понадобится в уроке 03.','Maʼlumotlar bazasi o‘zgarishlari. 03-darsda kerak bo‘ladi.',true],
+  ['views.py',2,'**Сегодня работаем здесь:** функции, которые отвечают браузеру.','**Bugun shu yerda ishlaymiz:** brauzerga javob beradigan funksiyalar.',true],
+  ['models.py',2,'Модели — описание данных для базы. Урок 03.','Modellar — baza uchun maʼlumotlar tavsifi. 03-dars.',true],
+  ['admin.py',2,'Подключение моделей к админке. Урок 03.','Modellarni admin panelga ulash. 03-dars.',true],
+  ['apps.py, tests.py, __init__.py',2,'Служебные файлы. Пока не трогаем.','Xizmat fayllari. Hozircha tegmaymiz.',true],
+  ['config/',1,'Проект: `settings.py` и `urls.py`. Сюда подключим приложение.','Loyiha: `settings.py` va `urls.py`. Ilovani shu yerga ulaymiz.',false],
+  ['templates/',1,'Эту папку создаём **сами** рядом с `manage.py`: здесь будут все HTML-шаблоны.','Bu papkani `manage.py` yonida **o‘zimiz** yaratamiz: barcha HTML shablonlar shu yerda bo‘ladi.',true],
+  ['manage.py',1,'Пульт управления: `startapp`, `runserver` и другие команды.','Boshqaruv pulti: `startapp`, `runserver` va boshqa buyruqlar.',false],
+ ];
+ return <div className="slide-lab djv djv-files">
+  <div className="djv-tree">{files.map(([name,depth,,,isNew],i)=><button key={i} style={{paddingLeft:12+depth*20}} aria-pressed={active===i} className={isNew?'djv-new':undefined} onClick={()=>setActive(i)}>{name.endsWith('/')?<Folder size={15}/>:<FileText size={15}/>}{name}</button>)}</div>
+  <p className="djv-caption"><HtmlLessonText text={files[active][ru?2:3]}/></p>
+ </div>;
+}
+
+function TemplatesWhere({language}:Props){
+ const ru=language==='ru',[root,setRoot]=useState(true);
+ const tree:[string,number,boolean][]=root?[
+  ['learning_blog/',0,false],['blog/',1,false],['views.py',2,false],['config/',1,false],['settings.py',2,false],['templates/',1,true],['home.html',2,true],['about.html',2,true],['manage.py',1,false],
+ ]:[
+  ['learning_blog/',0,false],['blog/',1,false],['templates/',2,true],['home.html',3,true],['views.py',2,false],['shop/',1,false],['templates/',2,true],['products.html',3,true],['config/',1,false],['manage.py',1,false],
+ ];
+ return <div className="slide-lab djv djv-files">
+  <div className="lab-controls"><button aria-pressed={root} onClick={()=>setRoot(true)}>{ru?'Наш способ: одна папка templates':'Bizning usul: bitta templates papkasi'}</button><button aria-pressed={!root} onClick={()=>setRoot(false)}>{ru?'Второй способ: в каждом приложении':'Ikkinchi usul: har bir ilovada'}</button></div>
+  <div className="djv-tree">{tree.map(([name,depth,hl],i)=><div key={i} className={`djv-row${hl?' djv-new':''}`} style={{paddingLeft:12+depth*20}}>{name.endsWith('/')?<Folder size={15}/>:<FileText size={15}/>}{name}</div>)}</div>
+  <div className="djv-terminal"><span className="djv-prompt">config/settings.py</span><br/>'DIRS': {root?"[BASE_DIR / 'templates']":'[]'},<br/>'APP_DIRS': True,</div>
+  <p className="djv-caption"><HtmlLessonText text={root?(ru?'Все шаблоны в одной папке рядом с `manage.py`. Django не знает про неё сам — поэтому пишем путь в `DIRS`.':'Barcha shablonlar `manage.py` yonidagi bitta papkada. Django u haqida o‘zi bilmaydi — shuning uchun yo‘lni `DIRS` ga yozamiz.'):(ru?'Папка `templates` внутри каждого приложения. `DIRS` не нужен: `APP_DIRS: True` и так ищет там. Но шаблоны разбросаны по разным папкам — поэтому в курсе берём первый способ.':'Har bir ilova ichida `templates` papkasi. `DIRS` kerak emas: `APP_DIRS: True` u yerdan o‘zi qidiradi. Lekin shablonlar turli papkalarga sochilgan — shuning uchun kursda birinchi usulni olamiz.')}/></p>
+ </div>;
+}
+
+function FirstPage({language}:Props){
+ const ru=language==='ru';
+ return <div className="slide-lab djv">
+  <div className="djv-browser"><div className="djv-bar">http://127.0.0.1:8000/</div><div className="djv-page"><h1 className="djv-h1">Hello, Django!</h1><p>This is my first template.</p></div></div>
+  <p className="djv-caption">{ru?'Это наша страница: Django взял templates/home.html и отправил его браузеру.':'Bu bizning sahifa: Django templates/home.html ni olib, brauzerga yubordi.'}</p>
+ </div>;
+}
+
+function UrlMatch({language}:Props){
+ const ru=language==='ru',[addr,setAddr]=useState('/');
+ const rows:[string,string,string][]=[['admin/','admin.site.urls',''],['','home','home.html'],['about/','about','about.html']];
+ const found=rows.findIndex(([p])=>'/'+p===addr);
+ return <div className="slide-lab djv">
+  <div className="lab-controls"><span className="djv-label">{ru?'Открыть адрес:':'Manzilni ochish:'}</span>{['/','/about/','/admin/','/contacts/'].map(a=><button key={a} aria-pressed={addr===a} onClick={()=>setAddr(a)}>{a}</button>)}</div>
+  <div className="djv-terminal"><span className="djv-prompt">config/urls.py</span>{rows.map(([p,fn],i)=><div key={p} className={`djv-line${found===i?' is-match':''}`}>path('{p}', {fn}),</div>)}</div>
+  <div className="djv-browser"><div className="djv-bar">http://127.0.0.1:8000{addr}</div><div className="djv-page">{found<0?<><b className="djv-404">Page not found (404)</b><p>{ru?'Django проверил все строки — такого адреса нет.':'Django hamma qatorni tekshirdi — bunday manzil yo‘q.'}</p></>:found===0?<p><b>Django administration</b></p>:<><h1 className="djv-h1">{found===1?'Hello, Django!':'About me'}</h1><p>{found===1?'This is my first template.':'I am learning Django.'}</p></>}</div></div>
+  <p className="djv-caption"><HtmlLessonText text={found<0?(ru?`Адреса \`${addr}\` нет в \`urlpatterns\` — ответ **404**.`:`\`${addr}\` manzili \`urlpatterns\` da yo‘q — javob **404**.`):found===0?(ru?'Строка `admin/` открывает готовую админку Django.':'`admin/` qatori Django ning tayyor admin panelini ochadi.'):(ru?`Совпала строка \`path('${rows[found][0]}', ${rows[found][1]})\` → функция \`${rows[found][1]}\` → шаблон \`${rows[found][2]}\`.`:`\`path('${rows[found][0]}', ${rows[found][1]})\` qatori mos keldi → \`${rows[found][1]}\` funksiyasi → \`${rows[found][2]}\` shabloni.`)}/></p>
+ </div>;
+}
+
 export function DjangoVisual({kind,language}:{kind:DjangoVisualKind;language:Language}){
  switch(kind){
   case 'static-dynamic':return <StaticDynamic language={language}/>;
@@ -136,5 +227,11 @@ export function DjangoVisual({kind,language}:{kind:DjangoVisualKind;language:Lan
   case 'files':return <Files language={language}/>;
   case 'it-worked':return <ItWorked language={language}/>;
   case 'run-ways':return <RunWays language={language}/>;
+  case 'mvt-flow':return <MvtFlow language={language}/>;
+  case 'project-apps':return <ProjectApps language={language}/>;
+  case 'startapp-files':return <StartappFiles language={language}/>;
+  case 'templates-where':return <TemplatesWhere language={language}/>;
+  case 'first-page':return <FirstPage language={language}/>;
+  case 'url-match':return <UrlMatch language={language}/>;
  }
 }

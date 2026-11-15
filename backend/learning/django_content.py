@@ -5,7 +5,8 @@ STAGES=('goal','prerequisites','architecture','files','implementation','explanat
 LABS={'request','workspace','routing','relations','mtv','table-keys','migration','ownership','pages'}
 # 2026-11-14: lessons rewritten in the HTML/CSS notes format (owner's style).
 NOTES_SLIDES={'concept','explanation','code','practice','summary'}
-NOTES_VISUALS={'static-dynamic','request','mtv-cafe','venv','files','it-worked','run-ways'}
+NOTES_VISUALS={'static-dynamic','request','mtv-cafe','venv','files','it-worked','run-ways',
+               'mvt-flow','project-apps','startapp-files','templates-where','first-page','url-match'}
 def validate_notes(config):
     def fail():raise ValidationError({'config':'Invalid Django notes screen.'})
     if set(config)-{'slide_type','file','output','alt_code','alt_file','alt_output','visual'}:fail()
