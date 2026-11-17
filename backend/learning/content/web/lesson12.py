@@ -5,11 +5,11 @@ Owner decision: no float, no overflow; add transform next to hover/transition.
 from .common import lesson, screen, lab, check
 
 LESSON = lesson(12, 'css-display', 'Display и состояния: hover, transition, transform', 'Display va holatlar: hover, transition, transform',
- 'Разберём, как блоки встают на странице (block, inline, inline-block, none), и оживим кнопки: наведение, фокус, нажатие, плавность и движение.',
- 'Bloklar sahifada qanday joylashishini (block, inline, inline-block, none) ko‘ramiz va tugmalarni jonlantiramiz: olib borish, fokus, bosish, silliqlik va harakat.',
+ 'Разберём, как блоки встают на странице (block, inline, inline-block, none), и оживим кнопки: наведение, фокус, плавность и движение.',
+ 'Bloklar sahifada qanday joylashishini (block, inline, inline-block, none) ko‘ramiz va tugmalarni jonlantiramiz: olib borish, fokus, silliqlik va harakat.',
  'Размеры, отступы и рамки.', 'O‘lchamlar, oraliqlar va ramkalar.',
- 'Применять display: block/inline/inline-block/none, псевдоклассы :hover, :focus, :active, transition и transform: translate/scale/rotate.',
- 'display: block/inline/inline-block/none, :hover, :focus, :active psevdoklasslari, transition va transform: translate/scale/rotate ni qo‘llash.', [
+ 'Применять display: block/inline/inline-block/none, псевдоклассы :hover, :focus, transition и transform: translate/scale/rotate.',
+ 'display: block/inline/inline-block/none, :hover, :focus psevdoklasslari, transition va transform: translate/scale/rotate ni qo‘llash.', [
  screen('intro', 'concept',
   'Два вида элементов\n'
   '**Блочные** (`div`, `p`, `h1`) занимают всю строку и встают друг под другом. **Строчные** (`span`, `a`, `strong`) стоят в строке рядом с текстом, как слова.\n'
@@ -55,15 +55,6 @@ LESSON = lesson(12, 'css-display', 'Display и состояния: hover, transi
   'Natijadagi maydonni bosing.',
   '<input class="field" placeholder="Your name">',
   '.field { border: 2px solid gray; padding: 8px; }\n.field:focus { border-color: #654296; background-color: lightyellow; outline: none; }'),
- screen('active', 'code',
-  ':active — в момент нажатия\n'
-  '**:active** работает, пока кнопку **держат нажатой**. Обычно кнопку чуть уменьшают или затемняют — кажется, что её «вдавили».\n'
-  'Нажмите и подержите кнопку в результате.',
-  ':active — bosilgan paytda\n'
-  '**:active** tugma **bosib turilganda** ishlaydi. Odatda tugma biroz kichraytiriladi yoki qoraytiriladi — go‘yo uni «bosib kiritishgan».\n'
-  'Natijadagi tugmani bosib turing.',
-  '<button class="btn">Press me</button>',
-  '.btn { background-color: #e07a2e; color: white; border: 0; padding: 12px 24px; }\n.btn:active { background-color: #b85a17; transform: scale(0.95); }'),
  screen('transition', 'comparison',
   'transition — плавно, а не рывком\n'
   '**transition** (переход) задаёт, **за сколько секунд** меняется стиль: `transition: 0.3s`. Пишется у самого элемента, а не в `:hover`.\n'
@@ -97,15 +88,15 @@ LESSON = lesson(12, 'css-display', 'Display и состояния: hover, transi
  screen('workshop', 'explanation',
   'Практика: живое меню\n'
   'Сделайте меню из трёх ссылок с `display: inline-block` и `padding`. При наведении фон меняется плавно (`transition: 0.3s`).\n'
-  'Добавьте кнопку, которая при `:active` уменьшается через `transform: scale(0.95)`, и поле ввода с подсветкой в `:focus`.',
+  'Добавьте кнопку, которая при `:hover` увеличивается через `transform: scale(1.05)`, и поле ввода с подсветкой в `:focus`.',
   'Amaliyot: jonli menyu\n'
   '`display: inline-block` va `padding` bilan uch havolali menyu yarating. Olib borilganda fon silliq o‘zgaradi (`transition: 0.3s`).\n'
-  '`:active` da `transform: scale(0.95)` orqali kichrayadigan tugma va `:focus` da yonadigan kiritish maydonini qo‘shing.'),
+  '`:hover` da `transform: scale(1.05)` orqali kattalashadigan tugma va `:focus` da yonadigan kiritish maydonini qo‘shing.'),
  screen('summary', 'summary',
   'Display и состояния\n'
-  '`display`: `block`, `inline`, `inline-block`, `none`. Состояния: `:hover` (навели), `:focus` (в поле), `:active` (нажали). `transition` — плавность, `transform` — сдвиг, размер, поворот.\n'
+  '`display`: `block`, `inline`, `inline-block`, `none`. Состояния: `:hover` (навели), `:focus` (в поле). `transition` — плавность, `transform` — сдвиг, размер, поворот.\n'
   'Следующая тема — Flexbox: блоки в ряд, по центру и с промежутками.',
   'Display va holatlar\n'
-  '`display`: `block`, `inline`, `inline-block`, `none`. Holatlar: `:hover` (olib borildi), `:focus` (maydonda), `:active` (bosildi). `transition` — silliqlik, `transform` — siljitish, o‘lcham, burish.\n'
+  '`display`: `block`, `inline`, `inline-block`, `none`. Holatlar: `:hover` (olib borildi), `:focus` (maydonda). `transition` — silliqlik, `transform` — siljitish, o‘lcham, burish.\n'
   'Keyingi mavzu — Flexbox: qatordagi, markazdagi va oraliqli bloklar.'),
 ])

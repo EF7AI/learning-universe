@@ -19,7 +19,6 @@ def load_text():
 
 TEXT = load_text()
 TABLE = '<table>\n  <tr><th>Course</th><th>Hours</th></tr>\n  <tr><td>HTML</td><td>12</td></tr>\n  <tr><td>CSS</td><td>20</td></tr>\n</table>'
-BORDERS = 'table { border-collapse: collapse; }\nth, td { border: 1px solid #555; padding: 6px 10px; }'
 EXAMPLES = {
     ('html-document', 'purpose'): ('<h1>Book Club</h1>\n<p>Read with us on Friday.</p>', ''),
     ('html-document', 'nesting'): ('<body>\n  <p>Read a book.</p>\n</body>', ''),
@@ -29,8 +28,8 @@ EXAMPLES = {
         '<pre>project/\n├── index.html\n├── pages/\n│   └── about.html\n└── images/\n    └── course.svg</pre>', '',
     ),
     ('html-paths', 'child'): ('<a href="pages/about.html">About the club</a>', ''),
-    ('html-tables', 'data'): (TABLE, BORDERS),
-    ('html-tables', 'borders'): (TABLE, BORDERS),
+    ('html-tables', 'data'): (TABLE, ''),
+    ('html-tables', 'borders'): (TABLE.replace('<table>', '<table border="3">'), ''),
     ('html-forms', 'journey'): ('<form>\n  <label>Name <input name="name"></label>\n  <button type="submit">Join</button>\n</form>', ''),
     ('html-form-choices', 'upload'): (
         '<form method="post" enctype="multipart/form-data">\n'
@@ -56,10 +55,13 @@ def explain(lesson):
             block['code'], css = EXAMPLES[slug, key]
             if css:
                 block['config']['css'] = css
-        if slug == 'html-tables' and key in ('colspan', 'rowspan'):
-            attribute = 'colspan' if key == 'colspan' else 'rowspan'
-            color = '#ffd4ab' if key == 'colspan' else '#b9e4ff'
-            block['config']['css'] = f"{block['config'].get('css', BORDERS)}\n[{attribute}] {{ background: {color}; font-weight: bold; }}"
+        if slug == 'html-tables':
+            # Owner 2026-11-16: table lines come from the border attribute, no CSS in HTML lessons.
+            block['code'] = block['code'].replace('<table>', '<table border="1">')
+            for name in ('css', 'comparison_css'):
+                block['config'].pop(name, None)
+            if 'comparison_html' in block['config']:
+                block['config']['comparison_html'] = block['config']['comparison_html'].replace('<table>', '<table border="1">')
         blocks.append(block)
     if {block['key'] for block in blocks} != TEXT[slug].keys():
         raise ValueError(f'Mismatched explanation keys for {slug}')

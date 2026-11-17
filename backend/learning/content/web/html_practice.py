@@ -1,10 +1,11 @@
 """Five visual reconstruction exercises per HTML lesson, in teaching order."""
 
-TABLE = 'table { border-collapse: collapse; } th, td { border: 1px solid #555; padding: 5px 9px; }'
+TABLE = ''  # owner 2026-11-16: tables get border="1" in HTML, no CSS
 BOXES = '.card { background: #f0f2f5; padding: 8px; margin-block: 6px; } .mark { background: #b9e4ff; }'
 
 
 def task(ru, uz, ru_steps, uz_steps, html, css=''):
+    html = html.replace('<table>', '<table border="1">')
     return dict(ru=ru, uz=uz, ru_steps=ru_steps, uz_steps=uz_steps, html=html, css=css)
 
 
@@ -228,9 +229,9 @@ PRACTICE = (
              ('caption bilan Club Schedule nomini yozing.', 'Sarlavha va maʼlumotni thead hamda tbody orqali ajrating.'),
              '<table>\n  <caption>Club Schedule</caption>\n  <thead><tr><th>Day</th><th>Time</th></tr></thead>\n  <tbody><tr><td>Monday</td><td>10:00</td></tr><tr><td>Friday</td><td>15:00</td></tr></tbody>\n</table>', TABLE),
         task('Итог заказа', 'Buyurtma yakuni',
-             ('Покажите заголовки с scope="col" и две строки товара.', 'В tfoot добавьте строку Total с итогом 6.'),
-             ('scope="col" li ustun sarlavhalari va ikkita mahsulot qatorini yozing.', 'tfoot ga 6 natijali Total qatorini qo‘shing.'),
-             '<table>\n  <thead><tr><th scope="col">Item</th><th scope="col">Count</th></tr></thead>\n  <tbody><tr><td>Pen</td><td>2</td></tr><tr><td>Book</td><td>4</td></tr></tbody>\n  <tfoot><tr><th scope="row">Total</th><td>6</td></tr></tfoot>\n</table>', TABLE),
+             ('В thead напишите заголовки Item и Count, в tbody — две строки товара.', 'В tfoot добавьте строку Total с итогом 6.'),
+             ('thead ga Item va Count sarlavhalarini, tbody ga ikkita mahsulot qatorini yozing.', 'tfoot ga 6 natijali Total qatorini qo‘shing.'),
+             '<table>\n  <thead><tr><th>Item</th><th>Count</th></tr></thead>\n  <tbody><tr><td>Pen</td><td>2</td></tr><tr><td>Book</td><td>4</td></tr></tbody>\n  <tfoot><tr><th>Total</th><td>6</td></tr></tfoot>\n</table>', TABLE),
         task('Общая шапка', 'Umumiy sarlavha',
              ('В первой строке объедините три столбца для Team Scores.', 'Во второй строке сделайте заголовки Team, Round 1 и Round 2. Заполните три команды из образца.'),
              ('Team Scores uchun birinchi qatorda uchta ustunni birlashtiring.', 'Ikkinchi qatorda Team, Round 1 va Round 2 sarlavhalarini yozing. Namunadagi uchta jamoani kiriting.'),
@@ -357,8 +358,8 @@ SALE = task('Афиша распродажи', 'Chegirma eʼloni',
 <p>Do <strong>not</strong> miss <i>Hello World</i>.</p>
 <p><small>Only on Friday.</small></p>""")
 BLOCKS = task('Страница клуба из блоков', 'Bloklardan klub sahifasi',
-    ('Соберите страницу из семантических блоков: header с заголовком Space Club, nav со ссылкой, main с section и footer.', 'Ссылку News в nav откройте в новой вкладке: target="_blank".', 'В section добавьте картинку images/course.svg шириной 100 с alt Club logo.', 'В footer напишите © через &copy;.'),
-    ('Semantik bloklardan sahifa tuzing: Space Club sarlavhali header, havolali nav, section bor main va footer.', 'nav dagi News havolasini yangi oynada oching: target="_blank".', 'section ga kengligi 100, alt matni Club logo bo‘lgan images/course.svg rasmini qo‘ying.', 'footer ga &copy; orqali © yozing.'),
+    ('Соберите страницу из семантических блоков: header с заголовком Space Club, nav со ссылкой, main с section и footer.', 'Ссылку News в nav откройте в новой вкладке: target="_blank".', 'В section добавьте картинку images/course.svg шириной 100 с alt Club logo.', 'В footer напишите мелким текстом через small: 2026 Space Club.'),
+    ('Semantik bloklardan sahifa tuzing: Space Club sarlavhali header, havolali nav, section bor main va footer.', 'nav dagi News havolasini yangi oynada oching: target="_blank".', 'section ga kengligi 100, alt matni Club logo bo‘lgan images/course.svg rasmini qo‘ying.', 'footer ga small orqali mayda matn yozing: 2026 Space Club.'),
     """<header>
   <h1>Space Club</h1>
 </header>
@@ -373,7 +374,7 @@ BLOCKS = task('Страница клуба из блоков', 'Bloklardan klub 
   </section>
 </main>
 <footer>
-  <p>&copy; 2026 Space Club</p>
+  <p><small>2026 Space Club</small></p>
 </footer>""")
 
 PRACTICE = tuple(

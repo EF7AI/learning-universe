@@ -85,21 +85,13 @@ LESSON = lesson(9, 'css-colors', 'Цвета и фоны', 'Ranglar va fonlar',
   '**background-image** rasmni blok mazmuni ostiga qo‘yadi: `url("images/course.svg")`. Yo‘l `img src` dagi kabi yoziladi, lekin CSS faylidan hisoblanadi.\n'
   'Eʼtibor bering: sukut bo‘yicha kichik rasm **takrorlanadi** va butun blokni plitka kabi to‘ldiradi.',
   BOX, BOX_CSS, topics=('color-image',)),
- lab('repeat',
-  'background-repeat — повторять или нет\n'
-  '**background-repeat** решает, повторять ли картинку. `repeat` — плиткой во все стороны, `no-repeat` — один раз, `repeat-x` — только по горизонтали, `repeat-y` — только по вертикали.\n'
-  'Чаще всего нужен `no-repeat`.',
-  'background-repeat — takrorlash yoki yo‘q\n'
-  '**background-repeat** rasmni takrorlash-takrorlamaslikni hal qiladi. `repeat` — har tomonga plitka, `no-repeat` — bir marta, `repeat-x` — faqat gorizontal, `repeat-y` — faqat vertikal.\n'
-  'Ko‘pincha `no-repeat` kerak bo‘ladi.',
-  BOX, BOX_CSS, property='background-repeat', values=('repeat', 'no-repeat', 'repeat-x', 'repeat-y'), selector='.box'),
  lab('position',
-  'background-position — где стоит картинка\n'
-  '**background-position** двигает картинку внутри блока. Пишем два слова: по горизонтали и по вертикали, например `right top` или `center center`.\n'
-  'Работает вместе с `no-repeat`, иначе плитка закроет весь блок.',
-  'background-position — rasm qayerda turadi\n'
-  '**background-position** rasmni blok ichida suradi. Ikki so‘z yozamiz: gorizontal va vertikal bo‘yicha, masalan `right top` yoki `center center`.\n'
-  '`no-repeat` bilan birga ishlaydi, aks holda plitka butun blokni yopadi.',
+  'background-repeat и background-position — один раз и на своём месте\n'
+  '**background-repeat: no-repeat** (не повторять) — картинка рисуется один раз, без плитки. **background-position** (положение) ставит её внутри блока: два слова — по горизонтали и по вертикали, например `right top` или `center center`.\n'
+  'Переключайте положение. Запомните: без `no-repeat` плитка закроет весь блок, и положение не будет видно.',
+  'background-repeat va background-position — bir marta va o‘z joyida\n'
+  '**background-repeat: no-repeat** (takrorlamaslik) — rasm plitkasiz bir marta chiziladi. **background-position** (joylashuv) uni blok ichiga qo‘yadi: ikki so‘z — gorizontal va vertikal bo‘yicha, masalan `right top` yoki `center center`.\n'
+  'Joylashuvni almashtiring. Eslab qoling: `no-repeat` bo‘lmasa, plitka butun blokni yopadi va joylashuv ko‘rinmaydi.',
   BOX, BOX_CSS + '\n.box { background-repeat: no-repeat; }', property='background-position', values=('left top', 'center center', 'right bottom', 'right top'), selector='.box'),
  lab('size',
   'background-size: cover и contain\n'
@@ -109,13 +101,6 @@ LESSON = lesson(9, 'css-colors', 'Цвета и фоны', 'Ranglar va fonlar',
   '**background-size** fondagi rasm o‘lchamini o‘zgartiradi. **cover** (yopish) — rasm butun blokni to‘ldiradi, chetlari kesilishi mumkin. **contain** (sig‘dirish) — rasm to‘liq ko‘rinadi, lekin bo‘sh joylar qolishi mumkin.\n'
   'Eslab qoling: cover — bo‘shliqsiz, lekin kesilgan; contain — kesilmagan, lekin bo‘shliqli. Saytning katta foni uchun odatda cover olinadi.',
   BOX, BOX_CSS + '\n.box { background-repeat: no-repeat; background-position: center center; }', property='background-size', values=('auto', 'contain', 'cover'), selector='.box'),
- screen('attachment', 'explanation',
-  'background-attachment: fixed\n'
-  '**background-attachment: fixed** (закрепить фон) — при прокрутке страницы текст едет, а картинка на фоне стоит на месте. Так делают красивую «шапку» сайта.\n'
-  'В маленьком окне урока это не видно — попробуйте у себя на длинной странице: `body { background-image: url("images/course.svg"); background-attachment: fixed; }`.',
-  'background-attachment: fixed\n'
-  '**background-attachment: fixed** (fonni mahkamlash) — sahifa aylantirilganda matn siljiydi, fondagi rasm esa joyida turadi. Saytning chiroyli «sarlavha qismi» shunday qilinadi.\n'
-  'Darsning kichik oynasida buni ko‘rib bo‘lmaydi — uzun sahifada o‘zingiz sinang: `body { background-image: url("images/course.svg"); background-attachment: fixed; }`.'),
  screen('shorthand', 'code',
   'background — всё в одну строку\n'
   '**background** (короткая запись) собирает цвет, картинку, повтор и положение в одно свойство: `background: #f3ebff url("images/course.svg") no-repeat right center;`.\n'

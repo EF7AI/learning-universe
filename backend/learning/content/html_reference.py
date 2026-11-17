@@ -65,15 +65,15 @@ ENTRIES = [
  'У img нет закрывающего тега. Образец course.svg встроен в демонстрацию; в своём проекте добавьте файл в папку images.',
  'imgning yopuvchi tegi yo‘q. course.svg namuna rasmi shu oynaga qo‘shilgan; o‘z loyihangizda faylni images papkasiga joylang.'),
 ('table-cells','<table> · <tr> · <th> · <td>',
- 'table содержит табличные данные, tr — строку, th — заголовочную ячейку, td — обычную. scope="col" связывает заголовок со столбцом.',
- 'table jadval maʼlumotlarini, tr qatorni, th sarlavha katagini, td oddiy katakni belgilaydi. scope="col" sarlavhani ustunga bog‘laydi.',
- '<table>\n  <tr><th scope="col">Course</th><th scope="col">Hours</th></tr>\n  <tr><td>HTML</td><td>12</td></tr>\n  <tr><td>Python</td><td>36</td></tr>\n</table>',
+ 'table содержит табличные данные, tr — строку, th — заголовочную ячейку, td — обычную.',
+ 'table jadval maʼlumotlarini, tr qatorni, th sarlavha katagini, td oddiy katakni belgilaydi.',
+ '<table>\n  <tr><th>Course</th><th>Hours</th></tr>\n  <tr><td>HTML</td><td>12</td></tr>\n  <tr><td>Python</td><td>36</td></tr>\n</table>',
  'Таблица нужна для данных, а не для раскладки страницы. В примере сохранён стандартный вид браузера без CSS-границ.',
  'Jadval sahifa maketi uchun emas, maʼlumotlar uchun kerak. Namuna CSS chegaralarisiz brauzerning odatiy ko‘rinishida.'),
 ('table-sections','<thead> · <tbody> · <tfoot>',
  'Группируют строки: заголовки, основные данные и итог. th может быть и в tbody, например заголовком строки; он не ограничен thead.',
  'Qatorlarni guruhlaydi: sarlavhalar, asosiy maʼlumotlar va yakun. th tbody ichida ham qator sarlavhasi bo‘lishi mumkin; faqat thead bilan cheklanmaydi.',
- '<table>\n  <thead><tr><th>Module</th><th>Tasks</th></tr></thead>\n  <tbody>\n    <tr><th scope="row">HTML</th><td>4</td></tr>\n    <tr><th scope="row">CSS</th><td>3</td></tr>\n  </tbody>\n  <tfoot><tr><th>Total</th><td>7</td></tr></tfoot>\n</table>',
+ '<table>\n  <thead><tr><th>Module</th><th>Tasks</th></tr></thead>\n  <tbody>\n    <tr><th>HTML</th><td>4</td></tr>\n    <tr><th>CSS</th><td>3</td></tr>\n  </tbody>\n  <tfoot><tr><th>Total</th><td>7</td></tr></tfoot>\n</table>',
  'Внутри этих групп сначала создайте tr, затем ячейки.', 'Bu guruhlar ichida avval tr, keyin kataklar yaratiladi.'),
 ('table-span','colspan · rowspan',
  'Атрибуты ячейки th или td: colspan занимает несколько столбцов, rowspan — несколько строк. Учитывайте занятые позиции в соседних строках.',
@@ -209,14 +209,10 @@ for entry in LEGACY_ENTRIES:
                   'form-label':'<label>', 'form-input':'<input>', 'form-buttons':'<button>'}
         ENTRIES.append((key, titles.get(key,title), ru, uz, code, note_ru, note_uz))
 
-# The screenshot uses legacy border markup. Retain it as supplied, label it
-# explicitly; modern table styling belongs to CSS, not HTML attributes.
-ENTRIES = [(*entry[:5],
-    entry[5] + ' Исторический пример: атрибут border устарел. В новых страницах используйте CSS: table, th, td { border: 1px solid; } table { border-collapse: collapse; }.',
-    entry[6] + ' Tarixiy namuna: border atributi eskirgan. Yangi sahifalarda CSS ishlating: table, th, td { border: 1px solid; } table { border-collapse: collapse; }.')
-    if 'border="2"' in entry[4] else entry for entry in ENTRIES]
+# Tables show their lines with the border attribute (owner 2026-11-16: no CSS in HTML).
 
-# 2026-11-14 owner-approved additions (text formatting, comments, entities,
+
+# 2026-11-14 owner-approved additions (text formatting, comments,
 # link target, semantic layout). Inserted after an existing key of the group.
 ADDITIONS = [
 ('document-meta', ('document-semantic', '<header> · <nav> · <main> · <section> · <footer>',
@@ -236,12 +232,7 @@ ADDITIONS = [
  'small — izohlar uchun mayda matn. sub — pastki indeks (H₂O), sup — yuqori indeks (m², 2³).',
  '<p>Water is H<sub>2</sub>O.</p>\n<p>Area: 5 m<sup>2</sup></p>\n<p><small>Price without delivery.</small></p>',
  'Запомните: sub — bottom (вниз), sup — up (вверх).', 'Eslab qoling: sub — bottom (pastga), sup — up (yuqoriga).')),
-('text-small', ('text-entities', '&lt; · &gt; · &copy;',
- 'Спецсимволы (код, который браузер заменяет на знак). &lt; показывает <, &gt; — >, &copy; — ©. Нужны, чтобы написать тег как обычный текст.',
- 'Maxsus belgilar (brauzer belgiga almashtiradigan kod). &lt; < ni, &gt; > ni, &copy; © ni ko‘rsatadi. Tegni oddiy matn sifatida yozish uchun kerak.',
- '<p>The tag &lt;p&gt; makes a paragraph.</p>\n<p>&copy; 2026 Book Club</p>',
- 'Каждый спецсимвол начинается с & и заканчивается точкой с запятой.', 'Har bir maxsus belgi & bilan boshlanib, nuqtali vergul bilan tugaydi.')),
-('text-entities', ('text-comment', '<!-- -->',
+('text-small', ('text-comment', '<!-- -->',
  'Комментарий (заметка в коде, которую браузер не показывает). Помогает оставить подсказку или временно отключить кусок кода.',
  'Izoh (kod ichidagi, brauzer ko‘rsatmaydigan eslatma). Eslatma qoldirish yoki kod bo‘lagini vaqtincha o‘chirib qo‘yishga yordam beradi.',
  '<h1>Book Club</h1>\n<!-- This note is only for the author -->\n<p>We meet on Friday.</p>',

@@ -159,9 +159,6 @@ Narx misolida u, s va mark | **s** (ustidan chizilgan matn) eski qiymat endi ama
 small-sub-sup
 small, sub и sup | **sub** (нижний индекс, текст ниже строки) — для формул: H₂O. **sup** (верхний индекс, текст выше строки) — для степеней и единиц: м², 2³. | **small** (мелкий текст) — для примечаний, условий и «мелкого шрифта». | Запомните по буквам: su**b** — **b**ottom (вниз), su**p** — u**p** (вверх).
 small, sub va sup | **sub** (pastki indeks, qatordan pastdagi matn) — formulalar uchun: H₂O. **sup** (yuqori indeks, qatordan yuqoridagi matn) — daraja va birliklar uchun: m², 2³. | **small** (mayda matn) — izohlar, shartlar va «mayda shrift» uchun. | Harflar bo‘yicha eslab qoling: su**b** — **b**ottom (pastga), su**p** — u**p** (yuqoriga).
-entities
-Как показать символ < на странице | Если написать `<p>` прямо в тексте, браузер примет это за тег и не покажет. **Спецсимвол** (код, который браузер заменяет на знак) решает это. | `&lt;` превращается в `<`, `&gt;` — в `>`, `&copy;` — в ©. Каждый спецсимвол начинается с `&` и заканчивается `;`.
-< belgisini sahifada qanday ko‘rsatish | Matn ichida to‘g‘ridan-to‘g‘ri `<p>` deb yozsangiz, brauzer uni teg deb o‘ylaydi va ko‘rsatmaydi. **Maxsus belgi** (brauzer belgiga almashtiradigan kod) buni hal qiladi. | `&lt;` `<` ga, `&gt;` `>` ga, `&copy;` © ga aylanadi. Har bir maxsus belgi `&` bilan boshlanib, `;` bilan tugaydi.
 crossed
 Какая цена зачёркнута | В коде `<p>Price: <s>10$</s> <mark>7$</mark></p>`. Какое число браузер покажет зачёркнутым? Введите только число.
 Qaysi narx chizilgan | Kodda `<p>Price: <s>10$</s> <mark>7$</mark></p>`. Brauzer qaysi sonni ustidan chizilgan holda ko‘rsatadi? Faqat sonni kiriting.
@@ -189,17 +186,14 @@ cells
 Строки и ячейки | **Строка** (горизонтальный ряд) пишется через `<tr>`. Внутри неё идут **ячейки** (отдельные клетки). `<th>` — клетка-заголовок, `<td>` — клетка с данными.
 Qatorlar va kataklar | **Qator** (yotiq qatordagi ma’lumot) `<tr>` bilan yoziladi. Ichida **kataklar** (alohida bo‘limlar) bo‘ladi. `<th>` — sarlavha katagi, `<td>` — ma’lumot katagi.
 borders
-Границы таблицы | **Граница** (линия вокруг клетки) задаётся в CSS. Чтобы увидеть сетку сейчас, возьмите готовые строки из примера. `border-collapse: collapse` склеивает соседние линии в одну. Свои стили будем писать в CSS.
-Jadval chegaralari | **Chegara** (katak atrofidagi chiziq) CSS da beriladi. To‘rni hozir ko‘rish uchun misoldagi tayyor qatorlardan foydalaning. `border-collapse: collapse` qo‘shni chiziqlarni birlashtiradi. O‘z uslublarimizni CSS da yozamiz.
+Рамка таблицы border | **border** (рамка) — атрибут тега `table`: `<table border="1">`. Без него таблица показывается без линий. | Число — толщина внешней рамки в пикселях: `border="1"` — тонкая, `border="3"` — толще, как в примере. | Запомните: `border` пишем в открывающем теге `<table>`, а не у `tr` или `td`.
+Jadval ramkasi border | **border** (ramka) — `table` tegining atributi: `<table border="1">`. Usiz jadval chiziqlarsiz ko‘rinadi. | Son — tashqi ramka qalinligi pikselda: `border="1"` — ingichka, `border="3"` — qalinroq, misoldagidek. | Eslab qoling: `border` ni `tr` yoki `td` ga emas, ochuvchi `<table>` tegiga yozamiz.
 caption
 Название таблицы caption | **Caption** (название всей таблицы) пишется сразу внутри `<table>`, перед строками. Найдите название над таблицей в результате.
 Jadval nomi caption | **Caption** (butun jadval nomi) `<table>` ichida, qatorlardan oldin yoziladi. Natijada jadval ustidagi nomni toping.
 groups
 Шапка, данные и итог | **Группы строк** (части одной таблицы) записываются через `thead` для шапки, `tbody` для данных и `tfoot` для итога. В примере число 32 уже вписано в код.
 Sarlavha, ma’lumot va yakun | **Qator guruhlari** (bitta jadval qismlari) sarlavha uchun `thead`, ma’lumot uchun `tbody`, yakun uchun `tfoot` bilan yoziladi. Misoldagi 32 soni kodga oldindan yozilgan.
-scope
-К чему относится заголовок | **Scope** (какие клетки объясняет заголовок) помогает связать `th` с данными. `scope="col"` относится к столбцу под ним. `scope="row"` относится к строке рядом с ним.
-Sarlavha nimaga tegishli | **Scope** (sarlavha qaysi kataklarni izohlashi) `th` ni ma’lumot bilan bog‘laydi. `scope="col"` pastdagi ustunga, `scope="row"` yonidagi qatorga tegishli.
 colspan
 colspan — объединение по горизонтали | **colspan** (одна клетка вместо нескольких рядом) ставится на `td` или `th`. `colspan="2"` занимает два столбца. В примере Week 1 накрывает обе клетки под ним. | Запомните: **col** от column (столбец). Считаем столбцы слева направо. **colspan →**.
 colspan — yonma-yon birlashtirish | **colspan** (yonma-yon bir necha katak o‘rnida bitta katak) `td` yoki `th` ga yoziladi. `colspan="2"` ikkita ustunni egallaydi. Misolda Week 1 pastdagi ikkala katak ustida turadi. | Eslab qoling: **col** — column (ustun). Ustunlarni chapdan o‘ngga sanaymiz. **colspan →**.

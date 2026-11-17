@@ -8,17 +8,17 @@ ARTICLE = '<h2>Why we read</h2>\n<p>Books help us think. A good book teaches new
 THREE = '<p id="p1">Lorem ipsum dolor sit amet.</p>\n<p id="p2">Lorem ipsum dolor sit amet.</p>\n<p id="p3">Lorem ipsum dolor sit amet.</p>'
 
 LESSON = lesson(10, 'css-typography', 'Шрифты и текст', 'Shriftlar va matn',
- 'Поменяем шрифт, размер, жирность и наклон текста, выровняем строки, уберём подчёркивание у ссылок и сделаем заглавные буквы.',
- 'Shrift, o‘lcham, qalinlik va matn qiyaligini o‘zgartiramiz, qatorlarni tekislaymiz, havolalar tagidagi chiziqni olib tashlaymiz va bosh harflar qilamiz.',
+ 'Поменяем шрифт, размер, жирность и наклон текста, выровняем строки, уберём подчёркивание у ссылок.',
+ 'Shrift, o‘lcham, qalinlik va matn qiyaligini o‘zgartiramiz, qatorlarni tekislaymiz, havolalar tagidagi chiziqni olib tashlaymiz.',
  'Селекторы и цвета.', 'Selektorlar va ranglar.',
- 'Применять font-family, font-size, font-weight, font-style, line-height, text-align, text-decoration, text-transform и text-indent.',
- 'font-family, font-size, font-weight, font-style, line-height, text-align, text-decoration, text-transform va text-indent ni qo‘llash.', [
+ 'Применять font-family, font-size, font-weight, font-style, line-height, text-align и text-decoration.',
+ 'font-family, font-size, font-weight, font-style, line-height, text-align va text-decoration ni qo‘llash.', [
  screen('intro', 'concept',
   'Свойства шрифта и текста\n'
-  'Свойства, которые начинаются с **font-**, меняют **сами буквы**: шрифт, размер, жирность, наклон. Свойства на **text-** меняют **строку**: выравнивание, линии, регистр, отступ.\n'
+  'Свойства, которые начинаются с **font-**, меняют **сами буквы**: шрифт, размер, жирность, наклон. Свойства на **text-** меняют **строку**: выравнивание, линии.\n'
   'Запомните: font — буква, text — строка.',
   'Shrift va matn xususiyatlari\n'
-  '**font-** bilan boshlanadigan xususiyatlar **harflarning o‘zini** o‘zgartiradi: shrift, o‘lcham, qalinlik, qiyalik. **text-** dagilar **qatorni** o‘zgartiradi: tekislash, chiziqlar, harf turi, chekinish.\n'
+  '**font-** bilan boshlanadigan xususiyatlar **harflarning o‘zini** o‘zgartiradi: shrift, o‘lcham, qalinlik, qiyalik. **text-** dagilar **qatorni** o‘zgartiradi: tekislash, chiziqlar.\n'
   'Eslab qoling: font — harf, text — qator.',
   ARTICLE, 'h2 { font-family: Arial, sans-serif; font-size: 28px; }\np { font-size: 18px; line-height: 1.6; text-align: justify; }'),
  screen('family', 'code',
@@ -80,32 +80,15 @@ LESSON = lesson(10, 'css-typography', 'Шрифты и текст', 'Shriftlar v
   '**text-decoration** (chiziq bilan bezash): `underline` — tagiga chizilgan, `overline` — ustida chiziq, `line-through` — ustidan chizilgan, `none` — chiziqsiz.\n'
   'Ko‘pincha `text-decoration: none` kerak — menyudagi havolalar tagidagi chiziqni olib tashlash uchun. Bu slayddagi `#p1`, `#p2`, `#p3` misoli.',
   THREE, 'p { text-align: center; font-size: 20px; }\n#p1 { text-decoration: underline; }\n#p2 { text-decoration: overline; }\n#p3 { text-decoration: line-through; }'),
- screen('transform', 'code',
-  'text-transform — большие и маленькие буквы\n'
-  '**text-transform** (регистр): `uppercase` — ВСЕ ЗАГЛАВНЫЕ, `lowercase` — все строчные, `capitalize` — Каждое Слово С Большой.\n'
-  'В HTML текст остаётся как был — меняется только показ. Удобно для меню и кнопок.',
-  'text-transform — katta va kichik harflar\n'
-  '**text-transform** (harf turi): `uppercase` — HAMMASI BOSH HARF, `lowercase` — hammasi kichik, `capitalize` — Har Bir So‘z Katta Harfdan.\n'
-  'HTML da matn avvalgidek qoladi — faqat ko‘rinishi o‘zgaradi. Menyu va tugmalar uchun qulay.',
-  THREE, 'p { font-size: 20px; }\n#p1 { text-transform: uppercase; }\n#p2 { text-transform: lowercase; }\n#p3 { text-transform: capitalize; }'),
- screen('indent', 'code',
-  'text-indent — красная строка\n'
-  '**text-indent** (отступ первой строки) сдвигает **только первую строку** абзаца, как в книгах: `text-indent: 30px`.\n'
-  'Остальные строки начинаются от края.',
-  'text-indent — xatboshi\n'
-  '**text-indent** (birinchi qator chekinishi) kitoblardagidek abzatsning **faqat birinchi qatorini** suradi: `text-indent: 30px`.\n'
-  'Qolgan qatorlar chetdan boshlanadi.',
-  '<p>It was a warm morning. The old city woke up slowly, and the bakers opened their doors one by one.</p>',
-  'p { font-size: 18px; max-width: 420px; line-height: 1.6; text-indent: 30px; }'),
  screen('links', 'code',
   'Меню без подчёркиваний\n'
-  'Соберём всё вместе: ссылки меню без линий (`text-decoration: none`), заглавными (`text-transform: uppercase`), жирные и цветные.\n'
+  'Соберём всё вместе: ссылки меню без линий (`text-decoration: none`), жирные и цветные.\n'
   'Так оформлено меню почти на каждом сайте.',
   'Tagiga chiziqsiz menyu\n'
-  'Hammasini birlashtiramiz: menyu havolalari chiziqsiz (`text-decoration: none`), bosh harflarda (`text-transform: uppercase`), qalin va rangli.\n'
+  'Hammasini birlashtiramiz: menyu havolalari chiziqsiz (`text-decoration: none`), qalin va rangli.\n'
   'Deyarli har bir saytda menyu shunday bezalgan.',
   '<a href="#">Home</a>\n<a href="#">Courses</a>\n<a href="#">Contact</a>',
-  'a {\n  text-decoration: none;\n  text-transform: uppercase;\n  font-weight: bold;\n  color: #654296;\n  margin-right: 16px;\n}'),
+  'a {\n  text-decoration: none;\n  font-weight: bold;\n  color: #654296;\n  margin-right: 16px;\n}'),
  check('line-height-check', 'Посчитайте интервал\nУ абзаца `font-size: 20px` и `line-height: 1.5`. Какая высота одной строки в пикселях? Введите число.',
   'Oraliqni hisoblang\nAbzatsda `font-size: 20px` va `line-height: 1.5`. Bitta qator balandligi necha piksel? Sonni kiriting.',
   30, '20 × 1.5 = 30: число в line-height умножается на размер шрифта.', '20 × 1.5 = 30: line-height dagi son shrift o‘lchamiga ko‘paytiriladi.'),
@@ -118,9 +101,9 @@ LESSON = lesson(10, 'css-typography', 'Шрифты и текст', 'Shriftlar v
   'Havolalarni tagiga chiziqsiz, iqtibosni esa kursiv qiling.'),
  screen('summary', 'summary',
   'Шрифт и текст\n'
-  '`font-family`, `font-size`, `font-weight`, `font-style` — буквы. `line-height` — расстояние между строками, `text-align` — выравнивание, `text-decoration` — линии, `text-transform` — регистр, `text-indent` — первая строка.\n'
+  '`font-family`, `font-size`, `font-weight`, `font-style` — буквы. `line-height` — расстояние между строками, `text-align` — выравнивание, `text-decoration` — линии.\n'
   'Следующая тема — размеры, отступы и рамки блоков.',
   'Shrift va matn\n'
-  '`font-family`, `font-size`, `font-weight`, `font-style` — harflar. `line-height` — qatorlar orasidagi masofa, `text-align` — tekislash, `text-decoration` — chiziqlar, `text-transform` — harf turi, `text-indent` — birinchi qator.\n'
+  '`font-family`, `font-size`, `font-weight`, `font-style` — harflar. `line-height` — qatorlar orasidagi masofa, `text-align` — tekislash, `text-decoration` — chiziqlar.\n'
   'Keyingi mavzu — bloklarning o‘lchamlari, oraliqlari va ramkalari.'),
 ])

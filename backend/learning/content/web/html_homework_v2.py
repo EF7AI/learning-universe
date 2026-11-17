@@ -10,7 +10,7 @@ from .html_practice import TABLE, task
 
 def hw(ru, uz, ru_steps, uz_steps, html, tags, css=''):
     data = task(ru, uz, ru_steps, uz_steps, html, css)
-    data['tags'] = tags
+    data['tags'] = tags.replace('table ', 'table border ', 1) if tags.startswith('table ') else tags
     return data
 
 
@@ -124,13 +124,13 @@ PATHS = (
        '<p><a href="../index.html">Home</a></p>',
        'h1 img src ../ alt width a href'),
     hw('Шпаргалка по тегам', 'Teglar bo‘yicha shpargalka',
-       ('Сделайте шпаргалку HTML Cheat Sheet: список, где сами теги видны как текст — например, <h1> — main heading.',
-        'Чтобы браузер показал скобки, а не создал тег, используйте спецсимволы. Самое важное слово в каждом пункте выделите маркером. Внизу — © и год.'),
-       ('HTML Cheat Sheet shpargalkasini yarating: teglarning o‘zi matn sifatida ko‘rinadigan ro‘yxat — masalan, <h1> — main heading.',
-        'Brauzer teg yaratmasdan qavslarni ko‘rsatishi uchun maxsus belgilardan foydalaning. Har banddagi eng muhim so‘zni marker bilan ajrating. Pastda — © va yil.'),
-       '<h1>HTML Cheat Sheet</h1>\n<ul>\n  <li>&lt;h1&gt; — <mark>main</mark> heading</li>\n  <li>&lt;p&gt; — <mark>paragraph</mark></li>\n  <li>&lt;a&gt; — <mark>link</mark></li>\n</ul>\n'
-       '<p>&copy; 2026</p>',
-       'ul li mark &lt; &gt; &copy;'),
+       ('Сделайте шпаргалку HTML Cheat Sheet: список, где каждый пункт — имя тега и что он делает, например: h1 — main heading.',
+        'Самое важное слово в каждом пункте выделите маркером. Внизу — год мелким текстом.'),
+       ('HTML Cheat Sheet shpargalkasini yarating: har bir band — teg nomi va u nima qilishi, masalan: h1 — main heading.',
+        'Har banddagi eng muhim so‘zni marker bilan ajrating. Pastda — yil mayda matn bilan.'),
+       '<h1>HTML Cheat Sheet</h1>\n<ul>\n  <li>h1 — <mark>main</mark> heading</li>\n  <li>p — <mark>paragraph</mark></li>\n  <li>a — <mark>link</mark></li>\n</ul>\n'
+       '<p><small>2026</small></p>',
+       'h1 ul li mark small'),
     hw('Полезные ссылки', 'Foydali havolalar',
        ('Соберите страницу Useful Links из двух списков: Our Site и Other Sites.',
         'Ссылки на свои страницы (pages/about.html, images/course.svg) открываются в той же вкладке. Ссылки на чужие сайты — в новой вкладке.'),
@@ -141,14 +141,14 @@ PATHS = (
        'h1 h2 ul li a href target'),
     hw('Блог: страница из блоков', 'Blog: bloklardan sahifa',
        ('Сверстайте страницу блога My Travel Blog из семантических блоков: шапка с названием и меню из двух ссылок-якорей, main с двумя разделами, подвал.',
-        'В каждом разделе — заголовок, абзац и картинка images/course.svg шириной 100. В подвале — мелкий текст с ©.'),
+        'В каждом разделе — заголовок, абзац и картинка images/course.svg шириной 100. В подвале — мелкий текст с годом.'),
        ('My Travel Blog sahifasini semantik bloklardan yarating: nom va ikkita langar havolali menyuga ega sarlavha qismi, ikki bo‘limli main, pastki qism.',
-        'Har bo‘limda — sarlavha, abzats va kengligi 100 bo‘lgan images/course.svg rasmi. Pastki qismda — © bilan mayda matn.'),
+        'Har bo‘limda — sarlavha, abzats va kengligi 100 bo‘lgan images/course.svg rasmi. Pastki qismda — yil bilan mayda matn.'),
        '<header>\n  <h1>My Travel Blog</h1>\n  <nav>\n    <a href="#samarkand">Samarkand</a>\n    <a href="#bukhara">Bukhara</a>\n  </nav>\n</header>\n<main>\n'
        '  <section id="samarkand">\n    <h2>Samarkand</h2>\n    <p>The blue city.</p>\n    <img src="images/course.svg" alt="Samarkand" width="100">\n  </section>\n'
        '  <section id="bukhara">\n    <h2>Bukhara</h2>\n    <p>The old city.</p>\n    <img src="images/course.svg" alt="Bukhara" width="100">\n  </section>\n</main>\n'
-       '<footer>\n  <p><small>&copy; 2026 My Travel Blog</small></p>\n</footer>',
-       'header nav main section footer h1 h2 p img a small &copy;'),
+       '<footer>\n  <p><small>2026 My Travel Blog</small></p>\n</footer>',
+       'header nav main section footer h1 h2 p img a small'),
 )
 
 TABLES = (

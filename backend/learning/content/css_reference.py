@@ -67,10 +67,10 @@ entry('text-align','text-align','Выравнивание строчного с�
  '.card { text-align: center; padding: 20px; }',
  'left, right, center, justify. Это свойство не центрирует сам блок; для блока используйте margin или layout.',
  'left, right, center, justify. Bu xossa blokning o‘zini markazlamaydi; blok uchun margin yoki layout ishlating.')
-entry('text-decoration','text-decoration · text-transform','Украшение линией и изменение отображаемого регистра.','Chiziq bilan bezash va ko‘rsatiladigan harf registrini o‘zgartirish.',
- '.card a { text-decoration: underline; }\n.card h2 { text-transform: uppercase; }',
- 'Ссылка должна оставаться узнаваемой. uppercase меняет отображение, не исходный текст HTML.',
- 'Havola tanib bo‘ladigan bo‘lsin. uppercase HTMLdagi asl matnni emas, ko‘rinishni o‘zgartiradi.')
+entry('text-decoration','text-decoration','Линия у текста: подчёркнуть, зачеркнуть или убрать.','Matn chizig‘i: tagiga chizish, ustidan chizish yoki olib tashlash.',
+ '.card a { text-decoration: none; }\n.old { text-decoration: line-through; }',
+ 'Чаще всего нужен text-decoration: none — убрать подчёркивание у ссылок меню.',
+ 'Ko‘pincha text-decoration: none kerak — menyu havolalari tagidagi chiziqni olib tashlash uchun.')
 entry('text-spacing','letter-spacing · word-spacing','Интервалы между символами и словами.','Harflar va so‘zlar orasidagi masofa.',
  '.card h2 { letter-spacing: 0.06em; }\n.card p { word-spacing: 0.2em; }',
  'Значения normal или длина. Большие и отрицательные значения могут ухудшить читаемость.',
@@ -173,9 +173,9 @@ entry('layout-grid','display: grid · grid-template-columns',
  BASE+'.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }',
  'Grid — двумерная раскладка. minmax(0,1fr) помогает колонке сжиматься без переполнения. Это обзор из занятия 14.',
  'Grid — ikki o‘lchamli joylashuv. minmax(0,1fr) ustunni toshmasdan qisqartiradi. Bu 14-darsdagi qisqa tanishuv.', CARDS)
-entry('states-hover',':hover · :focus-visible · :active',
- 'Состояния указателя, клавиатурного фокуса и нажатия.', 'Item, klaviatura fokusi va bosish holatlari.',
- 'button { padding: 12px 20px; color: white; background: #654296; border: 2px solid transparent; }\nbutton:hover { background: #422466; }\nbutton:focus-visible { outline: 3px solid #d77a25; outline-offset: 3px; }\nbutton:active { background: #27143e; }',
+entry('states-hover',':hover · :focus-visible',
+ 'Состояния указателя и клавиатурного фокуса.', 'Item va klaviatura fokusi holatlari.',
+ 'button { padding: 12px 20px; color: white; background: #654296; border: 2px solid transparent; }\nbutton:hover { background: #422466; }\nbutton:focus-visible { outline: 3px solid #d77a25; outline-offset: 3px; }',
  'Наведите указатель или перейдите к кнопке клавишей Tab. Не скрывайте outline без равноценной замены.',
  'Itemni olib boring yoki Tab bilan tugmaga o‘ting. Outlineni teng muqobilsiz yashirmang.', '<button type="button">Try me</button>')
 entry('states-transition','transition','Плавный переход между двумя значениями изменяемого свойства.','O‘zgarayotgan xossaning ikki qiymati orasidagi silliq o‘tish.',
