@@ -161,7 +161,7 @@ class AccessTests(TestCase):
 
 
 class Lesson02RewriteTests(TestCase):
-    """Django 02 (2026-11-15, UZ it1-02): notes screens, practice + workshop, homework with teacher files."""
+    """Django 02 (2026-11-15, rebuilt 2026-11-17 for project academy, UZ it1-02): notes screens, practice + workshop, homework with teacher files."""
     def test_lesson02_installs_idempotently(self):
         from .content.django import lesson02_v2 as L
         from .models import TeacherTaskSolution
@@ -180,6 +180,8 @@ class Lesson02RewriteTests(TestCase):
         self.assertIn('task-01-solution-5', keys)
         self.assertEqual([r.slug for r in practice.related.all()], [L.SLUG])
         solution = TeacherTaskSolution.objects.get(content__slug=L.HOMEWORK_SLUG, task_key='task-01')
-        self.assertEqual([f['name'] for f in solution.files][:2], ['menu/views.py', 'config/urls.py'])
+        self.assertEqual([f['name'] for f in solution.files][:2], ['menu/views.py', 'menu/urls.py'])
         visuals = {b['config'].get('visual') for b in L.BLOCKS} - {None}
-        self.assertEqual(visuals, {'mvt-flow', 'project-apps', 'startapp-files', 'templates-where', 'first-page', 'url-match'})
+        self.assertEqual(visuals, {'mvt-flow', 'project-apps', 'startapp-files', 'url-chain', 'templates-folder', 'templates-where', 'first-page'})
+        self.assertEqual(len(L.BLOCKS), 16)
+        self.assertTrue(all('blog' not in b['code'] for b in L.BLOCKS))

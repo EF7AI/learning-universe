@@ -53,7 +53,7 @@
 .djv-apps button[aria-pressed=true]{border-style:solid;border-color:var(--ring);background:color-mix(in srgb,var(--ring) 14%,transparent)}
 .djv-tree .djv-new{color:#7ee2b8}
 .djv-row{display:flex;align-items:center;gap:8px;padding:6px 12px;font:13px 'JetBrains Mono',monospace}
-.djv-line{padding:2px 6px;border-radius:6px;opacity:.7}
+.djv-line{padding:2px 6px;border-radius:6px;opacity:.7;white-space:pre}
 .djv-line.is-match{opacity:1;background:color-mix(in srgb,#7ee2b8 22%,transparent);color:#7ee2b8}
 .djv-h1{font-size:22px;margin:0 0 6px}
 .djv-404{color:#c62828}

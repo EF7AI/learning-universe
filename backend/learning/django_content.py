@@ -6,10 +6,12 @@ LABS={'request','workspace','routing','relations','mtv','table-keys','migration'
 # 2026-11-14: lessons rewritten in the HTML/CSS notes format (owner's style).
 NOTES_SLIDES={'concept','explanation','code','practice','summary'}
 NOTES_VISUALS={'static-dynamic','request','mtv-cafe','venv','files','it-worked','run-ways',
-               'mvt-flow','project-apps','startapp-files','templates-where','first-page','url-match'}
+               'mvt-flow','project-apps','startapp-files','templates-where','first-page','url-match','url-chain','templates-folder'}
 def validate_notes(config):
     def fail():raise ValidationError({'config':'Invalid Django notes screen.'})
-    if set(config)-{'slide_type','file','output','alt_code','alt_file','alt_output','visual'}:fail()
+    if set(config)-{'slide_type','file','output','alt_code','alt_file','alt_output','visual','added','alt_added'}:fail()
+    for key in ('added','alt_added'):
+        if key in config and (not isinstance(config[key],list) or len(config[key])>40 or any(type(n) is not int or not 0<n<200 for n in config[key])):fail()
     if config.get('slide_type') not in NOTES_SLIDES:fail()
     if 'visual' in config and config['visual'] not in NOTES_VISUALS:fail()
     for key,limit in (('file',160),('alt_file',160),('output',4000),('alt_output',4000),('alt_code',8000)):
