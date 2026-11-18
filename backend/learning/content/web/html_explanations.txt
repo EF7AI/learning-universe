@@ -233,8 +233,8 @@ validation
 Проверка ввода в браузере | **Валидация** (проверка, подходят ли введённые данные) использует `required` для обязательного поля, `min` и `max` для границ числа. `email` проверяет формат адреса. Попробуйте неверные значения в своём HTML-файле. Сервер проверяет их отдельно.
 Brauzerda kiritishni tekshirish | **Validatsiya** (kiritilgan ma’lumot mosligini tekshirish) majburiy maydon uchun `required`, son chegaralari uchun `min` va `max` dan foydalanadi. `email` manzil shaklini tekshiradi. Noto‘g‘ri qiymatlarni o‘z HTML faylingizda sinang. Server ularni alohida tekshiradi.
 buttons
-Кнопки submit, reset и button | **submit** (отправить форму), **reset** (вернуть исходные значения) и **button** (обычная кнопка для будущего действия) задаются через `type`. Измените имя и нажмите Reset.
-submit, reset va button tugmalari | **submit** (formani yuborish), **reset** (boshlang‘ich qiymatlarni qaytarish) va **button** (keyin amal beriladigan oddiy tugma) `type` da yoziladi. Ismni o‘zgartirib Reset ni bosing.
+Кнопки submit, reset и button | Что делает кнопка, задаёт атрибут `type`: | `type="submit"` — отправляет данные формы на сервер, страница перезагружается. | `type="reset"` — возвращает поля к начальным значениям. | `type="button"` — сама ничего не делает, нужна для JavaScript. | Измените имя и нажмите Reset: вернётся Ali, а не пустое поле.
+submit, reset va button tugmalari | Tugma nima qilishini `type` atributi belgilaydi: | `type="submit"` — forma maʼlumotlarini serverga yuboradi, sahifa qayta yuklanadi. | `type="reset"` — maydonlarni boshlang‘ich qiymatlarga qaytaradi. | `type="button"` — o‘zi hech narsa qilmaydi, JavaScript uchun kerak. | Ismni o‘zgartirib Reset ni bosing: bo‘sh maydon emas, yana Ali qaytadi.
 summary
 Проверка простой формы | Нажатие на подпись переводит курсор в нужное поле. У поля есть `name`, подходящий `type` и ограничения по условию. Reset возвращает начальные значения.
 Oddiy formani tekshirish | Yozuv bosilganda kursor kerakli maydonga o‘tadi. Maydonda `name`, mos `type` va shartga mos chegaralar bor. Reset boshlang‘ich qiymatlarni qaytaradi.
@@ -245,8 +245,8 @@ login-remember
 Галочка «Запомнить меня» | **Checkbox** (поле-галочка: да или нет) задаётся через `type="checkbox"`. Здесь `input` стоит перед `label`: у галочек подпись обычно справа. | Связь та же: `for="remember_me"` и `id="remember_me"`. Нажмите на слова Remember me — галочка переключится.
 «Meni eslab qol» belgisi | **Checkbox** (belgi maydoni: ha yoki yo‘q) `type="checkbox"` orqali beriladi. Bu yerda `input` `label` dan oldin turadi: belgilarda yozuv odatda o‘ngda bo‘ladi. | Bog‘lanish o‘sha: `for="remember_me"` va `id="remember_me"`. Remember me so‘zlarini bosing — belgi almashadi.
 login-form
-Готовая форма входа | Добавили кнопки: **submit** (отправить данные на сервер) и **reset** (очистить поля). `required` не даст отправить пустую почту или пароль. | Попробуйте нажать Submit с пустыми полями, затем введите вымышленную почту и пароль. Сейчас страница просто обновится — принимать эти данные научимся в Django.
-Tayyor kirish formasi | Tugmalar qo‘shildi: **submit** (maʼlumotni serverga yuborish) va **reset** (maydonlarni tozalash). `required` bo‘sh pochta yoki parolni yuborishga yo‘l qo‘ymaydi. | Bo‘sh maydonlar bilan Submit ni bosib ko‘ring, keyin o‘ylab topilgan pochta va parolni kiriting. Hozir sahifa shunchaki yangilanadi — bu maʼlumotlarni qabul qilishni Django da o‘rganamiz.
+Готовая форма входа | Добавили кнопки: **submit** (отправить данные на сервер) и **reset** (вернуть начальные значения). `required` не даст отправить пустую почту или пароль. | Попробуйте нажать Submit с пустыми полями, затем введите вымышленную почту и пароль. Сейчас страница просто обновится — принимать эти данные научимся в Django.
+Tayyor kirish formasi | Tugmalar qo‘shildi: **submit** (maʼlumotni serverga yuborish) va **reset** (boshlang‘ich qiymatlarni qaytarish). `required` bo‘sh pochta yoki parolni yuborishga yo‘l qo‘ymaydi. | Bo‘sh maydonlar bilan Submit ni bosib ko‘ring, keyin o‘ylab topilgan pochta va parolni kiriting. Hozir sahifa shunchaki yangilanadi — bu maʼlumotlarni qabul qilishni Django da o‘rganamiz.
 
 [html-form-choices]
 choices
