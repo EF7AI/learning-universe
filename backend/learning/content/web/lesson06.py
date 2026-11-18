@@ -1,14 +1,20 @@
 from .common import lesson,screen,lab,check
 FORM='''<form action="/enroll/" method="post">
-  <p><label for="student">Name</label>
-  <input id="student" name="student" required></p>
-  <p><label for="email">Email</label>
-  <input id="email" name="email" type="email" required></p>
-  <p><label for="course">Course</label>
-  <select id="course" name="course">
-    <option value="html">HTML</option>
-    <option value="python">Python</option>
-  </select></p>
+  <p>
+    <label for="student">Name</label>
+    <input id="student" name="student" required>
+  </p>
+  <p>
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required>
+  </p>
+  <p>
+    <label for="course">Course</label>
+    <select id="course" name="course">
+      <option value="html">HTML</option>
+      <option value="python">Python</option>
+    </select>
+  </p>
   <button type="submit">Apply</button>
   <button type="reset">Reset</button>
 </form>'''
