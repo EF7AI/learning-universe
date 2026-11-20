@@ -41,7 +41,7 @@ EXAMPLES = {
         '<p>\n  <label for="course">Course</label>\n  <input id="course" name="course" value="HTML" readonly>\n</p>', '',
     ),
     ('html-form-choices', 'upload'): (
-        '<form method="post" enctype="multipart/form-data">\n  <p>\n    <label for="photo">Photo</label>\n    <input type="file" id="photo" name="photo">\n  </p>\n  <input type="hidden" name="course" value="html">\n  <button type="submit">Send</button>\n</form>', '',
+        '<form method="post" enctype="multipart/form-data">\n  <p>\n    <label for="photo">Photo</label>\n    <input type="file" id="photo" name="photo">\n  </p>\n  <input type="hidden" name="csrfmiddlewaretoken" value="a8F3k">\n  <button type="submit">Send</button>\n</form>', '',
     ),
 }
 

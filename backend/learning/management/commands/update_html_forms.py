@@ -2,7 +2,7 @@
 
 HTML 05: list of input types (two screens after the type lab), first screen in the login-form style.
 HTML 06: checkbox/radio and textarea in the login-form style, textarea attributes as a list,
-simpler select value; fieldset screen and the readonly/disabled count question removed.
+simpler select value; upload: enctype = «packing in parts», hidden = {% csrf_token %}; fieldset screen and the readonly/disabled count question removed.
 Practice html-task-form-choices 1–2 without fieldset. Homework task 3 (registration form)
 is installed with `update_html_homework --lesson 6`. Idempotent; a one-time JSON backup is written.
 """
@@ -18,7 +18,7 @@ from learning.models import BlockTranslation, Content, LessonBlock
 LANGUAGES = ('ru', 'uz')
 SYNCED = {
     'html-forms': ('journey', 'input-types', 'input-types-more'),
-    'html-form-choices': ('choices', 'select', 'textarea'),
+    'html-form-choices': ('choices', 'select', 'textarea', 'upload'),
 }
 REMOVED = {'html-form-choices': ('group', 'successful-fields')}
 PRACTICE_SLUG, PRACTICE_NUMBERS = 'html-task-form-choices', (1, 2)
