@@ -131,12 +131,12 @@ ENTRIES = [
  '<form>\n  <label>Name <input name="name" value="Ali"></label>\n  <p>\n    <button type="submit">Send</button>\n    <button type="reset">Reset</button>\n    <button type="button">Other action</button>\n  </p>\n</form>',
  'Укажите type явно. Измените Ali и нажмите Reset: вернётся Ali. Send здесь заблокирован, Other action требует отдельной логики.',
  'typeni aniq yozing. Alini o‘zgartirib Reset bosing: Ali qaytadi. Send bu yerda bloklangan, Other action uchun alohida mantiq kerak.'),
-('form-upload','file · hidden · enctype',
- 'file выбирает файл; для загрузки нужен POST и enctype="multipart/form-data". hidden передаёт значение без видимого поля.',
- 'file fayl tanlaydi; yuklash uchun POST va enctype="multipart/form-data" kerak. hidden qiymatni ko‘rinadigan maydonsiz yuboradi.',
- '<form method="post" action="/upload/" enctype="multipart/form-data">\n  <input type="hidden" name="course" value="html">\n  <label>Assignment <input type="file" name="assignment" accept=".html"></label>\n  <button type="submit">Upload</button>\n</form>',
- 'Файл в этой демонстрации никуда не отправляется. hidden можно изменить; accept — подсказка, тип и размер файла проверяет сервер.',
- 'Bu namunada fayl hech qayerga yuborilmaydi. hiddenni o‘zgartirish mumkin; accept maslahat, fayl turi va hajmini server tekshiradi.'),
+('form-upload','file · enctype',
+ 'file выбирает файл. Чтобы файл ушёл на сервер, в form нужны method="post" и enctype="multipart/form-data" (упаковка «по частям»).',
+ 'file fayl tanlaydi. Fayl serverga ketishi uchun form da method="post" va enctype="multipart/form-data" («qismlarga bo‘lib» joylash) kerak.',
+ '<form method="post" action="/upload/" enctype="multipart/form-data">\n  <p>\n    <label for="assignment">Assignment</label>\n    <input type="file" id="assignment" name="assignment">\n  </p>\n  <button type="submit">Upload</button>\n</form>',
+ 'Файл в этой демонстрации никуда не отправляется. Без enctype сервер получит только имя файла.',
+ 'Bu namunada fayl hech qayerga yuborilmaydi. enctype bo‘lmasa, server faqat fayl nomini oladi.'),
 ]
 
 # Revision 2: one element per entry. The table example and Russian table

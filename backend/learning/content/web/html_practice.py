@@ -393,3 +393,7 @@ PRACTICE = tuple(
     (slug, (tasks[0], tasks[1], SALE, tasks[3], BLOCKS)) if slug == 'html-task-paths' else (slug, tasks)
     for slug, tasks in PRACTICE
 )
+
+# 2026-11-20: form tasks of HTML 05/06 in the login-form style (label for + id, one tag per line).
+from .html_form_tasks import PRACTICE_FORMS, apply  # noqa: E402
+PRACTICE = apply(PRACTICE, PRACTICE_FORMS)

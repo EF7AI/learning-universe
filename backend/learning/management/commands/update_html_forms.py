@@ -3,7 +3,7 @@
 HTML 05: list of input types (two screens after the type lab), first screen in the login-form style.
 HTML 06: checkbox/radio and textarea in the login-form style, textarea attributes as a list,
 simpler select value; upload: enctype = «packing in parts», hidden = {% csrf_token %}; fieldset screen and the readonly/disabled count question removed.
-Practice html-task-form-choices 1–2 without fieldset. Homework task 3 (registration form)
+Practice html-task-form-choices 1–2 without fieldset; all form tasks in the login-form style (html_form_tasks.py), no hidden field. Homework task 3 (registration form)
 is installed with `update_html_homework --lesson 6`. Idempotent; a one-time JSON backup is written.
 """
 from django.conf import settings
@@ -11,6 +11,7 @@ from django.core import serializers
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
+from learning.content.html_reference import ENTRIES as REFERENCE_ENTRIES
 from learning.content.web.html_practice import PRACTICE
 from learning.content.web.html_revision import HTML_LESSONS
 from learning.models import BlockTranslation, Content, LessonBlock
@@ -21,7 +22,8 @@ SYNCED = {
     'html-form-choices': ('choices', 'select', 'textarea', 'upload'),
 }
 REMOVED = {'html-form-choices': ('group', 'successful-fields')}
-PRACTICE_SLUG, PRACTICE_NUMBERS = 'html-task-form-choices', (1, 2)
+from learning.content.web.html_form_tasks import PRACTICE_FORMS  # noqa: E402
+PRACTICE_TASKS = {('html-task-form-choices', 1), ('html-task-form-choices', 2), *PRACTICE_FORMS}
 
 
 class Command(BaseCommand):
@@ -29,7 +31,7 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
-        slugs = (*SYNCED, PRACTICE_SLUG)
+        slugs = (*SYNCED, *{slug for slug, _ in PRACTICE_TASKS})
         items = {c.slug: c for c in Content.objects.select_for_update().filter(slug__in=slugs)}
         self.backup(items.values())
         changed = 0
@@ -44,7 +46,9 @@ class Command(BaseCommand):
                 if data['key'] in keys:
                     changed += self.sync(item, data, order)
             self.compact(item, order)
-        changed += self.practice(items[PRACTICE_SLUG])
+        for slug, number in sorted(PRACTICE_TASKS):
+            changed += self.practice(items[slug], slug, number)
+        changed += self.reference()
         self.stdout.write(self.style.SUCCESS(f'HTML forms: {changed} records changed.'))
 
     def sync(self, item, data, order):
@@ -82,25 +86,41 @@ class Command(BaseCommand):
             block.position = number
             block.save(update_fields=['position'])
 
-    def practice(self, item):
+    def practice(self, item, slug, number):
         changed = 0
-        tasks = dict(PRACTICE)[PRACTICE_SLUG]
-        for number in PRACTICE_NUMBERS:
-            data, prefix = tasks[number - 1], f'task-{number:02}'
-            target = item.blocks.get(key=prefix + '-target')
-            if target.code != data['html']:
-                target.code = data['html']
-                target.full_clean()
-                target.save(update_fields=['code'])
+        data, prefix = dict(PRACTICE)[slug][number - 1], f'task-{number:02}'
+        target = item.blocks.get(key=prefix + '-target')
+        if target.code != data['html']:
+            target.code = data['html']
+            target.full_clean()
+            target.save(update_fields=['code'])
+            changed += 1
+        for block, texts in ((target, {'ru': data['ru'], 'uz': data['uz']}),
+                             (item.blocks.get(key=prefix + '-instructions'),
+                              {'ru': '\n'.join(data['ru_steps']), 'uz': '\n'.join(data['uz_steps'])})):
+            for tr in block.translations.all():
+                if tr.text != texts[tr.language]:
+                    tr.text = texts[tr.language]
+                    tr.save(update_fields=['text'])
+                    changed += 1
+        return changed
+
+    def reference(self):
+        """Reference entry form-upload without the hidden field."""
+        key, title, ru, uz, code, note_ru, note_uz = next(e for e in REFERENCE_ENTRIES if e[0] == 'form-upload')
+        block = LessonBlock.objects.get(content__slug='html-reference', key=key)
+        changed = 0
+        if block.code != code:
+            block.code = code
+            block.full_clean()
+            block.save(update_fields=['code'])
+            changed += 1
+        for tr in block.translations.all():
+            text, hint = (title + '\n' + (ru if tr.language == 'ru' else uz)), (note_ru if tr.language == 'ru' else note_uz)
+            if tr.text != text or tr.hint != hint:
+                tr.text, tr.hint = text, hint
+                tr.save(update_fields=['text', 'hint'])
                 changed += 1
-            for block, texts in ((target, {'ru': data['ru'], 'uz': data['uz']}),
-                                 (item.blocks.get(key=prefix + '-instructions'),
-                                  {'ru': '\n'.join(data['ru_steps']), 'uz': '\n'.join(data['uz_steps'])})):
-                for tr in block.translations.all():
-                    if tr.text != texts[tr.language]:
-                        tr.text = texts[tr.language]
-                        tr.save(update_fields=['text'])
-                        changed += 1
         return changed
 
     def backup(self, items):

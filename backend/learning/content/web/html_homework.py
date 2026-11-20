@@ -236,3 +236,7 @@ HOMEWORK = tuple(
 # 2026-11-14: Evol-style redesign replaces whole homework sets lesson by lesson.
 from .html_homework_v2 import REDESIGNED  # noqa: E402
 HOMEWORK = tuple((slug, REDESIGNED.get(slug, tasks)) for slug, tasks in HOMEWORK)
+
+# 2026-11-20: form homework of HTML 05/06 in the login-form style, no hidden field.
+from .html_form_tasks import HOMEWORK_FORMS, apply  # noqa: E402
+HOMEWORK = apply(HOMEWORK, HOMEWORK_FORMS)
