@@ -289,31 +289,43 @@ PRACTICE = (
     )),
     ('html-task-form-choices', (
         task('Выбор времени', 'Vaqt tanlash',
-             ('Соберите форму с двумя группами radio. В Class Time три варианта, в Room два.', 'Внутри каждой группы используйте общий name, а между группами разные имена. Начальные варианты Morning и Room A.', 'Проверьте, что смена времени не меняет комнату.'),
-             ('Ikkita radio guruhli forma tuzing. Class Time da uchta, Room da ikkita variant bo‘lsin.', 'Har guruh ichida umumiy name, guruhlar orasida turli nom ishlating. Avval Morning va Room A tanlansin.', 'Vaqtni almashtirish xonani o‘zgartirmasligini tekshiring.'),
+             ('Соберите форму с двумя группами radio. В Class Time три варианта, в Room два. Над каждой группой — её название абзацем.', 'Внутри каждой группы используйте общий name, а между группами разные имена. Начальные варианты Morning и Room A.', 'Проверьте, что смена времени не меняет комнату.'),
+             ('Ikkita radio guruhli forma tuzing. Class Time da uchta, Room da ikkita variant bo‘lsin. Har guruh ustida uning nomi abzats bilan yozilsin.', 'Har guruh ichida umumiy name, guruhlar orasida turli nom ishlating. Avval Morning va Room A tanlansin.', 'Vaqtni almashtirish xonani o‘zgartirmasligini tekshiring.'),
              """<form>
-  <fieldset>
-    <legend>Class Time</legend>
-    <label><input type="radio" name="time" value="morning" checked> Morning</label>
-    <label><input type="radio" name="time" value="noon"> Noon</label>
-    <label><input type="radio" name="time" value="evening"> Evening</label>
-  </fieldset>
-  <fieldset>
-    <legend>Room</legend>
-    <label><input type="radio" name="room" value="a" checked> Room A</label>
-    <label><input type="radio" name="room" value="b"> Room B</label>
-  </fieldset>
+  <p>Class Time</p>
+  <p>
+    <input type="radio" id="morning" name="time" value="morning" checked>
+    <label for="morning">Morning</label>
+    <input type="radio" id="noon" name="time" value="noon">
+    <label for="noon">Noon</label>
+    <input type="radio" id="evening" name="time" value="evening">
+    <label for="evening">Evening</label>
+  </p>
+  <p>Room</p>
+  <p>
+    <input type="radio" id="room-a" name="room" value="a" checked>
+    <label for="room-a">Room A</label>
+    <input type="radio" id="room-b" name="room" value="b">
+    <label for="room-b">Room B</label>
+  </p>
 </form>"""),
         task('Настройки рассылки', 'Xabar sozlamalari',
-             ('Сделайте три независимых флажка News, Tips и Events внутри группы Email Updates.', 'По умолчанию отметьте только News. Поставьте флажки на отдельных строках.', 'Добавьте Save и Reset. Отметьте все три, затем верните начальное состояние.'),
-             ('Email Updates guruhida News, Tips va Events uchun uchta mustaqil katak yarating.', 'Avval faqat News belgilansin. Kataklarni alohida qatorga qo‘ying.', 'Save va Reset qo‘shing. Uchalasini belgilab, boshlang‘ich holatga qayting.'),
+             ('Под заголовком Email Updates сделайте три независимых флажка: News, Tips и Events.', 'По умолчанию отметьте только News. Поставьте флажки на отдельных строках.', 'Добавьте Save и Reset. Отметьте все три, затем верните начальное состояние.'),
+             ('Email Updates sarlavhasi ostida uchta mustaqil katak yarating: News, Tips va Events.', 'Avval faqat News belgilansin. Kataklarni alohida qatorga qo‘ying.', 'Save va Reset qo‘shing. Uchalasini belgilab, boshlang‘ich holatga qayting.'),
              """<form>
-  <fieldset>
-    <legend>Email Updates</legend>
-    <p><label><input type="checkbox" name="news" value="yes" checked> News</label></p>
-    <p><label><input type="checkbox" name="tips" value="yes"> Tips</label></p>
-    <p><label><input type="checkbox" name="events" value="yes"> Events</label></p>
-  </fieldset>
+  <h3>Email Updates</h3>
+  <p>
+    <input type="checkbox" id="news" name="news" value="yes" checked>
+    <label for="news">News</label>
+  </p>
+  <p>
+    <input type="checkbox" id="tips" name="tips" value="yes">
+    <label for="tips">Tips</label>
+  </p>
+  <p>
+    <input type="checkbox" id="events" name="events" value="yes">
+    <label for="events">Events</label>
+  </p>
   <button type="submit">Save</button>
   <button type="reset">Reset</button>
 </form>"""),

@@ -30,12 +30,18 @@ EXAMPLES = {
     ('html-paths', 'child'): ('<a href="pages/about.html">About the club</a>', ''),
     ('html-tables', 'data'): (TABLE, ''),
     ('html-tables', 'borders'): (TABLE.replace('<table>', '<table border="3">'), ''),
-    ('html-forms', 'journey'): ('<form>\n  <label>Name <input name="name"></label>\n  <button type="submit">Join</button>\n</form>', ''),
+    ('html-forms', 'journey'): ('<form>\n  <p>\n    <label for="name">Name</label>\n    <input id="name" name="name">\n  </p>\n  <button type="submit">Join</button>\n</form>', ''),
+    ('html-form-choices', 'choices'): (
+        '<p>\n  <input type="checkbox" id="notes" name="notes" value="yes">\n  <label for="notes">Send notes</label>\n</p>\n'
+        '<p>\n  <input type="radio" id="ru" name="language" value="ru" checked>\n  <label for="ru">RU</label>\n'
+        '  <input type="radio" id="uz" name="language" value="uz">\n  <label for="uz">UZ</label>\n</p>', '',
+    ),
+    ('html-form-choices', 'textarea'): (
+        '<p>\n  <label for="comment">Comment</label><br>\n  <textarea id="comment" name="comment" rows="3" cols="30"></textarea>\n</p>\n'
+        '<p>\n  <label for="course">Course</label>\n  <input id="course" name="course" value="HTML" readonly>\n</p>', '',
+    ),
     ('html-form-choices', 'upload'): (
-        '<form method="post" enctype="multipart/form-data">\n'
-        '  <label>Photo <input type="file" name="photo"></label>\n'
-        '  <input type="hidden" name="course" value="html">\n'
-        '  <button type="submit">Send</button>\n</form>', '',
+        '<form method="post" enctype="multipart/form-data">\n  <p>\n    <label for="photo">Photo</label>\n    <input type="file" id="photo" name="photo">\n  </p>\n  <input type="hidden" name="course" value="html">\n  <button type="submit">Send</button>\n</form>', '',
     ),
 }
 

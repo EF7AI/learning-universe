@@ -272,17 +272,26 @@ CHOICES = (
        '  <p>\n    <label><input type="checkbox" name="sport"> Sport</label>\n    <label><input type="checkbox" name="music"> Music</label>\n    <label><input type="checkbox" name="art"> Art</label>\n  </p>\n'
        '  <p>\n    <label for="about">About you</label><br>\n    <textarea id="about" name="about" rows="4"></textarea>\n  </p>\n  <button type="submit">Send</button>\n</form>',
        'form select option checkbox textarea label button'),
-    hw('Бронь столика', 'Stol band qilish',
-       ('Сверстайте форму Book a Table из двух групп полей с названиями: Guest (имя и телефон) и Table (сколько гостей и где сидеть).',
-        'Число гостей — выпадающий список от 1 до 4. Место — Inside или Terrace, только один вариант.'),
-       ('Ikki nomlangan maydon guruhidan iborat Book a Table formasini yarating: Guest (ism va telefon) va Table (mehmonlar soni va qayerda o‘tirish).',
-        'Mehmonlar soni — 1 dan 4 gacha ochiladigan ro‘yxat. Joy — Inside yoki Terrace, faqat bitta variant.'),
-       '<h1>Book a Table</h1>\n<form>\n  <fieldset>\n    <legend>Guest</legend>\n    <p><label>Name <input type="text" name="name"></label></p>\n'
-       '    <p><label>Phone <input type="text" name="phone"></label></p>\n  </fieldset>\n  <fieldset>\n    <legend>Table</legend>\n'
-       '    <p>\n      <label>Guests\n        <select name="guests">\n          <option>1</option>\n          <option>2</option>\n          <option>3</option>\n          <option>4</option>\n        </select>\n      </label>\n    </p>\n'
-       '    <p>\n      <label><input type="radio" name="place" value="inside" checked> Inside</label>\n      <label><input type="radio" name="place" value="terrace"> Terrace</label>\n    </p>\n'
-       '  </fieldset>\n  <button type="submit">Book</button>\n</form>',
-       'form fieldset legend label input select option radio button'),
+    hw('Форма регистрации', 'Ro‘yxatdan o‘tish formasi',
+       ('Сверстайте форму Sign Up точь-в-точь как в образце: имя, фамилия, пол (выпадающий список), дата рождения, номер телефона, аватар, почта, пароль и повтор пароля, галочка Remember me и две кнопки.',
+        'Для каждого поля подберите подходящий type и свою подпись label. Подсказки внутри полей — через placeholder.',
+        'Обязательными сделайте Name, Number, Mail, Password и Repeat password. Форма отправляет файл, поэтому нужны `method="post"` и `enctype`.'),
+       ('Sign Up formasini namunadagidek yarating: ism, familiya, jins (ochiladigan ro‘yxat), tug‘ilgan sana, telefon raqami, avatar, pochta, parol va parolni takrorlash, Remember me katagi va ikkita tugma.',
+        'Har bir maydonga mos type va o‘z label yozuvini tanlang. Maydon ichidagi maslahatlar — placeholder orqali.',
+        'Name, Number, Mail, Password va Repeat password majburiy bo‘lsin. Forma fayl yuboradi, shuning uchun `method="post"` va `enctype` kerak.'),
+       '<h1>Sign Up</h1>\n<form method="post" enctype="multipart/form-data">\n'
+       '  <p>\n    <label for="name">Name</label>\n    <input type="text" id="name" name="name" placeholder="type your name" required>\n  </p>\n'
+       '  <p>\n    <label for="last_name">Last name</label>\n    <input type="text" id="last_name" name="last_name" placeholder="type your last name">\n  </p>\n'
+       '  <p>\n    <label for="gender">Choose your gender</label>\n    <select id="gender" name="gender">\n      <option value="man">Man</option>\n      <option value="woman">Woman</option>\n    </select>\n  </p>\n'
+       '  <p>\n    <label for="birthday">Choose your birthday</label>\n    <input type="date" id="birthday" name="birthday">\n  </p>\n'
+       '  <p>\n    <label for="number">Number</label>\n    <input type="tel" id="number" name="number" placeholder="type your number" required>\n  </p>\n'
+       '  <p>\n    <label for="avatar">Avatar</label>\n    <input type="file" id="avatar" name="avatar">\n  </p>\n'
+       '  <p>\n    <label for="email">Mail</label>\n    <input type="email" id="email" name="email" placeholder="type your email" required>\n  </p>\n'
+       '  <p>\n    <label for="password">Password</label>\n    <input type="password" id="password" name="password" placeholder="create new password" required>\n  </p>\n'
+       '  <p>\n    <label for="password2">Repeat password</label>\n    <input type="password" id="password2" name="password2" placeholder="repeat your password" required>\n  </p>\n'
+       '  <p>\n    <input type="checkbox" id="remember_me" name="remember_me">\n    <label for="remember_me">Remember me</label>\n  </p>\n'
+       '  <button type="submit">Sign up</button>\n  <button type="reset">Cancel</button>\n</form>',
+       'form label input text select option date tel file email password checkbox placeholder required button'),
     hw('Сдача домашнего задания', 'Uy vazifasini topshirish',
        ('Сделайте форму Send Homework: выбор урока из списка, поле для файла и кнопка Upload.',
         'Форма отправляет файл, поэтому нужны method="post" и enctype. Добавьте скрытое поле group со значением A1 — ученик его не видит, но сервер получит.'),

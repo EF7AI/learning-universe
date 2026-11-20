@@ -86,7 +86,11 @@ basic_forms = lesson(
                'Forma maydonlarni birlashtiradi\nform ichida maydonlar va tugmalar turadi. Name yozuvini bosing: bog‘langan yozuv fokusni maydonga o‘tkazadi. Matn kiritib, boshlang‘ich holatga qaytish uchun Resetni bosing. Yuborishni keyingi darsda ko‘ramiz.',
                '<form>\n  <label for="name">Name</label>\n  <input id="name" name="name" required>\n  <button type="submit">Join</button>\n  <button type="reset">Reset</button>\n</form>',
                topics=('form-container',)),
-        *screens(FORMS, 'label', 'names', 'types', 'validation', 'buttons'),
+        *screens(FORMS, 'label', 'names', 'types'),
+        # Owner 2026-11-20: list of input types as in his RU slides (text comes from html_explanations.txt).
+        screen('input-types', 'explanation', 'Типы input', 'input turlari'),
+        screen('input-types-more', 'explanation', 'Типы input', 'input turlari'),
+        *screens(FORMS, 'validation', 'buttons'),
         screen('summary', 'summary',
                'Читаемые поля и проверка ввода\nlabel объясняет назначение поля. id связывает его с подписью, name даёт имя данным, value хранит значение. Тип поля и required помогают браузеру проверить ввод. Во второй части добавим группы выбора и разберём отправку.',
                'Tushunarli maydonlar va kiritishni tekshirish\nlabel maydon vazifasini tushuntiradi. id uni yozuvga bog‘laydi, name maʼlumotga nom beradi, value qiymatni saqlaydi. Maydon turi va required brauzerga kiritishni tekshirishda yordam beradi. Ikkinchi qismda tanlovlar va yuborishni ko‘ramiz.'),
@@ -101,11 +105,7 @@ form_choices = lesson(
     'Различать radio и checkbox, применять select и textarea, читать пары name=value и различать GET/POST.',
     'Radio va checkboxni ajratish, select va textareani qo‘llash, name=value juftlarini o‘qish va GET/POSTni farqlash.', [
         *screens(FORMS, 'choices', 'select', 'textarea'),
-        screen('group', 'code',
-               'Общая подпись для группы\nfieldset объединяет связанные поля, а legend называет всю группу. У каждой кнопки radio остаётся своя подпись. Попробуйте переключить занятие.',
-               'Guruh uchun umumiy yozuv\nfieldset bog‘liq maydonlarni birlashtiradi, legend esa butun guruhga nom beradi. Har radio tugmasining o‘z yozuvi qoladi. Mashg‘ulotni almashtirib ko‘ring.',
-               '<fieldset>\n  <legend>Pick a lesson</legend>\n  <label><input type="radio" name="lesson" value="html" checked> HTML</label>\n  <label><input type="radio" name="lesson" value="css"> CSS</label>\n</fieldset>'),
-        *screens(FORMS, 'form', 'upload', 'successful-fields', 'workshop', 'summary'),
+        *screens(FORMS, 'form', 'upload', 'workshop', 'summary'),
     ],
 )
 

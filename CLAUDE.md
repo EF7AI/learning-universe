@@ -45,6 +45,7 @@ Read `AGENTS.md` first (project rules and the full history of approved decisions
 ## Status (2026-11-14)
 - HTML 01–06 audited against slides and extended (text formatting, comments, lorem, target, semantic tags on the owner's logoipsum mock-up, login form). Commands: `update_html_additions`, `update_html_homework --lesson N`.
 - All 30 HTML homework tasks redesigned (`content/web/html_homework_v2.py`).
+- HTML forms (owner 2026-11-20): NO fieldset/legend. Form code always in the login-form style: each field in its own `<p>`, `label for` + `id`, one tag per line. Attribute/type overviews as one-line lists like his slides. `update_html_forms` installs it.
 - CSS 01–10 rewritten + Practice/homework (3+3): `update_css_lesson --lesson N`, `update_css_tasks`.
 - Python: gap sections (`content/python/gaps.py`, `add_python_details`) and new homework tasks 1–5 in all 23 lessons (`python_tasks/homework.py`, `update_python_homework`).
 - Bulma 01–02 revised 2026-11-14 (content/bulma_revision.py, `update_bulma`): Теория/Практика format, practice bulma-practice-01/02, homework texts, 21 reference entries. Awaiting owner review in class.
