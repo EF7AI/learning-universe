@@ -3,6 +3,14 @@ from .common import lesson, screen, lab, check
 
 PAGE = '<h1>My Blog</h1>\n<p>Hello! This is my first page.</p>'
 
+HEAD = ('<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n'
+        '  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>Document</title>\n')
+
+
+def page(style='', body=''):
+    """Full standard page; `style` goes into head, `body` into body. New lines are marked (config.added)."""
+    return HEAD + style + '</head>\n<body>\n' + body + '</body>\n</html>'
+
 LESSON = lesson(7, 'css-start', 'Подключение и правила CSS', 'CSS ulash va qoidalari',
  'Узнаем, что такое CSS, из каких частей состоит правило и тремя способами подключим стили к странице.',
  'CSS nima ekanini, qoida qanday qismlardan iboratligini bilib olamiz va uslublarni sahifaga uch usulda ulaymiz.',
@@ -49,7 +57,7 @@ LESSON = lesson(7, 'css-start', 'Подключение и правила CSS', 
   '2-usul: head ichidagi style tegi\n'
   'Qoidalarni to‘g‘ridan-to‘g‘ri HTML da, `<head>` dagi `<style>` tegi ichida yozish mumkin. Ular faqat **shu** sahifaga taʼsir qiladi.\n'
   'Tezkor misol uchun qulay, lekin sayt uchun alohida fayl yaxshiroq.',
-  '<!-- in <head> -->\n<style>\n  p { color: green; }\n</style>\n<p>Styles inside the page.</p>', 'p { color: green; }'),
+  page(style='  <style>\n    p { color: green; }\n  </style>\n', body='  <p>Styles inside the page.</p>\n')),
  screen('inline', 'code',
   'Способ 3: атрибут style\n'
   '**Inline-стиль** (стиль в строке) пишется прямо в теге через атрибут `style`. Он действует только на **один** элемент.\n'
@@ -57,7 +65,7 @@ LESSON = lesson(7, 'css-start', 'Подключение и правила CSS', 
   '3-usul: style atributi\n'
   '**Inline uslub** (qatordagi uslub) to‘g‘ridan-to‘g‘ri tegga `style` atributi orqali yoziladi. U faqat **bitta** elementga taʼsir qiladi.\n'
   'Kuch tartibini eslab qoling: inline hammadan kuchli, lekin bunday yozish noqulay — har elementni qo‘lda o‘zgartirish kerak.',
-  '<p style="color: red;">Only this paragraph is red.</p>\n<p>This one is normal.</p>'),
+  page(body='  <p style="color: red;">Only this paragraph is red.</p>\n  <p>This one is normal.</p>\n')),
  screen('check-link', 'explanation',
   'Стили не работают? Проверьте три вещи\n'
   '1. Файл называется именно `style.css` и лежит **рядом** с `index.html`.\n'
@@ -102,3 +110,11 @@ LESSON = lesson(7, 'css-start', 'Подключение и правила CSS', 
   '`selektor { xususiyat: qiymat; }` — `:` va `;` ni unutmang. Ulash: `<link>` orqali alohida fayl (asosiy usul), `<style>` tegi, `style` atributi.\n'
   'Keyingi mavzu — kerakli elementni qanday tanlash: teglar, klasslar va id.'),
 ])
+
+
+# Way 2 and way 3: mark the new lines green (owner, 2026-11-25).
+for _block in LESSON['blocks']:
+    if _block['key'] == 'style-tag':
+        _block['config']['added'] = [7, 8, 9]
+    elif _block['key'] == 'inline':
+        _block['config']['added'] = [9]

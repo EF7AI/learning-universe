@@ -1,6 +1,6 @@
 """CSS 02 · Selectors — rewritten 2026-11-14 in the owner's style (slides css-01: selector types).
 
-Owner decision: no attribute selectors and no detailed cascade/specificity.
+Owner decision: no attribute selectors. Specificity as (id, class, tag) added 2026-11-25 at the owner's request.
 """
 from .common import lesson, screen, check
 
@@ -77,6 +77,24 @@ LESSON = lesson(8, 'css-selectors', 'Селекторы: теги, классы 
   'Bu yerda abzats ikki rang oladi. Faylda **pastroqdagi** qoida yutadi — abzats yashil.\n'
   'Klassli qoida tegli qoidadan kuchli, id esa klassdan kuchli. Oddiy tartibni eslab qoling: teg < klass < id.',
   '<p>Which color am I?</p>', 'p { color: red; }\np { color: green; }'),
+ screen('specificity', 'code',
+  'Кто сильнее: приоритет селектора\n'
+  'Силу селектора называют **специфичностью** (приоритетом). Её записывают тремя числами: **(id, класс, тег)**. В VS Code наведите мышку на селектор — увидите эти числа.\n'
+  '`h1` — (0, 0, 1): один тег.\n'
+  '`.title` — (0, 1, 0): один класс.\n'
+  '`#main` — (1, 0, 0): один id.\n'
+  '`#main .title h1` — (1, 1, 1): h1 внутри .title внутри #main.\n'
+  'Сравниваем слева направо: сначала id, потом классы, потом теги. Один id сильнее любого количества классов. Поэтому заголовок зелёный, хотя правило `#main` написано первым.\n'
+  'Числа равны — побеждает правило ниже в файле. Атрибут `style="..."` сильнее всех.',
+  'Kim kuchli: selektor ustuvorligi\n'
+  'Selektor kuchi **spetsifiklik** (ustuvorlik) deyiladi. U uchta son bilan yoziladi: **(id, klass, teg)**. VS Code da sichqonchani selektor ustiga olib boring — shu sonlarni ko‘rasiz.\n'
+  '`h1` — (0, 0, 1): bitta teg.\n'
+  '`.title` — (0, 1, 0): bitta klass.\n'
+  '`#main` — (1, 0, 0): bitta id.\n'
+  '`#main .title h1` — (1, 1, 1): #main ichidagi .title ichidagi h1.\n'
+  'Chapdan o‘ngga solishtiramiz: avval id, keyin klasslar, keyin teglar. Bitta id istalgan miqdordagi klassdan kuchli. Shuning uchun sarlavha yashil, garchi `#main` qoidasi birinchi yozilgan bo‘lsa ham.\n'
+  'Sonlar teng bo‘lsa — faylda pastdagi qoida yutadi. `style="..."` atributi hammadan kuchli.',
+  '<h1 id="main" class="title">Which color am I?</h1>', '#main { color: green; }\n.title { color: red; }\nh1 { color: blue; }'),
  check('matches', 'Сколько элементов выберет селектор?\nНа странице: `<p class="note">`, `<p>`, `<div class="note">`. Сколько элементов выберет `.note`? Введите число.',
   'Selektor nechta elementni tanlaydi?\nSahifada: `<p class="note">`, `<p>`, `<div class="note">`. `.note` nechta elementni tanlaydi? Sonni kiriting.',
   2, '.note выбирает все элементы с классом note, неважно какой это тег.', '.note teg qanday bo‘lishidan qatʼi nazar, note klassli barcha elementlarni tanlaydi.'),

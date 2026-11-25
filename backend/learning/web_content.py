@@ -17,6 +17,9 @@ def validate_config(config):
     for field in ('css','comparison_html','comparison_css','starter_css','starter_html'):
         if field in config and (not isinstance(config[field],str) or len(config[field])>20000):
             raise ValidationError({'config':f'Invalid {field}.'})
+    for field in ('added','comparison_added'):
+        if field in config and (not isinstance(config[field],list) or len(config[field])>80 or any(not isinstance(x,int) or isinstance(x,bool) or not 1<=x<=200 for x in config[field])):
+            raise ValidationError({'config':'Invalid added line numbers.'})
     if 'lab' in config and (not isinstance(config['lab'],str) or config['lab'] not in LABS):
         raise ValidationError({'config':'Unknown interactive model.'})
     if 'topics' in config and (not isinstance(config['topics'],list) or len(config['topics'])>10 or any(not isinstance(x,str) or not re.fullmatch(r'[a-z0-9-]{1,80}',x) for x in config['topics'])):
@@ -49,4 +52,4 @@ def public_config(block):
         return {key:block.config[key] for key in ('output','steps','diagram','table','pdf_page','code_after','task_slug','expected_error','lesson_slug','oop_visual','practice_tab') if key in block.config}
     if block.content.subject.slug not in ('html','css','bulma'): return {}
     validate_config(block.config)
-    return {key:block.config[key] for key in ('slide_type','css','comparison_html','comparison_css','starter_css','starter_html','lab','topics','control','intro_scene','intro_chapter') if key in block.config}
+    return {key:block.config[key] for key in ('slide_type','css','comparison_html','comparison_css','starter_css','starter_html','lab','topics','control','intro_scene','intro_chapter','added','comparison_added') if key in block.config}

@@ -47,3 +47,4 @@
 
 /* Keyboard focus on an entry header stays inside it and does not cover the opened code. */
 .ref-summary:focus-visible{outline:2px solid var(--ring);outline-offset:-4px;border-radius:14px}
+.ref-code-line.is-added{background:#7ee2b82e;box-shadow:inset 3px 0 #7ee2b8;border-radius:4px}.ref-code-line.is-added .ref-line-number{color:#7ee2b8}

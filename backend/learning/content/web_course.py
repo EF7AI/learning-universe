@@ -10,4 +10,5 @@ from .web.lesson12 import LESSON as L12
 from .web.lesson14 import LESSON as L14
 from .web.lesson15 import LESSON as L15
 from .web.lesson16 import LESSON as L16
-LESSONS=[*HTML_LESSONS,L07,L08,L09,L10,L11,L12,L13,L14,L15,L16]
+from .web.css_pages import as_pages
+LESSONS=[*HTML_LESSONS,*(as_pages(l) for l in (L07,L08,L09,L10,L11,L12,L13,L14,L15,L16))]
