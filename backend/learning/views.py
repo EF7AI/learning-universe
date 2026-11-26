@@ -137,7 +137,7 @@ def content_detail(request,slug):
                 related.append({'slug':lesson.slug,'subject':lesson.subject.slug,'title':title.title,
                     'topics':{topic:b.key for b,_ in reversed(lesson_blocks) for topic in b.config.get('topics',[])}})
     return JsonResponse({'slug':item.slug,'subject':item.subject.slug,'kind':item.kind,'is_example':item.is_example,
-        'can_view_teacher_answers':item.subject.slug in ('python','django','bulma','oop') and item.kind=='exercise' and may_read_teacher_solutions(request.user),
+        'can_view_teacher_answers':item.subject.slug in ('python','django','bulma','oop','html','css') and item.kind=='exercise' and may_read_teacher_solutions(request.user),
         'related':related,'title':translation.title,'summary':translation.summary,'prerequisites':translation.prerequisites,'objectives':translation.objectives,
         'blocks':[{'key':block.key,'kind':block.kind,'text':text.text,'hint':text.hint,'code':block.code,
                    'visualization':block.visualization,'config':public_config(block)}

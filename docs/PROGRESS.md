@@ -804,3 +804,9 @@ Docker не установлен; PostgreSQL integration не запускала
 - Install: `update_css_pages` (idempotent, backup local-backups/css-before-2026-11-25-full-pages.json); CSS 01 way 2/3 also synced.
 - Python 01 «what-is-python»: interpreter paragraph rewritten from the owner's text (bytecode, .pyc, no .exe).
 - Removed the focus outline on large lesson containers (showed as vertical lines when taking a screenshot).
+- Python/OOP «Задачи»: buttons «Скачать задачи (Word)» (.docx built in the browser, frontend/src/taskExport.ts, no libraries) and «Копировать для Google Docs» (rich text). Layout like the owner's Google Doc: «N.k. Title», «УСЛОВИЕ ЗАДАЧИ», `code`, grey blocks for source / «Проверьте себя» / input / output, Python colours. No solutions. Teacher-only (can_view_teacher_answers). Owner account `farhod` made superuser 2026-11-25 (backup local-backups/local-before-farhod-superuser-2026-11-25.sqlite3); `farhod_review` is the older teacher account.
+- Teacher role: group «Учителя» (migration 0006, permission view_teachertasksolution). Teacher = staff + group + approved access → sees «Решение» and the export buttons. `manage.py make_teacher <username>` (`--remove`); or in /admin: «Статус персонала» + group «Учителя». Superuser sees everything anyway.
+
+## 2026-11-26 — HTML/CSS task export
+- Same two teacher buttons on every HTML/CSS practice and homework page (TaskView → HtmlPractice). Content: «N.k. Title», numbered steps, tags/properties hint, sample picture (PNG drawn in the browser: hidden iframe → SVG foreignObject → canvas; framed as a browser window — grey bar with three dots + border, owner asked so it stands out; body background moved to <html> so it fills the picture like on the site), for CSS the given HTML (+ starter CSS if any). HTML target code is the answer, so it is never exported.
+- Backend: `can_view_teacher_answers` now also true for html/css exercises (views.py). Files: `HTML-05-задачи.docx`, `CSS-03-домашнее-задание.docx`.

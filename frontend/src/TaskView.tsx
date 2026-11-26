@@ -8,6 +8,7 @@ import type {Language} from './worlds';
 import {previewDocument} from './HtmlPreview';
 import {WebExample} from './WebExample';
 import {TeacherSolution} from './TeacherSolution';
+import {TaskExportButtons} from './TaskExportButtons';
 import {readableHTML,readableCSS} from './readableCode';
 import './tasks.css';
 const CodeEditor=lazy(()=>import('./CodeEditor').then(module=>({default:module.CodeEditor})));
@@ -87,6 +88,7 @@ function HtmlPractice({lesson, language, embedded, state}: {lesson:Lesson;langua
  return <>
   {embedded?<h2>{displayTitle(lesson.subject,lesson.title)}</h2>:<h1>{displayTitle(lesson.subject,lesson.title)}</h1>}
   <p>{lesson.summary}</p>
+  {lesson.can_view_teacher_answers&&(lesson.subject==='html'||lesson.subject==='css')&&targets.length>0&&<TaskExportButtons lesson={lesson} language={language}/>}
   {!embedded&&lesson.related?.map(item=><a className="text-button" key={item.slug} href={`#/${item.subject}/lessons/${item.slug}`}><BookOpen size={16}/>{t.lesson}</a>)}
   <nav className="screen-index html-task-index" aria-label={language==='ru'?'Задачи урока':'Dars masalalari'}>
    {targets.map((target,i)=><button key={target.key} aria-pressed={index===i} onClick={()=>select(i)}>{i+1}. {target.text}</button>)}

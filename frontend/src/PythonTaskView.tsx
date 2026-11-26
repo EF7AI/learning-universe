@@ -9,6 +9,7 @@ import {PythonWorkspace} from './PythonWorkspace';
 import {TeacherSolution} from './TeacherSolution';
 import {Code} from './LessonView';
 import {OopInlineText} from './OopText';
+import {TaskExportButtons} from './TaskExportButtons';
 const taskLessons:Record<string,string>={'oop-practice-01':'oop-class-instance','oop-practice-02':'oop-methods-state','oop-practice-03':'oop-encapsulation-composition','oop-practice-04':'oop-inheritance','oop-practice-05':'oop-shop-project','oop-lesson-41-tasks':'oop-class-instance','oop-lesson-42-tasks':'oop-methods-state','oop-lesson-43-tasks':'oop-encapsulation-composition','oop-lesson-44-tasks':'oop-inheritance','oop-lesson-45-tasks':'oop-shop-project'};
 const legacySlugs=new Set(['oop-task-book','oop-task-phone','oop-task-errors']);
 export function PythonTaskView({slug,language,accessStatus,onBack,onLogin}:{slug:string;language:Language;accessStatus:string;onBack:()=>void;onLogin:()=>void}){
@@ -22,6 +23,7 @@ export function PythonTaskView({slug,language,accessStatus,onBack,onLogin}:{slug
  return <section className="lesson-shell lesson-oop python-task"><button className="text-button" onClick={onBack}><ArrowLeft size={18}/>{language==='ru'?'К задачам':'Masalalarga'}</button>
  {error?<><p role="alert">{error==='access_required'?t.locked:t.error}</p><button onClick={error==='access_required'?onLogin:()=>setRetry(n=>n+1)}>{error==='access_required'?t.login:t.retry}</button></>:lesson&&accessStatus==='approved'?<>
  <h1>{displayTitle(lesson.subject,lesson.title)}</h1><p className="python-task-summary">{lesson.summary}</p><a className="python-theory-link" href={`#/${lesson.subject}/lessons/${lesson.related?.[0]?.slug||taskLessons[requestSlug]||'oop-class-instance'}`}>{language==='ru'?'Повторить теорию':'Nazariyani takrorlash'}</a>
+ {lesson.can_view_teacher_answers&&instructions.length>0&&<TaskExportButtons lesson={lesson} language={language}/>}
  {instructions.map((instruction)=>{
   const key=instruction.key.replace(/-instructions$/,''),[title,...paragraphs]=instruction.text.split('\n\n');
   const starter=lesson.blocks.find(b=>b.key===key+'-starter'),source=lesson.blocks.find(b=>b.key===key+'-source'),check=lesson.blocks.find(b=>b.key===key+'-check');

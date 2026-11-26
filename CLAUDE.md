@@ -78,6 +78,9 @@ Read `AGENTS.md` first (project rules and the full history of approved decisions
 - Deployment not done: options discussed earlier = director's server (preferred if it has Linux/VPS + HTTPS + PostgreSQL + backups) or paid Render; free tier only for demos. Code goes via GitHub; the DB (accounts) is migrated separately. See docs/DEPLOY_PILOT.md. Don't deploy without the owner.
 - Ideas offered for luring students into free lesson 0, NOT approved yet: badge «Урок 0 — бесплатно» on the HTML «Уроки» card; hint in the login dialog for guests; a short Telegram link to lesson 0.
 
+## Accounts
+- `farhod` = owner, superuser since 2026-11-25. Teachers: `manage.py make_teacher <username>` (group «Учителя» + staff; needs approved access) → teacher solutions + task export (.docx / Google Docs copy; Python, OOP, HTML, CSS). `farhod_review` = older teacher account.
+
 ## Running
 - Backend: `DJANGO_DEBUG=1 LU_SQLITE=1 backend/.venv/bin/python backend/manage.py runserver 127.0.0.1:8000`
 - Frontend: `cd frontend && npm run dev -- --port 5173 --strictPort`
