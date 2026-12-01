@@ -812,5 +812,5 @@ Docker не установлен; PostgreSQL integration не запускала
 - Backend: `can_view_teacher_answers` now also true for html/css exercises (views.py). Files: `HTML-05-задачи.docx`, `CSS-03-домашнее-задание.docx`.
 
 ## 2026-12-01 — OOP 05 homework wording; solution label
-- `oop-lesson-45-tasks` (OOP 05, «Библиотека»): statements rewritten as numbered steps in words and terms (no ready code: «создайте для каждого объекта пустой список с названием books»), hints in the same style, RU+UZ. Installed by updating the 3 instruction blocks only (backup local-backups/local-before-oop05-homework-text-2026-12-01.sqlite3).
+- `oop-lesson-45-tasks` (OOP 05, «Библиотека»): statements rewritten as numbered steps that name the code directly (owner chose this «первый вариант»: `self.books = []`, `len(self.books) < self.max_books()`), hints in the same style, RU+UZ. Installed by updating the 3 instruction blocks only (backup local-backups/local-before-oop05-homework-text-2026-12-01.sqlite3).
 - Teacher solution label: «Решение · только для учителя» / «Yechim · faqat o‘qituvchi uchun».
