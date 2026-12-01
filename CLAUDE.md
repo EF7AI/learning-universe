@@ -79,7 +79,7 @@ Read `AGENTS.md` first (project rules and the full history of approved decisions
 - Ideas offered for luring students into free lesson 0, NOT approved yet: badge «Урок 0 — бесплатно» on the HTML «Уроки» card; hint in the login dialog for guests; a short Telegram link to lesson 0.
 
 ## Accounts
-- `farhod` = owner, superuser since 2026-11-25. Teachers: `manage.py make_teacher <username>` (group «Учителя» + staff; needs approved access) → teacher solutions + task export (.docx / Google Docs copy; Python, OOP, HTML, CSS). `farhod_review` = older teacher account.
+- `farhod` = owner, superuser since 2026-11-25. Teachers: `manage.py make_teacher <username>` (group «Учителя» + staff + approves site access, also for users created by hand in /admin) → teacher solutions + task export (.docx / Google Docs copy; Python, OOP, HTML, CSS). `farhod_review` = older teacher account.
 
 ## Running
 - Backend: `DJANGO_DEBUG=1 LU_SQLITE=1 backend/.venv/bin/python backend/manage.py runserver 127.0.0.1:8000`
