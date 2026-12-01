@@ -436,3 +436,7 @@ def collection_blocks(tasks):
             result.append(block(t['key'] + '-check', 'code', 'Проверь себя', 'O‘zingizni tekshiring', code=t['check']))
         result.append(block(t['key'] + '-starter', 'code', 'Ваш Python', 'Sizning Python', code=t['starter']))
     return result
+
+
+from learning.content.oop.homework_steps import apply as _steps  # noqa: E402
+HOMEWORK = _steps(1, HOMEWORK)

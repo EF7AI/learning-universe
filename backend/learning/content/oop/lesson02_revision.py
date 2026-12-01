@@ -363,3 +363,7 @@ HOMEWORK = [
   '', SHOPPING, '2\n0\n2\n', source=SHOPPING_BROKEN,
   hint=('Помощь: где создаётся список, есть ли `self` в `add`, `print` или `return` в `count`.', 'Yordam: ro‘yxat qayerda yaratiladi, `add` da `self` bormi, `count` da `print` yoki `return`.')),
 ]
+
+
+from learning.content.oop.homework_steps import apply as _steps  # noqa: E402
+HOMEWORK = _steps(2, HOMEWORK)

@@ -314,3 +314,7 @@ HOMEWORK = [
   '', ZOO, 'Rex Woof!\nMia Meow!\n', source=ZOO_BROKEN,
   hint=('Помощь: проверьте `super().__init__`, `self` в методах и родителя у `Cat`.', 'Yordam: `super().__init__`, metodlardagi `self` va `Cat` ning ota-klassini tekshiring.')),
 ]
+
+
+from learning.content.oop.homework_steps import apply as _steps  # noqa: E402
+HOMEWORK = _steps(4, HOMEWORK)

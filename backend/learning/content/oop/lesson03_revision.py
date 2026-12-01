@@ -279,3 +279,7 @@ HOMEWORK = [
   THERMO_CHECK, THERMO, 'Kitchen: 22 C\nKitchen: 25 C\nValueError\nKitchen: 25 C\n',
   hint=('Помощь: сначала проверка и `raise ValueError(...)`, потом `self.temp = temp`.', 'Yordam: avval tekshiruv va `raise ValueError(...)`, keyin `self.temp = temp`.')),
 ]
+
+
+from learning.content.oop.homework_steps import apply as _steps  # noqa: E402
+HOMEWORK = _steps(3, HOMEWORK)
