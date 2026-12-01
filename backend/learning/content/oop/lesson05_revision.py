@@ -266,21 +266,61 @@ print(b1)
 lib.return_book(b1, ali)
 lib.show()
 print(len(ali.books))'''
+# 2026-12-01 (owner): step-by-step statements in words and terms, no ready code.
 HOMEWORK = [
  task('book', ('Этап 1. Книга', '1-bosqich. Kitob'),
-  'Начинаем проект «Библиотека». Создайте `Book(title, author)`: при создании книга свободна — `is_available = True`. `__str__` возвращает `«Название», Автор`, а если книгу взяли — ещё ` (taken)` в конце.',
-  '«Kutubxona» loyihasini boshlaymiz. `Book(title, author)` ni yarating: yaratilganda kitob bo‘sh — `is_available = True`. `__str__` `«Nom», Muallif` ni qaytaradi, kitob olingan bo‘lsa — oxirida ` (taken)` ham.',
+  'Начинаем проект «Библиотека». Здесь нужен один класс — `Book` (книга).\n\n'
+  '1. Создайте класс `Book`. При создании объект получает два значения: название `title` и автора `author`. Сохраните их в атрибуты с такими же названиями.\n\n'
+  '2. Добавьте каждому объекту атрибут `is_available` со значением `True` (книга свободна). Его не передают при создании — каждая новая книга сразу свободна.\n\n'
+  '3. Метод `__str__` возвращает строку вида `«Название», Автор` — например, `«Little Prince», Antoine`.\n\n'
+  '4. Если атрибут `is_available` равен `False` (книгу взяли), в конец строки добавьте ` (taken)`.',
+  '«Kutubxona» loyihasini boshlaymiz. Bu yerda bitta klass kerak — `Book` (kitob).\n\n'
+  '1. `Book` klassini yarating. Yaratilganda obyekt ikkita qiymat oladi: nom `title` va muallif `author`. Ularni xuddi shunday nomli atributlarga saqlang.\n\n'
+  '2. Har bir obyektga `True` qiymatli `is_available` atributini qo‘shing (kitob bo‘sh). U yaratishda berilmaydi — har bir yangi kitob darhol bo‘sh.\n\n'
+  '3. `__str__` metodi `«Nom», Muallif` ko‘rinishidagi satrni qaytaradi — masalan, `«Little Prince», Antoine`.\n\n'
+  '4. Agar `is_available` atributi `False` bo‘lsa (kitob olingan), satr oxiriga ` (taken)` qo‘shing.',
   BOOK_CHECK, BOOK + '\n\n' + BOOK_CHECK, '«Little Prince», Antoine\nTrue\n«Little Prince», Antoine (taken)\n',
-  hint=('Помощь: атрибут, который не приходит в скобках; `if` внутри `__str__` и `return`.', 'Yordam: qavsda kelmaydigan atribut; `__str__` ichida `if` va `return`.')),
+  hint=('Помощь: `is_available` задаётся в `__init__` сразу, без параметра. В `__str__` сначала соберите строку, потом проверьте атрибут через `if` и верните результат.',
+        'Yordam: `is_available` `__init__` ichida darhol, parametrsiz beriladi. `__str__` ichida avval satrni yig‘ing, keyin atributni `if` bilan tekshiring va natijani qaytaring.')),
  task('readers', ('Этап 2. Читатели', '2-bosqich. Kitobxonlar'),
-  'Скопируйте `Book` из этапа 1. Создайте `Reader(name)` со своим списком `books`. `max_books()` возвращает 2, `can_take()` — `True`, если книг меньше лимита. `Teacher(Reader)` может взять 5 книг — переопределите только `max_books()`.',
-  '1-bosqichdagi `Book` ni ko‘chiring. O‘z `books` ro‘yxati bor `Reader(name)` ni yarating. `max_books()` 2 ni qaytaradi, `can_take()` — kitoblar limitdan kam bo‘lsa `True`. `Teacher(Reader)` 5 ta kitob olishi mumkin — faqat `max_books()` ni qayta yozing.',
+  'Обычный читатель может держать у себя 2 книги, учитель — 5.\n\n'
+  '1. Скопируйте класс `Book` из этапа 1.\n\n'
+  '2. Создайте класс `Reader`. При создании объект получает имя `name` — сохраните его в атрибут. Также создайте для каждого объекта пустой список с названием `books` — здесь будут книги читателя.\n\n'
+  '3. Метод `max_books` возвращает `2` — столько книг можно держать одновременно.\n\n'
+  '4. Метод `can_take` возвращает `True`, если книг в списке `books` меньше, чем возвращает метод `max_books`; иначе — `False`.\n\n'
+  '5. Создайте класс `Teacher`, который наследует `Reader`. Переопределите в нём только метод `max_books` — пусть возвращает `5`. `can_take` писать заново не нужно.',
+  'Oddiy kitobxon o‘zida 2 ta kitob saqlashi mumkin, o‘qituvchi — 5 ta.\n\n'
+  '1. 1-bosqichdagi `Book` klassini ko‘chiring.\n\n'
+  '2. `Reader` klassini yarating. Yaratilganda obyekt `name` ismini oladi — uni atributga saqlang. Shuningdek, har bir obyekt uchun `books` nomli bo‘sh ro‘yxat yarating — bu yerda kitobxonning kitoblari bo‘ladi.\n\n'
+  '3. `max_books` metodi `2` ni qaytaradi — bir vaqtda shuncha kitob saqlash mumkin.\n\n'
+  '4. `can_take` metodi `books` ro‘yxatidagi kitoblar `max_books` metodi qaytargan sondan kam bo‘lsa `True`, aks holda `False` qaytaradi.\n\n'
+  '5. `Reader` dan meros oladigan `Teacher` klassini yarating. Unda faqat `max_books` metodini qayta yozing — `5` qaytarsin. `can_take` ni qaytadan yozish shart emas.',
   READERS_CHECK, BOOK + '\n\n\n' + READERS + '\n\n' + READERS_CHECK, '2 5\nFalse True\n0\n',
-  hint=('Помощь: `can_take()` вызывает `self.max_books()` — тогда учитель сам получит свой лимит.', 'Yordam: `can_take()` `self.max_books()` ni chaqiradi — shunda o‘qituvchi o‘z limitini o‘zi oladi.')),
+  hint=('Помощь: в `can_take` вызывайте метод `max_books` через `self` — тогда учитель сам получит свой лимит. Количество элементов в списке даёт `len`.',
+        'Yordam: `can_take` ichida `max_books` metodini `self` orqali chaqiring — shunda o‘qituvchi o‘z limitini o‘zi oladi. Ro‘yxatdagi elementlar sonini `len` beradi.')),
  task('library', ('Этап 3. Библиотека', '3-bosqich. Kutubxona'),
-  'Добавьте `Library` со своим списком `books`. `add_book(book)` — добавить. `give(book, reader)`: если книга занята — печатает `Book is taken`; если у читателя лимит — `Limit reached`; иначе книга становится занятой и попадает к читателю. `return_book(book, reader)` возвращает книгу. `show()` печатает только свободные книги.',
-  'O‘z `books` ro‘yxati bor `Library` ni qo‘shing. `add_book(book)` — qo‘shish. `give(book, reader)`: kitob band bo‘lsa — `Book is taken`; kitobxon limitga yetgan bo‘lsa — `Limit reached`; aks holda kitob band bo‘ladi va kitobxonga o‘tadi. `return_book(book, reader)` kitobni qaytaradi. `show()` faqat bo‘sh kitoblarni chiqaradi.',
+  'Библиотека хранит книги, выдаёт их читателям и принимает обратно.\n\n'
+  '1. Скопируйте классы `Book`, `Reader` и `Teacher` из этапов 1–2.\n\n'
+  '2. Создайте класс `Library`. Создайте для каждого объекта пустой список с названием `books` — это все книги библиотеки.\n\n'
+  '3. Метод `add_book` получает книгу и добавляет её в список `books`.\n\n'
+  '4. Метод `give` получает книгу и читателя. Проверьте по порядку:\n\n'
+  '— книга занята → напечатайте `Book is taken` и выйдите из метода;\n\n'
+  '— читатель не может взять ещё книгу (используйте его метод `can_take`) → напечатайте `Limit reached` и выйдите из метода;\n\n'
+  '— иначе отметьте книгу как занятую и добавьте её в список книг читателя.\n\n'
+  '5. Метод `return_book` получает книгу и читателя: уберите книгу из списка читателя и снова сделайте её свободной.\n\n'
+  '6. Метод `show` печатает только свободные книги.',
+  'Kutubxona kitoblarni saqlaydi, ularni kitobxonlarga beradi va qaytarib oladi.\n\n'
+  '1. 1–2-bosqichlardagi `Book`, `Reader` va `Teacher` klasslarini ko‘chiring.\n\n'
+  '2. `Library` klassini yarating. Har bir obyekt uchun `books` nomli bo‘sh ro‘yxat yarating — bu kutubxonaning barcha kitoblari.\n\n'
+  '3. `add_book` metodi kitobni oladi va uni `books` ro‘yxatiga qo‘shadi.\n\n'
+  '4. `give` metodi kitob va kitobxonni oladi. Tartib bilan tekshiring:\n\n'
+  '— kitob band → `Book is taken` ni chiqaring va metoddan chiqing;\n\n'
+  '— kitobxon yana kitob ololmaydi (uning `can_take` metodidan foydalaning) → `Limit reached` ni chiqaring va metoddan chiqing;\n\n'
+  '— aks holda kitobni band deb belgilang va kitobxonning kitoblar ro‘yxatiga qo‘shing.\n\n'
+  '5. `return_book` metodi kitob va kitobxonni oladi: kitobni kitobxon ro‘yxatidan olib tashlang va yana bo‘sh qiling.\n\n'
+  '6. `show` metodi faqat bo‘sh kitoblarni chiqaradi.',
   LIBRARY_CHECK, BOOK + '\n\n\n' + READERS + '\n\n\n' + LIBRARY + '\n\n' + LIBRARY_CHECK,
   'Book is taken\nLimit reached\n«Algorithms», Knuth\n«Little Prince», Antoine (taken)\n«Little Prince», Antoine\n«Algorithms», Knuth\n1\n',
-  hint=('Помощь: композиция (библиотека и читатель хранят книги), `if` + `return`, `list.remove`.', 'Yordam: kompozitsiya (kutubxona va kitobxon kitoblarni saqlaydi), `if` + `return`, `list.remove`.')),
+  hint=('Помощь: композиция — библиотека и читатель хранят объекты книг в своих списках. Выйти из метода раньше — `return`. Убрать элемент из списка — метод списка `remove`.',
+        'Yordam: kompozitsiya — kutubxona va kitobxon kitob obyektlarini o‘z ro‘yxatlarida saqlaydi. Metoddan oldinroq chiqish — `return`. Ro‘yxatdan elementni olib tashlash — ro‘yxatning `remove` metodi.')),
 ]

@@ -810,3 +810,7 @@ Docker не установлен; PostgreSQL integration не запускала
 ## 2026-11-26 — HTML/CSS task export
 - Same two teacher buttons on every HTML/CSS practice and homework page (TaskView → HtmlPractice). Content: «N.k. Title», numbered steps, tags/properties hint, sample picture (PNG drawn in the browser: hidden iframe → SVG foreignObject → canvas; framed as a browser window — grey bar with three dots + border, owner asked so it stands out; body background moved to <html> so it fills the picture like on the site), for CSS the given HTML (+ starter CSS if any). HTML target code is the answer, so it is never exported.
 - Backend: `can_view_teacher_answers` now also true for html/css exercises (views.py). Files: `HTML-05-задачи.docx`, `CSS-03-домашнее-задание.docx`.
+
+## 2026-12-01 — OOP 05 homework wording; solution label
+- `oop-lesson-45-tasks` (OOP 05, «Библиотека»): statements rewritten as numbered steps in words and terms (no ready code: «создайте для каждого объекта пустой список с названием books»), hints in the same style, RU+UZ. Installed by updating the 3 instruction blocks only (backup local-backups/local-before-oop05-homework-text-2026-12-01.sqlite3).
+- Teacher solution label: «Решение · только для учителя» / «Yechim · faqat o‘qituvchi uchun».
