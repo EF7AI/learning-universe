@@ -22,4 +22,5 @@ if settings.FRONTEND_DIST:
             response['Cache-Control'] = 'no-cache'
         return response
 
-    urlpatterns += [path('', frontend), path('<str:name>', frontend)]
+    # Exact paths only, so /admin (no slash) still gets Django's redirect to /admin/.
+    urlpatterns += [path(name, frontend, {'name': name}) for name in ROOT_FILES]
