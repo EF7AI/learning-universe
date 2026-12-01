@@ -82,7 +82,9 @@ class AccessLinkAdmin(admin.ModelAdmin):
             request.issued_access_token=prepare_link(obj,request.user)
         super().save_model(request,obj,form,change)
     def response_add(self,request,obj,post_url_continue=None):
-        url=f'{settings.FRONTEND_ORIGIN}/#/{obj.kind}/{request.issued_access_token}'
+        # Without FRONTEND_ORIGIN (single-host deploy) the link uses the address the admin is opened on.
+        origin=settings.FRONTEND_ORIGIN or request.build_absolute_uri('/').rstrip('/')
+        url=f'{origin}/#/{obj.kind}/{request.issued_access_token}'
         response=TemplateResponse(request,'admin/learning/access_link_created.html',{
             **self.admin_site.each_context(request),'title':'Ссылка создана / Havola yaratildi','link_url':url,'expires':obj.expires_at})
         add_never_cache_headers(response)

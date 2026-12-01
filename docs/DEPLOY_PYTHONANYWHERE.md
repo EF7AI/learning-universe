@@ -26,3 +26,4 @@ Address: https://ef7ai.pythonanywhere.com (account EF7AI). Later: the director's
 
 ## Live since 2026-12-01
 - https://ef7ai.pythonanywhere.com — Python 3.12, venv `~/.virtualenvs/lu`, env file `~/.lu_env` (+ `~/.lu_secret`), read-only deploy key on GitHub. Console commands: `source ~/.lu_env && cd ~/learning-universe/backend && ~/.virtualenvs/lu/bin/python manage.py …`.
+- WSGI env also needs `FRONTEND_ORIGIN=https://ef7ai.pythonanywhere.com` (full invite links in admin).
