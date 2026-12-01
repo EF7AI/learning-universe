@@ -32,10 +32,16 @@ SESSION_COOKIE_SAMESITE = 'Lax'
 SESSION_COOKIE_AGE = 60 * 60 * 8
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
-SECURE_SSL_REDIRECT = not DEBUG
+# Hosts that terminate HTTPS themselves (PythonAnywhere «Force HTTPS») set DJANGO_SSL_REDIRECT=0.
+SECURE_SSL_REDIRECT = not DEBUG and os.environ.get('DJANGO_SSL_REDIRECT', '1') == '1'
+if os.environ.get('DJANGO_BEHIND_PROXY') == '1':
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 SECURE_HSTS_SECONDS = 31536000 if not DEBUG else 0
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = 'DENY'
+
+# Built React app (frontend/dist) served by Django in a single-host deploy; empty locally (Vite serves it).
+FRONTEND_DIST = os.environ.get('FRONTEND_DIST', '')
 
 FRONTEND_ORIGIN = os.environ.get('FRONTEND_ORIGIN', 'http://127.0.0.1:5173' if DEBUG else '')
 
