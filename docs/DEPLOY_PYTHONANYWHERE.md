@@ -22,7 +22,7 @@ Address: https://ef7ai.pythonanywhere.com (account EF7AI). Later: the director's
 - Code: Bash console → `cd ~/learning-universe && git pull` → `migrate` → Reload in the Web tab.
 - Site (frontend) changes: rebuild locally and upload the new dist zip.
 - Lesson changes: run the same update command on the server. Do not replace the whole database: accounts created on the server would be lost.
-- Free plan: press «Run until 3 months from today» in the Web tab about once in 3 months.
+- Free plan: press «Run until 1 month from today» in the Web tab once a month (first deadline 2027-01-01; monthly calendar reminder on the 28th).
 
 ## Live since 2026-12-01
 - https://ef7ai.pythonanywhere.com — Python 3.12, venv `~/.virtualenvs/lu`, env file `~/.lu_env` (+ `~/.lu_secret`), read-only deploy key on GitHub. Console commands: `source ~/.lu_env && cd ~/learning-universe/backend && ~/.virtualenvs/lu/bin/python manage.py …`.
