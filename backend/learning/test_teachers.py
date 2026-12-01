@@ -20,7 +20,9 @@ class TeacherRoleTests(TestCase):
         call_command('make_teacher', 'teacher1', '--remove', stdout=StringIO())
         self.assertFalse(may_read_teacher_solutions(get_user_model().objects.get(pk=user.pk)))
 
-    def test_teacher_without_approved_access_sees_no_solutions(self):
+    def test_make_teacher_approves_access_of_a_user_created_in_admin(self):
         get_user_model().objects.create_user('teacher2', password='unused-test-value')
         call_command('make_teacher', 'teacher2', stdout=StringIO())
-        self.assertFalse(may_read_teacher_solutions(get_user_model().objects.get(username='teacher2')))
+        user = get_user_model().objects.get(username='teacher2')
+        self.assertEqual(AccessRequest.objects.get(user=user).status, 'approved')
+        self.assertTrue(may_read_teacher_solutions(user))
