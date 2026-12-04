@@ -19,7 +19,7 @@ LESSON = lesson(8, 'css-selectors', 'Селекторы: теги, классы 
   'Selektor — kimni o‘zgartiramiz\n'
   '**Selektor** (elementni tanlash) `{ }` dan oldin turadi va uslub qaysi elementlarga qo‘llanishini aytadi. Bugun besh turi: teg, klass, id, «blok ichida» va guruh.\n'
   'Eslab qoling: avval tanlaymiz, keyin o‘zgartiramiz.',
-  MENU, 'a { color: #555555; }\n.active { color: #e07a2e; font-weight: bold; }'),
+  MENU, 'a { color: #555555; }\n.active { color: #e07a2e; font-size: 20px; }'),
  screen('tag', 'code',
   'Селектор тега\n'
   '**Селектор тега** (имя тега без скобок) выбирает **все** такие элементы на странице. `p` — все абзацы, `h2` — все заголовки второго уровня.\n'
@@ -35,7 +35,7 @@ LESSON = lesson(8, 'css-selectors', 'Селекторы: теги, классы 
   'Klass selektori: nuqta\n'
   '**Klass** (elementlar guruhi uchun umumiy nom) HTML da beriladi: `class="btn"`. CSS da undan oldin **nuqta** qo‘yamiz: `.btn`.\n'
   'Bitta klassni ko‘p elementga berish mumkin. Eslab qoling: nuqta = klass, bu ishda eng ko‘p ishlatiladigan selektor.',
-  '<a class="btn">Buy</a>\n<a class="btn">Read</a>\n<a>Help</a>', '.btn {\n  background-color: #654296;\n  color: white;\n  padding: 6px 12px;\n}'),
+  '<a class="btn">Buy</a>\n<a class="btn">Read</a>\n<a>Help</a>', '.btn {\n  background-color: #654296;\n  color: white;\n}'),
  screen('id', 'code',
   'Селектор id: решётка\n'
   '**id** (уникальное имя одного элемента) задаётся так: `id="logo"`. В CSS перед ним ставим **решётку**: `#logo`.\n'
@@ -51,8 +51,8 @@ LESSON = lesson(8, 'css-selectors', 'Селекторы: теги, классы 
   'Klass yoki id\n'
   'A varianti: uchta blokda `.card` klassi — uchalasi bir xil. B varianti: `#main-card` faqat bitta blokda.\n'
   'Eslab qoling: **klass** — ko‘pchilik uchun («barcha kartalar»), **id** — bittasi uchun («shu karta»).',
-  '<div class="card">One</div>\n<div class="card">Two</div>\n<div class="card">Three</div>', '.card { padding: 8px; margin: 4px 0; background-color: #f3ebff; }',
-  other_html='<div>One</div>\n<div id="main-card">Two</div>\n<div>Three</div>', other_css='div { padding: 8px; margin: 4px 0; }\n#main-card { background-color: #f3ebff; }'),
+  '<div class="card">One</div>\n<div class="card">Two</div>\n<div class="card">Three</div>', '.card { background-color: #f3ebff; }',
+  other_html='<div>One</div>\n<div id="main-card">Two</div>\n<div>Three</div>', other_css='#main-card { background-color: #f3ebff; }'),
  screen('descendant', 'code',
   'Внутри блока: селектор через пробел\n'
   '**Селектор потомка** (элемент внутри другого) пишется через **пробел**: `.card p` — «все абзацы внутри `.card`».\n'
@@ -60,7 +60,7 @@ LESSON = lesson(8, 'css-selectors', 'Селекторы: теги, классы 
   'Blok ichida: bo‘sh joyli selektor\n'
   '**Avlod selektori** (boshqa element ichidagi element) **bo‘sh joy** bilan yoziladi: `.card p` — «`.card` ichidagi barcha abzatslar».\n'
   'Karta tashqarisidagi abzats o‘zgarmaydi. Bu har elementga klass o‘ylab topmaslik uchun qulay.',
-  '<div class="card">\n  <p>Inside the card</p>\n</div>\n<p>Outside the card</p>', '.card p {\n  color: #654296;\n  font-weight: bold;\n}'),
+  '<div class="card">\n  <p>Inside the card</p>\n</div>\n<p>Outside the card</p>', '.card p {\n  color: #654296;\n  font-size: 20px;\n}'),
  screen('group', 'code',
   'Несколько селекторов сразу: запятая\n'
   '**Группа** (одинаковый стиль для разных селекторов) пишется через **запятую**: `h1, h2 { ... }`.\n'
@@ -100,10 +100,10 @@ LESSON = lesson(8, 'css-selectors', 'Селекторы: теги, классы 
   2, '.note выбирает все элементы с классом note, неважно какой это тег.', '.note teg qanday bo‘lishidan qatʼi nazar, note klassli barcha elementlarni tanlaydi.'),
  screen('workshop', 'explanation',
   'Практика: меню с активным пунктом\n'
-  'Сделайте меню из трёх ссылок. Все ссылки серые через селектор тега `a`. Текущая страница получает класс `active` — она оранжевая и жирная.\n'
+  'Сделайте меню из трёх ссылок. Все ссылки серые через селектор тега `a`. Текущая страница получает класс `active` — она оранжевая и крупнее (`font-size`).\n'
   'Добавьте блок `.card` с абзацем внутри и покрасьте только этот абзац через `.card p`.',
   'Amaliyot: faol bandli menyu\n'
-  'Uchta havoladan menyu yarating. Barcha havolalar `a` teg selektori orqali kulrang. Joriy sahifa `active` klassini oladi — u to‘q sariq va qalin.\n'
+  'Uchta havoladan menyu yarating. Barcha havolalar `a` teg selektori orqali kulrang. Joriy sahifa `active` klassini oladi — u to‘q sariq va kattaroq (`font-size`).\n'
   'Ichida abzats bor `.card` bloki qo‘shing va faqat shu abzatsni `.card p` orqali bo‘yang.'),
  screen('summary', 'summary',
   'Пять селекторов\n'

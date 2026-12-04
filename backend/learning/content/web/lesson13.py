@@ -6,7 +6,7 @@ flexbox lab is kept.
 from .common import lesson, screen, check
 
 CARDS = '<div class="cards">\n  <div class="card">HTML</div>\n  <div class="card">CSS</div>\n  <div class="card">Python</div>\n</div>'
-BASE = '.cards { min-height: 160px; border: 2px dashed #7960a8; padding: 12px; }\n.card { background-color: #e8dbff; padding: 16px; border: 1px solid #654296; }'
+BASE = '.cards { height: 160px; border: 2px dashed #7960a8; padding: 12px; }\n.card { background-color: #e8dbff; padding: 16px; border: 1px solid #654296; }'
 FLEX = BASE + '\n.cards { display: flex; gap: 12px; }'
 SIX = '<div class="cards">\n  <div class="card">Tea</div>\n  <div class="card">Coffee</div>\n  <div class="card">Juice</div>\n  <div class="card">Water</div>\n  <div class="card">Milk</div>\n  <div class="card">Cocoa</div>\n</div>'
 

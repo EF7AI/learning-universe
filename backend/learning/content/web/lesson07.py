@@ -40,7 +40,7 @@ LESSON = lesson(7, 'css-start', 'Подключение и правила CSS', 
   'Ikki nuqta va nuqtali vergul\n'
   'Xususiyat va qiymat orasiga **ikki nuqta** `:` qo‘yamiz. Har bir eʼlondan keyin — **nuqtali vergul** `;`. Shunday qilib bitta qoidada bir nechta eʼlon yozish mumkin.\n'
   '`;` ni unutsangiz, keyingi eʼlon buziladi. Bu yangi boshlovchilarning eng ko‘p uchraydigan xatosi.',
-  '<p>Read every day.</p>', 'p {\n  color: red;\n  font-size: 24px;\n  border: 1px solid black;\n}'),
+  '<p>Read every day.</p>', 'p {\n  color: red;\n  font-size: 24px;\n  background-color: lightyellow;\n}'),
  screen('link', 'explanation',
   'Способ 1: отдельный файл style.css\n'
   'Рядом с `index.html` создайте файл `style.css` и напишите в нём правила. Потом в `index.html` внутри `<head>` добавьте строку:\n'
@@ -92,8 +92,8 @@ LESSON = lesson(7, 'css-start', 'Подключение и правила CSS', 
   'O‘zingiz sinab ko‘ring\n'
   'Abzatsdagi `color` qiymatini almashtiring va natijaga qarang. Faqat qiymat o‘zgaradi — selektor va xususiyat o‘sha-o‘sha qoladi.',
   PAGE, 'p { font-size: 20px; }', property='color', values=('red', 'blue', 'green', '#654296'), selector='p'),
- check('count', 'Сколько объявлений?\nВ правиле `p { color: red; font-size: 20px; border: 1px solid black; }` сколько объявлений? Введите число.',
-  'Nechta eʼlon?\n`p { color: red; font-size: 20px; border: 1px solid black; }` qoidasida nechta eʼlon bor? Sonni kiriting.',
+ check('count', 'Сколько объявлений?\nВ правиле `p { color: red; font-size: 20px; background-color: yellow; }` сколько объявлений? Введите число.',
+  'Nechta eʼlon?\n`p { color: red; font-size: 20px; background-color: yellow; }` qoidasida nechta eʼlon bor? Sonni kiriting.',
   3, 'Каждая пара «свойство: значение;» — одно объявление.', 'Har bir «xususiyat: qiymat;» jufti — bitta eʼlon.'),
  screen('workshop', 'explanation',
   'Практика: подключите стили\n'

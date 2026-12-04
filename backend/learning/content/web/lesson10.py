@@ -62,7 +62,7 @@ LESSON = lesson(10, 'css-typography', 'Шрифты и текст', 'Shriftlar v
   '**line-height** (qatorlararo oraliq) **birliksiz son** bilan yoziladi: `1.5` — «shrift o‘lchamining bir yarimi». O‘qish uchun `1.4` dan `1.8` gacha yaxshi.\n'
   'Uzun abzatsda qiymatlarni almashtiring: `1` da qatorlar yopishadi, `2` da matn sochilib ketadi.',
   '<p>Books help us think. A good book teaches new words and new ideas every day. Read a little every evening and you will see the difference in a month.</p>',
-  'p { font-size: 18px; max-width: 420px; }', property='line-height', values=('1', '1.5', '1.8', '2'), selector='p'),
+  'p { font-size: 18px; }', property='line-height', values=('1', '1.5', '1.8', '2'), selector='p'),
  lab('align',
   'text-align — выравнивание строк\n'
   '**text-align** (выравнивание): `left` — по левому краю, `center` — по центру, `right` — по правому, `justify` — по ширине (ровные края с обеих сторон).\n'
@@ -71,7 +71,7 @@ LESSON = lesson(10, 'css-typography', 'Шрифты и текст', 'Shriftlar v
   '**text-align** (tekislash): `left` — chap chet bo‘yicha, `center` — markazda, `right` — o‘ng chet bo‘yicha, `justify` — kenglik bo‘yicha (ikki tomonda tekis chetlar).\n'
   'Eslab qoling: text-align blokning o‘zini emas, **blok ichidagi matnni** suradi.',
   '<p>Books help us think. A good book teaches new words and new ideas every day.</p>',
-  'p { font-size: 18px; max-width: 420px; background-color: #f3ebff; padding: 10px; }', property='text-align', values=('left', 'center', 'right', 'justify'), selector='p'),
+  'p { font-size: 18px; background-color: #f3ebff; }', property='text-align', values=('left', 'center', 'right', 'justify'), selector='p'),
  screen('decoration', 'code',
   'text-decoration — линии у текста\n'
   '**text-decoration** (оформление линией): `underline` — подчёркнутый, `overline` — линия сверху, `line-through` — зачёркнутый, `none` — без линий.\n'
@@ -88,7 +88,7 @@ LESSON = lesson(10, 'css-typography', 'Шрифты и текст', 'Shriftlar v
   'Hammasini birlashtiramiz: menyu havolalari chiziqsiz (`text-decoration: none`), qalin va rangli.\n'
   'Deyarli har bir saytda menyu shunday bezalgan.',
   '<a href="#">Home</a>\n<a href="#">Courses</a>\n<a href="#">Contact</a>',
-  'a {\n  text-decoration: none;\n  font-weight: bold;\n  color: #654296;\n  margin-right: 16px;\n}'),
+  'a {\n  text-decoration: none;\n  font-weight: bold;\n  color: #654296;\n}'),
  check('line-height-check', 'Посчитайте интервал\nУ абзаца `font-size: 20px` и `line-height: 1.5`. Какая высота одной строки в пикселях? Введите число.',
   'Oraliqni hisoblang\nAbzatsda `font-size: 20px` va `line-height: 1.5`. Bitta qator balandligi necha piksel? Sonni kiriting.',
   30, '20 × 1.5 = 30: число в line-height умножается на размер шрифта.', '20 × 1.5 = 30: line-height dagi son shrift o‘lchamiga ko‘paytiriladi.'),

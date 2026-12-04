@@ -7,9 +7,8 @@ no shorthand-reset subtleties (owner: keep CSS practical for backend students).
 from .common import lesson, screen, lab, check
 
 CARD = '<div class="card">\n  <h2>Python basics</h2>\n  <p>Start with clear examples.</p>\n</div>'
-BASE = '.card { padding: 24px; border: 1px solid #c7bed6; }'
-BOX = '<div class="box"></div>'
-BOX_CSS = '.box { height: 200px; border: 1px solid #c7bed6; background-color: #f3ebff; background-image: url("images/course.svg"); }'
+BOX = '<div class="box">\n  <h2>Space week</h2>\n  <p>Look at the stars.</p>\n  <p>Learn about planets.</p>\n  <p>Join our space club.</p>\n</div>'  # text gives the block its height (height is CSS 05)
+BOX_CSS = '.box { background-color: #f3ebff; background-image: url("images/course.svg"); }'
 
 LESSON = lesson(9, 'css-colors', 'Цвета и фоны', 'Ranglar va fonlar',
  'Поменяем цвет текста и фона, запишем цвет разными способами, сделаем общий цвет сайта через переменную и поставим картинку на фон.',
@@ -24,7 +23,7 @@ LESSON = lesson(9, 'css-colors', 'Цвета и фоны', 'Ranglar va fonlar',
   'Matn rangi va fon rangi\n'
   'Har bir blokda ikki rang qatlami bor: **matn** va **fon** (matn orqasidagi narsa). Matn uchun `color`, fon uchun `background-color` javob beradi.\n'
   'Eslab qoling: color — harflar, background — ularning ostidagi qatlam.',
-  CARD, BASE + '\n.card { color: #25324a; background-color: #f3ebff; }', topics=('color-color',)),
+  CARD, '.card { color: #25324a; background-color: #f3ebff; }', topics=('color-color',)),
  screen('foreground', 'code',
   'color — цвет текста\n'
   '**color** (цвет букв) меняет только текст. Если задать color у `.card`, его получат и h2, и p внутри — это называется **наследование** (дети берут цвет у родителя).\n'
@@ -32,7 +31,7 @@ LESSON = lesson(9, 'css-colors', 'Цвета и фоны', 'Ranglar va fonlar',
   'color — matn rangi\n'
   '**color** (harflar rangi) faqat matnni o‘zgartiradi. color ni `.card` ga bersangiz, ichidagi h2 ham, p ham uni oladi — bu **meros** deyiladi (bolalar rangni otasidan oladi).\n'
   'h2 uchun alohida qoida ota rangini faqat sarlavhada almashtiradi.',
-  CARD, BASE + '\n.card { color: #25324a; }\nh2 { color: #654296; }', topics=('color-color',)),
+  CARD, '.card { color: #25324a; }\nh2 { color: #654296; }', topics=('color-color',)),
  screen('formats', 'code',
   'Четыре способа записать цвет\n'
   '**Слово**: `red`, `blue`, `lightblue`. **HEX** (код из 6 знаков после #): `#ff0000`. **rgb** (сколько красного, зелёного и синего от 0 до 255): `rgb(255, 0, 0)`. **rgba** — то же плюс прозрачность от 0 до 1: `rgba(255, 0, 0, 0.3)`.\n'
@@ -41,16 +40,16 @@ LESSON = lesson(9, 'css-colors', 'Цвета и фоны', 'Ranglar va fonlar',
   '**So‘z**: `red`, `blue`, `lightblue`. **HEX** (# dan keyin 6 belgili kod): `#ff0000`. **rgb** (0 dan 255 gacha qancha qizil, yashil va ko‘k): `rgb(255, 0, 0)`. **rgba** — xuddi shu va 0 dan 1 gacha shaffoflik: `rgba(255, 0, 0, 0.3)`.\n'
   'Birinchi uch qator — bir xil qizil. Kodlarni yodlash shart emas: ular Figma dan yoki VS Code palitrasidan nusxalanadi.',
   '<p class="word">red</p>\n<p class="hex">#ff0000</p>\n<p class="rgb">rgb(255, 0, 0)</p>\n<p class="rgba">rgba(255, 0, 0, 0.3)</p>',
-  'p { padding: 8px; color: white; font-weight: bold; }\n.word { background-color: red; }\n.hex { background-color: #ff0000; }\n.rgb { background-color: rgb(255, 0, 0); }\n.rgba { background-color: rgba(255, 0, 0, 0.3); }',
+  'p { color: white; font-size: 20px; }\n.word { background-color: red; }\n.hex { background-color: #ff0000; }\n.rgb { background-color: rgb(255, 0, 0); }\n.rgba { background-color: rgba(255, 0, 0, 0.3); }',
   topics=('color-color',)),
  lab('background',
   'background-color — цвет фона\n'
-  '**background-color** (цвет подложки) закрашивает всю площадь блока, включая отступ padding. Текст при этом не меняется.\n'
+  '**background-color** (цвет подложки) закрашивает всю площадь блока. Текст при этом не меняется.\n'
   'Переключайте цвета и смотрите: фон меняется, буквы — нет.',
   'background-color — fon rangi\n'
-  '**background-color** (qatlam rangi) blokning butun maydonini, padding ichki chegarasini ham bo‘yaydi. Matn esa o‘zgarmaydi.\n'
+  '**background-color** (qatlam rangi) blokning butun maydonini bo‘yaydi. Matn esa o‘zgarmaydi.\n'
   'Ranglarni almashtiring va qarang: fon o‘zgaradi, harflar — yo‘q.',
-  CARD, BASE + '\n.card { color: #25324a; }', property='background-color', values=('#f3ebff', '#e6f4ed', '#fff2d5', 'lightblue'), selector='.card'),
+  CARD, '.card { color: #25324a; }', property='background-color', values=('#f3ebff', '#e6f4ed', '#fff2d5', 'lightblue'), selector='.card'),
  screen('variables', 'code',
   'CSS-переменные: один цвет на весь сайт\n'
   '**Переменная** (имя для значения) пишется в `:root` и начинается с двух дефисов: `--main: #654296;`. Использовать — через `var(--main)`.\n'
@@ -59,7 +58,7 @@ LESSON = lesson(9, 'css-colors', 'Цвета и фоны', 'Ranglar va fonlar',
   '**O‘zgaruvchi** (qiymat uchun nom) `:root` ichida yoziladi va ikki chiziqcha bilan boshlanadi: `--main: #654296;`. Ishlatish — `var(--main)` orqali.\n'
   'Bu yerda sarlavha, tugma va ramka bir xil rangni oladi. Eslab qoling: `:root` dagi bitta qatorda rangni o‘zgartirsangiz — u hamma joyda o‘zgaradi.',
   '<div class="card">\n  <h2>Python basics</h2>\n  <button>Join</button>\n</div>',
-  ':root {\n  --main: #654296;\n  --light: #f3ebff;\n}\n.card { padding: 24px; background-color: var(--light); border: 2px solid var(--main); }\nh2 { color: var(--main); }\nbutton { color: white; background-color: var(--main); border: 0; padding: 8px 16px; }'),
+  ':root {\n  --main: #654296;\n  --light: #f3ebff;\n}\n.card { background-color: var(--light); }\nh2 { color: var(--main); }\nbutton { color: white; background-color: var(--main); }'),
  screen('transparent', 'comparison',
   'Прозрачный фон или прозрачный блок\n'
   '**rgba** в фоне делает прозрачным только фон — текст остаётся чётким (вариант A). **opacity** (прозрачность всего блока) делает бледным всё: фон, текст и всё внутри (вариант B).\n'
@@ -67,8 +66,8 @@ LESSON = lesson(9, 'css-colors', 'Цвета и фоны', 'Ranglar va fonlar',
   'Shaffof fon yoki shaffof blok\n'
   'Fondagi **rgba** faqat fonni shaffof qiladi — matn aniq qoladi (A varianti). **opacity** (butun blok shaffofligi) hammasini xira qiladi: fon, matn va ichidagi hamma narsa (B varianti).\n'
   'Eslab qoling: yengil qatlam kerak — rgba ni oling. Butun blokni «xiralashtirish» kerak — opacity.',
-  CARD, BASE + '\n.card { background-color: rgba(101, 66, 150, 0.2); }',
-  other_html=CARD, other_css=BASE + '\n.card { background-color: #654296; color: white; opacity: 0.4; }', topics=('color-opacity',)),
+  CARD, '.card { background-color: rgba(101, 66, 150, 0.2); }',
+  other_html=CARD, other_css='.card { background-color: #654296; color: white; opacity: 0.4; }', topics=('color-opacity',)),
  lab('opacity',
   'opacity — от 0 до 1\n'
   '**opacity** принимает число: `1` — обычный блок, `0.5` — наполовину прозрачный, `0` — невидимый, но место на странице он всё равно занимает.\n'
@@ -76,7 +75,7 @@ LESSON = lesson(9, 'css-colors', 'Цвета и фоны', 'Ranglar va fonlar',
   'opacity — 0 dan 1 gacha\n'
   '**opacity** son qabul qiladi: `1` — oddiy blok, `0.5` — yarim shaffof, `0` — ko‘rinmaydi, lekin sahifada joyni baribir egallaydi.\n'
   'Qiymatlarni almashtiring. Odatda opacity faol bo‘lmagan tugma yoki sichqoncha olib borilgandagi effekt uchun ishlatiladi.',
-  CARD, BASE + '\n.card { background-color: #654296; color: white; }', property='opacity', values=('1', '0.7', '0.4', '0'), selector='.card'),
+  CARD, '.card { background-color: #654296; color: white; }', property='opacity', values=('1', '0.7', '0.4', '0'), selector='.card'),
  screen('image', 'code',
   'background-image — картинка на фоне\n'
   '**background-image** ставит картинку под содержимое блока: `url("images/course.svg")`. Путь пишется так же, как в `img src`, но считается от файла CSS.\n'
@@ -108,7 +107,7 @@ LESSON = lesson(9, 'css-colors', 'Цвета и фоны', 'Ranglar va fonlar',
   'background — hammasi bir qatorda\n'
   '**background** (qisqa yozuv) rang, rasm, takror va joyni bitta xususiyatga yig‘adi: `background: #f3ebff url("images/course.svg") no-repeat right center;`.\n'
   'So‘zlar tartibi muhim emas. Rasm yuklanmasa, rang qoladi.',
-  CARD, BASE + '\n.card { background: #f3ebff url("images/course.svg") no-repeat right center; background-size: 120px; }',
+  CARD, '.card { background: #f3ebff url("images/course.svg") no-repeat right center; background-size: 120px; }',
   topics=('color-image',)),
  check('opacity-check',
   'Что станет прозрачным?\nУ div стоит opacity: 0.5, внутри него h2 и p. Сколько из этих двух элементов станут бледными вместе с div? Введите число.',

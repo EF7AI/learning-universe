@@ -79,7 +79,7 @@ LESSON = lesson(11, 'css-box-model', 'Размеры, отступы и рамк
   'border-radius — burchaklarni yumaloqlash\n'
   '**border-radius** (burchak radiusi) burchaklarni yumaloqlaydi: `8px` — ozgina, `20px` — kuchli. Kvadratda `50%` **doira** qiladi — dumaloq avatarlar shunday qilinadi.\n'
   'Qiymatlarni almashtiring.',
-  '<div class="card">Avatar</div>', '.card { width: 120px; height: 120px; background-color: #e8dbff; border: 4px solid #654296; display: flex; align-items: center; justify-content: center; }',
+  '<div class="card">Avatar</div>', '.card { width: 120px; height: 120px; background-color: #e8dbff; border: 4px solid #654296; text-align: center; }',
   property='border-radius', values=('0px', '8px', '24px', '50%'), selector='.card'),
  lab('shadow',
   'box-shadow — тень\n'

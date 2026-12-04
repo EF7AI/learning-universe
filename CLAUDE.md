@@ -10,6 +10,7 @@ Read `AGENTS.md` first (project rules and the full history of approved decisions
 ## How the owner wants lessons written
 - His own RU Google Slides are the base and may be copied; make them clearer, not fancier.
 - No philosophy. "**Term** (plain words in brackets)", then code, then result. «Запомните…» hooks where things get confused.
+- **Only what is already taught (owner, 2026-12-04):** examples on slides and in tasks use nothing from later lessons (no padding/margin before the box-model lesson, etc.). Tasks: 1 = the new topic, 2 = the same page continued and a bit harder, 3 = something interesting that uses EVERYTHING learned so far (not just the new topic, not a plain value swap). CSS 01–06 tasks follow this (content/web/css_tasks_cumulative.py).
 - Code examples use simple English text; prose is RU/UZ. No CSS in HTML lessons' examples (except given table borders).
 - Lesson «Практика» = class work. Section «Задачи» = homework and must be DIFFERENT tasks (Evol-style: realistic page, short statement, «Помощь: теги»).
 - OOP: material (owner's PDF «Классы и ООП в Python») is good — keep it, add nothing extra (no decorators, private names, ABC). Since 2026-11-14 the owner allows improving explanations, visuals and tasks, lesson by lesson with his «да».

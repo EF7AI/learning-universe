@@ -378,3 +378,9 @@ HOMEWORK = {
     ':root var() display:flex justify-content gap'),
  ),
 }
+
+
+# CSS 01–06 tasks rewritten 2026-12-04 (owner): only learned material, task 2 continues task 1, task 3 uses everything.
+from .css_tasks_cumulative import HOMEWORK_V2, PRACTICE_V2  # noqa: E402
+PRACTICE.update(PRACTICE_V2)
+HOMEWORK.update(HOMEWORK_V2)

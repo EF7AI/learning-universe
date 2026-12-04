@@ -815,3 +815,9 @@ Docker не установлен; PostgreSQL integration не запускала
 - `oop-lesson-45-tasks` (OOP 05, «Библиотека»): statements rewritten as numbered steps that name the code directly (owner chose this «первый вариант»: `self.books = []`, `len(self.books) < self.max_books()`), hints in the same style, RU+UZ. Installed by updating the 3 instruction blocks only (backup local-backups/local-before-oop05-homework-text-2026-12-01.sqlite3).
 - Teacher solution label: «Решение · только для учителя» / «Yechim · faqat o‘qituvchi uchun».
 - OOP 01–04 homework (movie, card, elevator, account, phonebook, order, thermostat, staff, notify): same explicit step style, RU+UZ, in `content/oop/homework_steps.py` (applied at the end of lesson0N_revision.py). «Найди ошибки» tasks unchanged. Installed into the instruction blocks only (backup local-backups/local-before-oop01-04-homework-steps-2026-12-01.sqlite3). Practice tasks of OOP 01–05 not yet rewritten.
+
+## 2026-12-04 — CSS: only learned material, cumulative tasks
+- Owner rule: nothing from later lessons in examples/tasks; task 1 new topic, task 2 continues task 1 and is a bit harder, task 3 interesting and uses everything learned.
+- Slides fixed (content kept): CSS 01 `border` → `background-color` (slide + count question); CSS 02 no padding/margin/font-weight; CSS 03 no padding/border/height (background blocks get height from text); CSS 04 no max-width/padding/margin-right; CSS 05 avatar slide without flex; CSS 07 `min-height` → `height`.
+- CSS 01–06 practice + homework rewritten (content/web/css_tasks_cumulative.py, merged into css_tasks.py); 07–10 already clean. Audit script result: 0 violations in 60 tasks and all slides.
+- Installed locally: `update_css_pages`, `update_css_tasks` (backup local-backups/local-before-css-cumulative-2026-12-04.sqlite3). Not yet on the server (owner reviews first).
