@@ -4,7 +4,7 @@ export function previewDocument(code:string,css="",bulma=false):string {
  const stylesheet = bulma ? new URL(import.meta.env.BASE_URL + 'vendor/bulma-1.0.4.min.css',location.origin).href : '';
  const baseline = bulma
   ? 'body{padding:12px;overflow-wrap:anywhere}img{max-width:100%;height:auto}'
-  : 'body{margin:8px;color:#000;background:white;font:16px "Times New Roman",serif;overflow-wrap:anywhere}img{max-width:100%;height:auto}input,select,textarea,button{max-width:100%;box-sizing:border-box}table{max-width:100%}a{color:#174b9b}a:not([href]){text-decoration:underline;cursor:not-allowed}button{cursor:pointer}';
+  : 'body{margin:8px;color:#000;background:white;font:16px "Times New Roman",serif;overflow-wrap:anywhere}img{max-width:100%;height:auto}input,select,textarea,button{max-width:100%;box-sizing:border-box}table{max-width:100%}a{color:#174b9b}:where(a:not([href])){text-decoration:underline;cursor:not-allowed}button{cursor:pointer}';
  const doc = new DOMParser().parseFromString(code, 'text/html');
  // Rules written in <style> (CSS 01, way 2) apply to the preview like in a real page.
  css = [...Array.from(doc.querySelectorAll('style')).map(s=>s.textContent||''), css].filter(Boolean).join('\n');
