@@ -20,3 +20,4 @@
 .zero-still .intro-pulse,.motion-paused .intro-pulse{animation:none}
 .glass-lock{padding:0;line-height:0}.glass-lock svg{display:block}
 .universe-home .access-pill{transform:translateY(-8px)}.universe-home .access-pill.with-intro{padding:2px 12px 2px 2px}.universe-home .access-pill .glass-lock{width:26px;height:26px}
+.zero-empty-page{min-height:310px;margin:0;padding:20px;text-align:center;line-height:1.7;font-size:12px}

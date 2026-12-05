@@ -10,13 +10,13 @@ if settings.FRONTEND_DIST:
     from pathlib import Path
     from django.http import FileResponse, Http404
 
-    ROOT_FILES = {'': 'index.html', 'python-files.js': 'python-files.js', 'python-input.js': 'python-input.js', 'python-worker.js': 'python-worker.js'}
+    ROOT_FILES = {'': 'index.html', 'python-files.js': 'python-files.js', 'python-input.js': 'python-input.js', 'python-worker.js': 'python-worker.js', 'favicon.svg': 'favicon.svg'}
 
     def frontend(request, name=''):
         path = Path(settings.FRONTEND_DIST) / ROOT_FILES.get(name, '')
         if name not in ROOT_FILES or not path.is_file():
             raise Http404
-        kind = 'text/html; charset=utf-8' if name == '' else 'text/javascript; charset=utf-8'
+        kind = 'text/html; charset=utf-8' if name == '' else 'image/svg+xml' if name.endswith('.svg') else 'text/javascript; charset=utf-8'
         response = FileResponse(path.open('rb'), content_type=kind)
         if name == '':
             response['Cache-Control'] = 'no-cache'
