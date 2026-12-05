@@ -9,9 +9,9 @@ from .web_content import validate_config
 
 class IntroSourceTests(SimpleTestCase):
     def test_short_bilingual_sequence_and_allowlisted_scenes(self):
-        blocks=LESSON['blocks'];self.assertEqual(len(blocks),29)
+        blocks=LESSON['blocks'];self.assertEqual(len(blocks),13)
         self.assertEqual({b['config']['intro_chapter'] for b in blocks},set(CHAPTERS))
-        self.assertEqual(len({b['key'] for b in blocks}),29)
+        self.assertEqual(len({b['key'] for b in blocks}),13)
         for b in blocks:
             validate_config(b['config']);self.assertIn(b['config']['intro_scene'],SCENES)
             for language in ('ru', 'uz'):
@@ -36,7 +36,7 @@ class IntroAccessTests(TestCase):
         for language in ('ru','uz'):
             response=self.client.get(f'/api/content/{SLUG}/?lang={language}')
             self.assertEqual(response.status_code,200)
-            data=response.json();self.assertEqual(len(data['blocks']),29)
+            data=response.json();self.assertEqual(len(data['blocks']),13)
             self.assertIn('intro_scene',data['blocks'][0]['config'])
             self.assertFalse(data['can_view_teacher_answers'])
             listing=self.client.get(f'/api/content/?subject=html&kind=lesson&lang={language}').json()

@@ -279,89 +279,41 @@ Maydonni qanday tanlash | Guruhdan bitta javob — `radio`, mustaqil tanlov — 
 
 [html-00-digital-world]
 welcome
-Компьютер, интернет и первая страница | На примере книжного магазина посмотрим, как браузер получает страницу. В конце создадим свой HTML-файл и откроем его в браузере. Нажмите на схему страницы.
-Kompyuter, internet va birinchi sahifa | Kitob do‘koni misolida brauzer sahifani qanday olishini ko‘ramiz. Oxirida HTML fayl yaratib, uni brauzerda ochamiz. Sahifa sxemasini bosing.
-everyday
-Что делает браузер | **Браузер** (программа для просмотра сайтов) получает данные и показывает страницу. Chrome, Safari, Firefox и Edge — браузеры. Найдите вкладку и адресную строку.
-Brauzer nima qiladi | **Brauzer** (saytlarni ko‘rish dasturi) ma’lumot olib, sahifani ko‘rsatadi. Chrome, Safari, Firefox va Edge — brauzerlar. Varaq va manzil satrini toping.
+Что происходит, когда нажимаешь кнопку? | Нажали «Купить книгу» — и через мгновение видим новую страницу. За это мгновение сообщение успевает съездить к другому компьютеру и вернуться. Сегодня проследим этот путь, а в конце сделаем свою страницу. | Нажмите на светящуюся страницу.
+Tugmani bosganda nima bo‘ladi? | «Kitob sotib olish»ni bosdik — bir lahzada yangi sahifani ko‘ramiz. Shu lahzada xabar boshqa kompyuterga borib qaytadi. Bugun shu yo‘lni kuzatamiz, oxirida esa o‘z sahifamizni yasaymiz. | Yorug‘ sahifani bosing.
 computer
-Ввод, обработка и результат | **Ввод** (данные от клавиатуры, мыши или экрана) поступает в компьютер. **Процессор** (деталь, которая выполняет команды) обрабатывает данные. **Вывод** (видимый или слышимый результат) можно увидеть на экране. Пройдите по шагам на схеме.
-Kiritish, ishlov berish va natija | **Kiritish** (klaviatura, sichqoncha yoki ekrandan kelgan ma’lumot) kompyuterga boradi. **Protsessor** (buyruqlarni bajaradigan qism) ma’lumotga ishlov beradi. **Chiqarish** (ko‘rinadigan yoki eshitiladigan natija) ekranda ko‘rinishi mumkin. Sxema bo‘ylab qadamlarni bajaring.
-instructions
-Команды и порядок выполнения | **Программа** (команды для компьютера) задаёт действия и их порядок. В примере сначала положите книгу в коробку, затем закройте коробку. Попробуйте другой порядок.
-Buyruqlar va bajarish tartibi | **Dastur** (kompyuter uchun buyruqlar) amallar va ularning tartibini belgilaydi. Misolda avval kitobni qutiga soling, keyin qutini yoping. Boshqa tartibni sinab ko‘ring.
-memory
-Оперативная память и хранение файлов | **Оперативная память RAM** (место для данных открытых программ) нужна во время работы. **Накопитель SSD** (место для сохранённых файлов) хранит файлы после выключения. На схеме напишите текст, сохраните его и перезапустите.
-Tezkor xotira va fayllarni saqlash | **RAM tezkor xotira** (ochiq dasturlar ma’lumotlari uchun joy) ish vaqtida kerak. **SSD xotirasi** (saqlangan fayllar uchun joy) kompyuter o‘chganda ham fayllarni saqlaydi. Sxemada matn yozing, saqlang va qayta ishga tushiring.
+Компьютер делает только то, что ему сказали | Нажали клавишу (**ввод**) → **процессор** (мозг компьютера) выполняет команды → результат на экране (**вывод**). Компьютер не угадывает: просьбу «нарисуй красиво» он не поймёт. **Программа** (точные шаги по порядку) говорит ему, что делать. Писать такие шаги — это и есть программирование. | Пройдите путь по шагам на схеме.
+Kompyuter faqat aytilganini qiladi | Tugmani bosdik (**kiritish**) → **protsessor** (kompyuterning miyasi) buyruqlarni bajaradi → natija ekranda (**chiqarish**). Kompyuter taxmin qilmaydi: «chiroyli chiz» degan iltimosni tushunmaydi. **Dastur** (tartib bilan yozilgan aniq qadamlar) unga nima qilishni aytadi. Shunday qadamlarni yozish — dasturlash. | Sxemadagi yo‘lni qadamma-qadam bosib o‘ting.
 bits
-Что такое бит | **Бит** (одно двоичное значение) равен 0 или 1. Из нескольких битов можно записывать числа. Переключите три значения и сравните сумму.
-Bit nima | **Bit** (bitta ikkilik qiymat) 0 yoki 1 bo‘ladi. Bir nechta bit yordamida son yozish mumkin. Uch qiymatni almashtirib yig‘indini solishtiring.
+Внутри всё — 0 и 1 | Компьютер различает только «включено» и «выключено», то есть 1 и 0. Один такой переключатель — **бит**. Из битов складываются числа, буквы, фото и видео. | Включите лампочки и получите 5, потом 7.
+Ichkarida hammasi — 0 va 1 | Kompyuter faqat «yoqilgan» va «o‘chirilgan»ni, ya’ni 1 va 0 ni ajratadi. Bitta shunday kalit — **bit**. Bitlardan sonlar, harflar, rasm va videolar tuziladi. | Lampochkalarni yoqib 5, keyin 7 hosil qiling.
 internet
-Как устроен интернет | **Интернет** (соединённые сети устройств) передаёт данные между компьютерами. На схеме проверьте, найдётся ли другой путь, если одна связь пропадёт.
-Internet qanday tuzilgan | **Internet** (bir-biriga ulangan qurilma tarmoqlari) kompyuterlar orasida ma’lumot uzatadi. Sxemada bitta aloqa uzilsa boshqa yo‘l topilishini tekshiring.
-packets
-Пакеты данных | **Пакет** (часть данных, отправленная по сети) переносит часть сообщения. Получатель собирает данные в нужном порядке. Соберите три части на схеме.
-Ma’lumot paketlari | **Paket** (tarmoq orqali yuboriladigan ma’lumot bo‘lagi) xabarning bir qismini olib boradi. Qabul qiluvchi qismlarni kerakli tartibda yig‘adi. Sxemada uch bo‘lakni yig‘ing.
-web-browser
-Сайт, браузер и сервер | **Сайт** (набор связанных страниц) открывается в **браузере** (программе для просмотра). **Сервер** (программа или компьютер, который отвечает на запрос) отдаёт нужные данные. Выберите эти части на схеме.
-Sayt, brauzer va server | **Sayt** (bog‘langan sahifalar to‘plami) **brauzerda** (ko‘rish dasturida) ochiladi. **Server** (so‘rovga javob beradigan dastur yoki kompyuter) kerakli ma’lumotni beradi. Sxemada shu qismlarni tanlang.
-address-search
-Адрес сайта и поиск | **Адрес** (куда именно перейти) открывает страницу напрямую. **Поисковый запрос** (слова для поиска) показывает варианты. Введите адрес или название и сравните результаты.
-Sayt manzili va qidiruv | **Manzil** (aniq qayerga borish) sahifani bevosita ochadi. **Qidiruv so‘rovi** (qidiriladigan so‘zlar) variantlarni chiqaradi. Manzil yoki nom yozib natijani solishtiring.
-url
-Части веб-адреса | **URL** (адрес страницы или файла) включает способ связи, имя сайта и путь. В адресе из примера `https` — способ связи, имя сайта стоит перед первым `/` пути.
-Veb-manzil qismlari | **URL** (sahifa yoki fayl manzili) aloqa usuli, sayt nomi va yo‘ldan iborat. Misolda `https` aloqa usuli, sayt nomi yo‘lning birinchi `/` belgisidan oldin turadi.
+Интернет — дороги, а данные едут коробками | **Интернет** (миллионы соединённых компьютеров) похож на сеть дорог. Большое сообщение режется на маленькие **пакеты** (кусочки данных). Они едут разными путями, а получатель собирает их по номерам. | Посылки пришли вперемешку — соберите сообщение по порядку.
+Internet — yo‘llar, ma’lumot esa qutilarda boradi | **Internet** (bir-biriga ulangan millionlab kompyuterlar) yo‘llar tarmog‘iga o‘xshaydi. Katta xabar kichik **paketlarga** (ma’lumot bo‘laklariga) bo‘linadi. Ular turli yo‘llardan boradi, qabul qiluvchi esa ularni raqam bo‘yicha yig‘adi. | Posilkalar aralash keldi — xabarni tartib bilan yig‘ing.
 dns
-Как браузер находит адрес сервера | **DNS** (справочник имён сайтов) помогает узнать числовой IP-адрес по имени сайта. Выберите имя и посмотрите, какой адрес показывает схема.
-Brauzer server manzilini qanday topadi | **DNS** (sayt nomlari ma’lumotnomasi) sayt nomidan sonli IP manzilni topishga yordam beradi. Nomni tanlab, sxema qaysi manzilni ko‘rsatishini ko‘ring.
-request-trip
-Запрос и ответ браузера | **Запрос** (просьба браузера о странице) уходит серверу. **Ответ** (данные, которые сервер прислал) может содержать HTML. Запустите схему и проследите путь в обе стороны.
-Brauzer so‘rovi va javob | **So‘rov** (brauzerning sahifa so‘rashi) serverga boradi. **Javob** (server yuborgan ma’lumot) HTML ni o‘z ichiga olishi mumkin. Sxemani ishga tushirib ikki yo‘nalishni kuzating.
+Адрес сайта и телефонная книга DNS | В адресе `https://bookshop.test/books` есть имя сайта `bookshop.test` и путь `/books` — раздел сайта. Но компьютеры ищут друг друга по номерам. **DNS** (телефонная книга интернета) по имени находит номер — **IP-адрес**. | Выберите имя и нажмите «Найти адрес».
+Sayt manzili va DNS telefon kitobi | `https://bookshop.test/books` manzilida sayt nomi `bookshop.test` va yo‘l `/books` — saytdagi bo‘lim bor. Lekin kompyuterlar bir-birini raqam bo‘yicha topadi. **DNS** (internetning telefon kitobi) nom bo‘yicha raqamni — **IP manzilni** topadi. | Nomni tanlab «Manzilni topish»ni bosing.
 protocol
-Что такое протокол | **Протокол** (общие правила обмена) описывает, как передавать и читать сообщения. **HTTP** задаёт правила веб-запросов и ответов. На схеме сравните согласованный и несовместимый формат.
-Protokol nima | **Protokol** (almashishning umumiy qoidalari) xabar qanday yuborilishi va o‘qilishini belgilaydi. **HTTP** veb-so‘rov va javoblar qoidalarini beradi. Sxemada mos va mos kelmaydigan shaklni solishtiring.
-https
-Защищённое соединение HTTPS | **HTTPS** (HTTP через защищённое соединение) шифрует данные в пути. Шифрование делает передаваемый текст нечитаемым для постороннего наблюдателя. Переключите режим в демонстрации.
-HTTPS himoyalangan ulanishi | **HTTPS** (himoyalangan ulanish orqali HTTP) yo‘ldagi ma’lumotni shifrlaydi. Shifrlash yuborilgan matnni begona kuzatuvchi uchun o‘qib bo‘lmaydigan qiladi. Namoyishda rejimni almashtiring.
+Браузер просит — сервер отвечает | **Сервер** (компьютер, на котором живёт сайт) получает **запрос** (просьбу) браузера: «дай /books». Отвечает он по общим правилам — **протоколу HTTP**: 200 — «держи», 404 — «такого нет». Замок в адресной строке — это **HTTPS**: письмо едет в закрытом конверте, и по дороге его не прочитать. | Отправьте запрос /books, а потом /moon.
+Brauzer so‘raydi — server javob beradi | **Server** (sayt joylashgan kompyuter) brauzerning **so‘rovini** oladi: «/books ni ber». U umumiy qoidalar — **HTTP protokoli** bo‘yicha javob beradi: 200 — «mana», 404 — «bunday yo‘q». Manzil satridagi qulf — **HTTPS**: xat yopiq konvertda boradi, yo‘lda uni o‘qib bo‘lmaydi. | Avval /books, keyin /moon so‘rovini yuboring.
+journey
+Весь путь — за одно мгновение | 1. Вы вводите адрес. 2. DNS находит номер сервера. 3. Запрос пакетами едет к серверу. 4. Сервер отправляет HTML-страницу. 5. Браузер рисует её на экране. Обычно на всё это уходят доли секунды. | Нажмите «Проиграть» и проследите путь туда и обратно.
+Butun yo‘l — bir lahzada | 1. Manzilni yozasiz. 2. DNS server raqamini topadi. 3. So‘rov paketlarda serverga boradi. 4. Server HTML sahifani yuboradi. 5. Brauzer uni ekranga chizadi. Odatda bularning hammasi soniyaning bir qismida bo‘ladi. | «Ko‘rsatish»ni bosib, borish va qaytish yo‘lini kuzating.
 connection
-Почему сайт может не открыться | **Сетевое соединение** (доступ устройства к сети) нужно, чтобы запрос дошёл до сайта. **Доступность сервера** (может ли он ответить) проверяется отдельно. Выключите по очереди сеть и сервер на схеме.
-Sayt nega ochilmasligi mumkin | **Tarmoq ulanishi** (qurilmaning tarmoqqa kirishi) so‘rov saytga yetishi uchun kerak. **Serverning mavjudligi** (u javob bera olishi) alohida tekshiriladi. Sxemada tarmoq va serverni navbat bilan o‘chiring.
+Почему сайт не открылся? | Причины бывают разные. Нет интернета — запрос не ушёл. Сервер выключен — никто не ответил. **404** — сервер ответил, но такой страницы нет. Программист сначала ищет, на каком шаге пути всё сломалось. | Выключите по очереди сеть и сервер.
+Sayt nega ochilmadi? | Sabablar har xil bo‘ladi. Internet yo‘q — so‘rov ketmadi. Server o‘chiq — hech kim javob bermadi. **404** — server javob berdi, lekin bunday sahifa yo‘q. Dasturchi avval yo‘lning qaysi qadamida buzilganini qidiradi. | Tarmoq va serverni navbat bilan o‘chiring.
 layers
-Из чего состоит веб-страница | **HTML** (что на странице), **CSS** (как это выглядит) и **JavaScript** (что происходит при действии) отвечают за разные части работы. Переключите их на примере страницы.
-Veb-sahifa nimadan iborat | **HTML** (sahifada nima bor), **CSS** (u qanday ko‘rinadi) va **JavaScript** (amal bajarilganda nima yuz beradi) turli vazifani bajaradi. Misolda ularni almashtiring.
-html
-HTML задаёт структуру | **Разметка HTML** (метки для частей страницы) показывает, где заголовок, абзац или ссылка. В примере название книги — заголовок, пояснение о книге — абзац.
-HTML tuzilmani belgilaydi | **HTML belgilash** (sahifa qismlarining belgilari) sarlavha, abzats yoki havola joyini ko‘rsatadi. Misolda kitob nomi sarlavha, kitob haqidagi izoh esa abzats.
-css
-CSS задаёт внешний вид | **CSS** (правила оформления страницы) меняет цвет, размер и расположение. Включите оформление и проверьте, что текст книги остался прежним.
-CSS tashqi ko‘rinishni belgilaydi | **CSS** (sahifani bezash qoidalari) rang, o‘lcham va joylashuvni o‘zgartiradi. Bezakni yoqing va kitob matni o‘sha-o‘sha qolganini tekshiring.
-javascript
-JavaScript добавляет действия | **JavaScript** (язык для действий на странице) может обновить счётчик после нажатия. Нажмите кнопку в примере и посмотрите на число.
-JavaScript amallar qo‘shadi | **JavaScript** (sahifadagi amallar tili) tugma bosilganda hisoblagichni yangilashi mumkin. Misoldagi tugmani bosib songa qarang.
+Страница = скелет, одежда и движения | **HTML** — скелет: что есть на странице (заголовок, текст, кнопка). **CSS** — одежда: цвета, размеры, расположение. **JavaScript** — движения: что происходит, когда нажимаешь. | Включайте и выключайте CSS и JavaScript на примере.
+Sahifa = skelet, kiyim va harakat | **HTML** — skelet: sahifada nima bor (sarlavha, matn, tugma). **CSS** — kiyim: ranglar, o‘lchamlar, joylashuv. **JavaScript** — harakat: bosganda nima bo‘ladi. | Misolda CSS va JavaScriptni yoqib-o‘chiring.
 backend
-Что делает backend | **Backend** (часть сайта, которая работает на сервере) проверяет запрос и решает, что сделать. В примере он проверяет, есть ли книга в наличии.
-Backend nima qiladi | **Backend** (saytning serverda ishlaydigan qismi) so‘rovni tekshiradi va amalni tanlaydi. Misolda kitob bor-yo‘qligini tekshiradi.
-database
-Зачем нужна база данных | **База данных** (место для упорядоченных записей) хранит книги, цены и остатки. Измените запись на схеме и посмотрите, какое значение теперь получит магазин.
-Ma’lumotlar bazasi nega kerak | **Ma’lumotlar bazasi** (tartiblangan yozuvlar joyi) kitob, narx va qolgan miqdorni saqlaydi. Sxemadagi yozuvni o‘zgartirib, do‘kon endi qaysi qiymatni olishini ko‘ring.
-route
-Порядок изучения курса | Сначала сделаем страницы с HTML и CSS. Затем напишем программы на Python и перейдём к серверной части сайта на Django.
-Kursni o‘rganish tartibi | Avval HTML va CSS bilan sahifa tuzamiz. Keyin Python da dastur yozamiz va Django bilan saytning server qismiga o‘tamiz.
-editor
-Редактор кода | **Редактор кода** (программа для создания и изменения файлов) показывает подсказки и выделяет теги цветом. На занятиях будем использовать VS Code.
-Kod muharriri | **Kod muharriri** (fayl yaratish va o‘zgartirish dasturi) takliflar beradi va teglarni rang bilan ajratadi. Darslarda VS Code ishlatamiz.
+Кухня сайта: backend и база данных | Сайт похож на ресторан. То, что видно в браузере, — это зал. **Backend** (программа на сервере) — кухня: проверяет заказ и настоящую цену. **База данных** — кладовая, где хранятся книги, цены и остатки. Именно кухню мы и научимся строить. | Поменяйте цену в браузере на 1 и проверьте заказ.
+Sayt oshxonasi: backend va ma’lumotlar bazasi | Sayt restoranga o‘xshaydi. Brauzerda ko‘rinadigani — zal. **Backend** (serverdagi dastur) — oshxona: buyurtmani va asl narxni tekshiradi. **Ma’lumotlar bazasi** — kitoblar, narxlar va qoldiqlar saqlanadigan ombor. Aynan oshxonani qurishni o‘rganamiz. | Brauzerdagi narxni 1 ga o‘zgartirib, buyurtmani tekshiring.
 install
-Установка VS Code | Выберите свою систему на схеме. В Windows скачайте установщик, запустите его и откройте VS Code. В macOS откройте скачанный образ, перенесите VS Code в Applications и запустите его.
-VS Code ni o‘rnatish | Sxemada tizimingizni tanlang. Windows da o‘rnatuvchini yuklab, ishga tushiring va VS Code ni oching. macOS da yuklangan faylni ochib, VS Code ni Applications ga ko‘chiring va ishga tushiring.
-first-file
-Как открыть первый HTML-файл | Создайте папку `first-site`, внутри неё — файл `index.html`. Вставьте код со следующего экрана, сохраните Ctrl+S или Cmd+S и откройте файл в браузере. После правок снова сохраните и обновите вкладку.
-Birinchi HTML faylni ochish | `first-site` papkasini, ichida `index.html` faylini yarating. Keyingi ekrandagi kodni qo‘yib Ctrl+S yoki Cmd+S bilan saqlang va brauzerda oching. O‘zgartirgach yana saqlab, varaqni yangilang.
+Где пишем код: VS Code | **VS Code** (редактор кода) — тетрадь программиста: подсвечивает код цветом и подсказывает. Скачайте его с официального сайта code.visualstudio.com, установите и создайте папку `first-site`. | Выберите свою систему и отмечайте шаги.
+Kodni qayerda yozamiz: VS Code | **VS Code** (kod muharriri) — dasturchi daftari: kodni rang bilan ajratadi va maslahat beradi. Uni rasmiy sayt code.visualstudio.com dan yuklab o‘rnating va `first-site` papkasini yarating. | Tizimingizni tanlab, qadamlarni belgilang.
 first-page
-Редактор и результат | Измените Hello! и I made this page. в коде. Нажмите «Показать страницу» и сравните результат. Скачайте файл и откройте его в браузере, чтобы сохранить свою работу.
-Muharrir va natija | Koddagi Hello! va I made this page. matnlarini o‘zgartiring. «Sahifani ko‘rsatish»ni bosib natijani solishtiring. Ishni saqlash uchun faylni yuklab, brauzerda oching.
+Ваша первая страница | Замените Hello! и I made this page. на свои слова и нажмите «Показать страницу». Потом в папке `first-site` создайте файл `index.html`, вставьте код, сохраните (Ctrl+S или Cmd+S) и откройте файл в браузере. | Теперь вы не только смотрите сайты, но и делаете их.
+Birinchi sahifangiz | Hello! va I made this page. o‘rniga o‘z so‘zlaringizni yozing va «Sahifani ko‘rsatish»ni bosing. Keyin `first-site` papkasida `index.html` fayl yarating, kodni qo‘ying, saqlang (Ctrl+S yoki Cmd+S) va faylni brauzerda oching. | Endi saytlarni faqat ko‘rmaysiz, balki yaratasiz.
 remember
-Вопросы для самопроверки | Кто запрашивает страницу? Кто отвечает? Что сделать после изменения HTML-файла? Выберите ответы в карточках и прочитайте пояснения.
-O‘zini tekshirish savollari | Sahifani kim so‘raydi? Kim javob beradi? HTML fayl o‘zgargach nima qilish kerak? Kartalardan javob tanlab izohni o‘qing.
-next
-Что делать после знакомства | Сохраните свой `index.html` и покажите, какой текст вы изменили. В первом уроке разберём теги, заголовки и ссылки. Знакомство можно открыть снова без аккаунта.
-Tanishuvdan keyin nima qilish kerak | `index.html` faylingizni saqlang va qaysi matnni o‘zgartirganingizni ko‘rsating. Birinchi darsda teglar, sarlavhalar va havolalarni ko‘ramiz. Tanishuvni hisobsiz qayta ochish mumkin.
+Проверьте себя | Ответьте на вопросы в карточках. Потом объясните соседу путь страницы своими словами: адрес → DNS → сервер → ответ → экран. Получилось — значит, вы поняли, как работает интернет. | На следующем занятии начнём строить страницы по-настоящему.
+O‘zingizni tekshiring | Kartalardagi savollarga javob bering. Keyin yoningizdagiga sahifa yo‘lini o‘z so‘zlaringiz bilan tushuntiring: manzil → DNS → server → javob → ekran. Uddaladingizmi — demak, internet qanday ishlashini tushundingiz. | Keyingi darsda sahifalarni haqiqatdan qura boshlaymiz.
