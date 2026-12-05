@@ -137,3 +137,4 @@
 
 .teacher-task-solution{margin:28px 0 0;border-top:1px solid #ffffff38;padding:18px 0 0;background:transparent}.teacher-task-solution>summary{cursor:pointer;color:inherit;font-size:16px;opacity:.85;padding:8px 0;list-style-position:inside}.teacher-task-solution[open]>summary{opacity:1}.teacher-task-solution>div{margin-top:18px}.teacher-task-solution .code-example{margin:14px 0}.teacher-task-solution p{font-size:14px;line-height:1.7}
 .code-line.is-added{background:#7ee2b81f;box-shadow:inset 3px 0 #7ee2b8;border-radius:4px}.code-line.is-added .line-number{color:#7ee2b8}.code-added-note{margin:0;padding:8px 16px;border-top:1px solid #ffffff16;font:11px 'JetBrains Mono',monospace;color:#7ee2b8}
+.code-line.is-call{background:#8ab4ff40;box-shadow:inset 3px 0 #8ab4ff;border-radius:4px}.code-line.is-call .line-number{color:#8ab4ff}

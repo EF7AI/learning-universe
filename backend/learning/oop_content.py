@@ -26,6 +26,15 @@ def validate_config(config):
         reject('Unknown linked lesson.')
     if 'oop_visual' in config and config['oop_visual'] not in {'objects','principles','class-object','vocab','init-steps','self','courier','class-attr','shared-list','method-self','return-print','str-toggle','has-is','price-guard','method-lookup','super-steps','poly-loop','classes-map','cart'}:
         reject('Unknown OOP visual.')
+    if 'tag' in config and not text(config['tag'], 60):
+        reject('Invalid reference tag.')
+    if 'trace' in config:
+        steps = config['trace']
+        if not isinstance(steps, list) or not 1 <= len(steps) <= 8 or not all(
+                isinstance(st, dict) and set(st) == {'call', 'target', 'ru', 'uz'} and text(st['ru'], 300) and text(st['uz'], 300)
+                and all(isinstance(lines, list) and all(type(n) is int and 1 <= n <= 60 for n in lines) for lines in (st['call'], st['target']))
+                for st in steps):
+            reject('Invalid reference trace.')
     if 'practice_tab' in config and config['practice_tab'] is not True:
         reject('practice_tab must be true.')
     if 'steps' not in config:

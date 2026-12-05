@@ -49,7 +49,7 @@ def public_config(block):
     if block.content.subject.slug == 'oop':
         from .oop_content import validate_config as validate_oop_config
         validate_oop_config(block.config)
-        return {key:block.config[key] for key in ('output','steps','diagram','table','pdf_page','code_after','task_slug','expected_error','lesson_slug','oop_visual','practice_tab') if key in block.config}
+        return {key:block.config[key] for key in ('output','steps','diagram','table','pdf_page','code_after','task_slug','expected_error','lesson_slug','oop_visual','practice_tab','tag','trace') if key in block.config}
     if block.content.subject.slug not in ('html','css','bulma'): return {}
     validate_config(block.config)
     return {key:block.config[key] for key in ('slide_type','css','comparison_html','comparison_css','starter_css','starter_html','lab','topics','control','intro_scene','intro_chapter','added','comparison_added') if key in block.config}

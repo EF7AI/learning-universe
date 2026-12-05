@@ -30,8 +30,8 @@ entry('basics-init','__init__',
 s = Student("Madina", 20)
 print(s.name, s.age)''','Madina 20\n',L41)
 entry('basics-self','self',
- 'self (тот объект, с которым сейчас работаем) — первый параметр каждого метода.',
- 'self (hozir ishlayotgan obyekt) — har bir metodning birinchi parametri.',
+ 'Метод (функция внутри класса) работает с данными своего объекта. self (тот объект, у которого вызвали метод) — первый параметр каждого метода.',
+ 'Metod (klass ichidagi funksiya) o‘z obyektining ma’lumotlari bilan ishlaydi. self (metod chaqirilgan obyekt) — har bir metodning birinchi parametri.',
  'В a.rename("Aziz") Python сам подставляет a вместо self, поэтому меняется только a.name, а b.name остаётся "Timur". Запомните: name — то, что передали в скобках, self.name — то, что хранится в объекте.',
  'a.rename("Aziz") da Python self o‘rniga o‘zi a ni qo‘yadi, shuning uchun faqat a.name o‘zgaradi, b.name esa "Timur" bo‘lib qoladi. Eslab qoling: name — qavsda berilgan qiymat, self.name — obyektda saqlangan qiymat.',
  '''class Student:
@@ -390,3 +390,94 @@ a = Student()
 b = Student()
 a.grades.append(5)
 print(b.grades)''','[5]\n',L42)
+
+# Owner 2026-12-05: the reference shows a TERM, and on click — the example with the call
+# and the method it goes to highlighted step by step. Quality over quantity: entries that
+# repeat another one by meaning are removed (cart = playlist idea, counter = method + self).
+DROPPED={'methods-call','attributes-count','errors-shared','composition-pair','shop-total'}
+def s(call,target,ru,uz):
+    return dict(call=call,target=target,ru=ru,uz=uz)
+TERMS={
+ 'basics-class':('Класс и объект','Klass va obyekt','class Dog · Dog()',[
+   s([],[1,2],'class Dog — чертёж. Сам по себе он объект не создаёт.','class Dog — chizma. O‘zi obyekt yaratmaydi.'),
+   s([4],[1],'Dog() — вызов класса: по чертежу создаётся объект rex.','Dog() — klassni chaqirish: chizma bo‘yicha rex obyekti yaratiladi.'),
+   s([5],[1],'Ещё один вызов — ещё один новый объект spot.','Yana bir chaqiruv — yana bitta yangi obyekt spot.'),
+   s([6],[],'rex и spot — разные объекты, поэтому False.','rex va spot — har xil obyektlar, shuning uchun False.')]),
+ 'basics-init':('Метод __init__','__init__ metodi','__init__',[
+   s([6],[2],'Student("Madina", 20): Python создаёт пустой объект и сам вызывает __init__ с name = "Madina", age = 20.','Student("Madina", 20): Python bo‘sh obyekt yaratadi va o‘zi __init__ ni name = "Madina", age = 20 bilan chaqiradi.'),
+   s([],[3,4],'__init__ записывает значения в объект через self.','__init__ qiymatlarni self orqali obyektga yozadi.'),
+   s([7],[],'Теперь у s есть name и age: Madina 20.','Endi s da name va age bor: Madina 20.')]),
+ 'basics-self':('Метод и self','Metod va self','def rename(self, name)',[
+   s([8,9],[2,3],'Создаём два объекта: a.name = "Ali", b.name = "Timur".','Ikki obyekt yaratamiz: a.name = "Ali", b.name = "Timur".'),
+   s([10],[5],'a.rename("Aziz"): Python идёт в метод rename и сам подставляет self = a, name = "Aziz".','a.rename("Aziz"): Python rename metodiga o‘tadi va o‘zi self = a, name = "Aziz" qo‘yadi.'),
+   s([],[6],'self.name = name меняет a.name, потому что self сейчас — это a.','self.name = name a.name ni o‘zgartiradi, chunki self hozir — bu a.'),
+   s([11,12],[],'a.name — Aziz, а b.name остался Timur: у b метод не вызывали.','a.name — Aziz, b.name esa Timur bo‘lib qoldi: b da metod chaqirilmadi.')]),
+ 'basics-default':('Значение по умолчанию','Standart qiymat','battery=100',[
+   s([7],[2],'Phone("Samsung"): battery не передали — берётся 100.','Phone("Samsung"): battery berilmadi — 100 olinadi.'),
+   s([8],[2],'Phone("Xiaomi", 40): передали 40, значение по умолчанию не нужно.','Phone("Xiaomi", 40): 40 berildi, standart qiymat kerak emas.'),
+   s([9],[5],'is_on — не параметр: каждый новый телефон сначала False.','is_on — parametr emas: har bir yangi telefon avval False.')]),
+ 'basics-reference':('Два имени — один объект','Ikki nom — bitta obyekt','b = a · is',[
+   s([5],[2,3],'Box(10) создаёт объект, имя a указывает на него.','Box(10) obyekt yaratadi, a nomi uni ko‘rsatadi.'),
+   s([6],[],'b = a: новый объект не создаётся, у того же объекта появилось второе имя.','b = a: yangi obyekt yaratilmaydi, o‘sha obyektga ikkinchi nom berildi.'),
+   s([7,8],[],'Меняем через b — видим через a: 20.','b orqali o‘zgartiramiz — a orqali ko‘ramiz: 20.'),
+   s([9],[],'a is b — True: это один и тот же объект.','a is b — True: bu bitta obyekt.')]),
+ 'attributes-instance':('Атрибут объекта','Obyekt atributi','self.grades',[
+   s([6,7],[4],'Каждый Student(...) выполняет __init__, и у каждого студента появляется свой пустой список.','Har bir Student(...) __init__ ni bajaradi va har bir talabada o‘z bo‘sh ro‘yxati paydo bo‘ladi.'),
+   s([8],[],'Оценка попадает только в список a.','Baho faqat a ning ro‘yxatiga tushadi.'),
+   s([9,10],[],'a.grades — [5], b.grades — []: списки разные.','a.grades — [5], b.grades — []: ro‘yxatlar har xil.')]),
+ 'attributes-class':('Атрибут класса','Klass atributi','Student.school',[
+   s([],[2],'school записан в теле класса, а не в __init__: одно значение на всех.','school __init__ da emas, klass tanasida yozilgan: hammaga bitta qiymat.'),
+   s([9],[2],'Меняем через имя класса — меняется общее значение.','Klass nomi orqali o‘zgartiramiz — umumiy qiymat o‘zgaradi.'),
+   s([10,11],[2],'У a и b своего school нет, Python берёт его из класса: оба печатают Python School.','a va b da o‘z school i yo‘q, Python uni klassdan oladi: ikkalasi Python School chiqaradi.')]),
+ 'attributes-shadow':('Свой атрибут закрывает общий','Shaxsiy atribut umumiysini yopadi','a.school = ...',[
+   s([],[2],'Общий school в классе.','Klassdagi umumiy school.'),
+   s([6],[],'a.school = ... создаёт свой school только у a.','a.school = ... faqat a da o‘z school ini yaratadi.'),
+   s([7,8,9],[2],'a видит свой New School, а b и Student — общий IT Academy.','a o‘zining New School ini ko‘radi, b va Student esa umumiy IT Academy ni.')]),
+ 'methods-return':('return и print','return va print','return',[
+   s([10],[6],'r.area(): Python идёт в метод area, self = r.','r.area(): Python area metodiga o‘tadi, self = r.'),
+   s([10],[7],'return отдаёт 3 × 4 = 12 туда, где вызвали: result = 12.','return 3 × 4 = 12 ni chaqirilgan joyga qaytaradi: result = 12.'),
+   s([11,12],[],'С result можно работать дальше: 12 и 17.','result bilan keyin ham ishlash mumkin: 12 va 17.')]),
+ 'methods-str':('Метод __str__','__str__ metodi','__str__',[
+   s([10],[6,7],'print(b) сам вызывает __str__ и печатает строку, которую тот вернул.','print(b) o‘zi __str__ ni chaqiradi va u qaytargan satrni chiqaradi.'),
+   s([11],[6,7],'f-строка с {b} тоже вызывает __str__.','{b} bor f-satr ham __str__ ni chaqiradi.')]),
+ 'composition-list':('Объект внутри объекта','Obyekt ichida obyekt','self.songs = [] · add(song)',[
+   s([19],[7,8],'p = Playlist(): создаём плейлист, внутри пока пустой список.','p = Playlist(): pleylist yaratamiz, ichida hozircha bo‘sh ro‘yxat.'),
+   s([20],[2,3],'Song(60): Python сначала выполняет то, что в скобках, — песня создаётся сама по себе.','Song(60): Python avval qavs ichini bajaradi — qo‘shiq o‘zi alohida yaratiladi.'),
+   s([20],[10,11],'p.add(...): готовая песня попадает внутрь плейлиста, в self.songs.','p.add(...): tayyor qo‘shiq pleylist ichiga, self.songs ga tushadi.'),
+   s([21],[2,3,10,11],'То же со второй песней: в плейлисте уже 2 песни.','Ikkinchi qo‘shiq bilan ham shunday: pleylistda endi 2 ta qo‘shiq.'),
+   s([22],[13,14,15,16,17],'total_seconds обходит свои песни и складывает: 60 + 90 = 150.','total_seconds o‘z qo‘shiqlarini aylanib qo‘shadi: 60 + 90 = 150.')]),
+ 'rules-price':('Проверка перед записью','Yozishdan oldin tekshirish','set_price(price)',[
+   s([10],[3],'Product(10000): __init__ сам вызывает set_price.','Product(10000): __init__ o‘zi set_price ni chaqiradi.'),
+   s([3],[6,8],'10000 больше 0 — проверка пройдена, цена записана.','10000 0 dan katta — tekshiruv o‘tdi, narx yozildi.'),
+   s([12],[6,7],'set_price(0): проверка не пройдена, raise ValueError — строка 8 не выполняется.','set_price(0): tekshiruv o‘tmadi, raise ValueError — 8-qator bajarilmaydi.'),
+   s([13,14,15],[],'except ловит ошибку, цена осталась 10000.','except xatoni ushlaydi, narx 10000 bo‘lib qoldi.')]),
+ 'inheritance-parent':('Наследование','Vorislik','class Dog(Animal)',[
+   s([],[9,10],'Dog(Animal): в Dog ничего нет, но он получает всё из Animal.','Dog(Animal): Dog da hech narsa yo‘q, lekin u Animal dagi hamma narsani oladi.'),
+   s([12],[2,3],'Dog("Rex"): у Dog нет __init__ — Python берёт его у Animal.','Dog("Rex"): Dog da __init__ yo‘q — Python uni Animal dan oladi.'),
+   s([13],[5,6],'rex.sleep(): в Dog метода нет — Python ищет в родителе.','rex.sleep(): Dog da metod yo‘q — Python ota klassdan qidiradi.'),
+   s([14],[],'rex — тоже Animal: True.','rex — ham Animal: True.')]),
+ 'inheritance-super':('super().__init__','super().__init__','super().__init__(name)',[
+   s([11],[7],'Dog("Rex", "shepherd") запускает __init__ у Dog.','Dog("Rex", "shepherd") Dog dagi __init__ ni ishga tushiradi.'),
+   s([8],[2,3],'super().__init__(name) вызывает __init__ родителя: Animal записывает self.name.','super().__init__(name) ota klass __init__ ini chaqiradi: Animal self.name ni yozadi.'),
+   s([],[9],'Возвращаемся в Dog: он добавляет self.breed.','Dog ga qaytamiz: u self.breed ni qo‘shadi.'),
+   s([12],[],'В одном объекте есть и name, и breed.','Bitta obyektda ham name, ham breed bor.')]),
+ 'inheritance-override':('Переопределение метода','Metodni qayta yozish','super().info()',[
+   s([10],[2,3],'Animal().info() — метод родителя: "Animal".','Animal().info() — ota klass metodi: "Animal".'),
+   s([11],[7],'Dog().info(): у Dog свой info — Python берёт его, а не родительский.','Dog().info(): Dog da o‘z info si bor — Python ota klassnikini emas, shuni oladi.'),
+   s([8],[2,3],'super().info() всё же зовёт метод родителя, и Dog дописывает ": dog".','super().info() baribir ota klass metodini chaqiradi, Dog esa ": dog" ni qo‘shadi.')]),
+ 'inheritance-polymorphism':('Полиморфизм','Polimorfizm','product.delivery_cost()',[
+   s([15],[7,8],'Первый объект — PhysicalProduct: у него свой метод, 5000.','Birinchi obyekt — PhysicalProduct: unda o‘z metodi bor, 5000.'),
+   s([15],[2,3],'Второй — DigitalProduct: своего метода нет, берётся у Product: 0.','Ikkinchisi — DigitalProduct: o‘z metodi yo‘q, Product dan olinadi: 0.'),
+   s([14,15],[],'Вызов один и тот же, а ответ разный — это и есть полиморфизм.','Chaqiruv bir xil, javob esa har xil — polimorfizm shu.')]),
+ 'errors-attribute':('AttributeError: нет атрибута','AttributeError: atribut yo‘q','AttributeError',[
+   s([],[3],'В __init__ записан только self.name.','__init__ da faqat self.name yozilgan.'),
+   s([7],[],'s.age — такого атрибута нет: AttributeError.','s.age — bunday atribut yo‘q: AttributeError.')]),
+ 'errors-self':('Метод без self','self siz metod','TypeError',[
+   s([6],[2],'Rectangle().area() передаёт объект в метод, а def area() его не принимает: TypeError.','Rectangle().area() metodga obyektni beradi, def area() esa uni qabul qilmaydi: TypeError.')]),
+}
+ENTRIES=[e for e in ENTRIES if e['key'] not in DROPPED]
+for e in ENTRIES:
+    ru,uz,tag,trace=TERMS[e['key']]
+    e['ru']=ru+'\n'+e['ru'].split('\n',1)[1]
+    e['uz']=uz+'\n'+e['uz'].split('\n',1)[1]
+    e['config'].update(tag=tag,trace=trace)

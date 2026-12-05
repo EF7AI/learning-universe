@@ -48,3 +48,8 @@
 /* Keyboard focus on an entry header stays inside it and does not cover the opened code. */
 .ref-summary:focus-visible{outline:2px solid var(--ring);outline-offset:-4px;border-radius:14px}
 .ref-code-line.is-added{background:#7ee2b82e;box-shadow:inset 3px 0 #7ee2b8;border-radius:4px}.ref-code-line.is-added .ref-line-number{color:#7ee2b8}
+.ref-term{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;min-width:0;text-align:left}.ref-term strong{font-size:18px;font-weight:600}.ref-term code{font:13px 'JetBrains Mono',monospace;opacity:.55}
+.ref-trace{border:1px solid #ffffff1c;border-radius:14px;padding:16px 18px;margin:0 0 20px;background:#ffffff06}.ref-trace p{font-size:16px;line-height:1.7;margin:0;min-height:3.4em}.ref-trace p small{display:block;font:11px 'JetBrains Mono',monospace;opacity:.6;margin-bottom:6px}
+.ref-trace-legend{display:flex;gap:16px;margin-bottom:12px;font-size:12px}.ref-trace-legend span{display:flex;align-items:center;gap:7px;opacity:.8}.ref-trace-legend span:before{content:'';width:12px;height:12px;border-radius:3px}.ref-trace-legend .is-call:before{background:#8ab4ff55;box-shadow:inset 3px 0 #8ab4ff}.ref-trace-legend .is-target:before{background:#7ee2b855;box-shadow:inset 3px 0 #7ee2b8}
+.ref-trace-nav{display:flex;gap:8px;margin-top:14px}.ref-trace-nav button{padding:8px 16px;border-radius:10px;border:1px solid #ffffff2a;background:#ffffff0a;color:inherit;cursor:pointer;font:inherit;font-size:13px}.ref-trace-nav button:disabled{opacity:.35;cursor:default}
+.reference-shell[data-subject="oop"] .ref-explanation{position:sticky;top:16px;align-self:start}

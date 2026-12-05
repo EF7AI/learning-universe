@@ -828,3 +828,9 @@ Docker не установлен; PostgreSQL integration не запускала
 - Owner: trial lessons are short, simple, creative; goal = understand how the internet works + spark interest; no «for later» material. Reviewed protocol-explorer-alpha.vercel.app (39-protocol simulator for olympiad students): took only the idea of the whole path in one picture (address → DNS → request → HTML → screen); OSI, TCP handshake, ports, other protocols left out.
 - Screens: welcome, computer (+program), bits, internet (+packets), dns (+URL), protocol (+server, 200/404, HTTPS), journey (new, uses the existing `journey` animation), connection, layers (HTML/CSS/JS = skeleton/clothes/movement), backend (+database, restaurant analogy), install (VS Code), first-page, remember. Removed: memory, roadmap, separate html/css/js, address-search, editor, first-file, next.
 - Text in web/html_explanations.txt; `manage.py update_web_intro` rebuilds the screens (backup local-backups/before-html00-*.json). Installed locally; not yet on the server.
+
+## 2026-12-05 — OOP reference: terms + step-by-step call trace, 23 → 18 entries
+- Titles are terms (RU/UZ, e.g. «Атрибут класса») with the code shown small next to them (`config.tag`).
+- Each entry has `config.trace`: steps with the call line (blue) and the lines it goes to (green), plus a step text RU/UZ and Back/Next buttons.
+- Removed entries that repeat another one by meaning: cart total, (product, quantity), class counter, Counter method, shared `grades = []`. Group «Объекты вместе» → «Объект внутри объекта»; the «Корзина» group is gone.
+- Install: `manage.py update_oop_reference` (deletes removed entries, keeps the ids of kept ones).
