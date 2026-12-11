@@ -11,11 +11,11 @@ const data={title:'Flexbox',summary:'Summary',prerequisites:'Display',objectives
 it('changes screens and preserves lab values across notes/slides modes and language',async()=>{
  vi.mocked(api).mockResolvedValue(data);const view=render(<PresentationLesson slug="css-flexbox" language="ru" accessStatus="approved" onBack={()=>{}} onLogin={()=>{}}/>);
  await screen.findByText('First screen');await userEvent.click(screen.getByRole('button',{name:'2. Second screen'}));
- await userEvent.selectOptions(screen.getByLabelText('Направление'),'column');
- await userEvent.click(screen.getByRole('button',{name:'Конспект'}));expect((screen.getByLabelText('Направление') as HTMLSelectElement).value).toBe('column');
- await userEvent.click(screen.getByRole('button',{name:'Презентация'}));expect((screen.getByLabelText('Направление') as HTMLSelectElement).value).toBe('column');
+ await userEvent.selectOptions(screen.getByLabelText(/^Направление/),'column');
+ await userEvent.click(screen.getByRole('button',{name:'Конспект'}));expect((screen.getByLabelText(/^Направление/) as HTMLSelectElement).value).toBe('column');
+ await userEvent.click(screen.getByRole('button',{name:'Презентация'}));expect((screen.getByLabelText(/^Направление/) as HTMLSelectElement).value).toBe('column');
  expect(location.search).toContain('css-flexbox');view.rerender(<PresentationLesson slug="css-flexbox" language="uz" accessStatus="approved" onBack={()=>{}} onLogin={()=>{}}/>);
- await screen.findByLabelText('Yo‘nalish');expect(screen.getByRole('button',{name:'2. Second screen'}).getAttribute('aria-current')).toBe('step');
+ await screen.findByLabelText(/^Yo‘nalish/);expect(screen.getByRole('button',{name:'2. Second screen'}).getAttribute('aria-current')).toBe('step');
 });
 it('escapes CSS style-breakout and preserves table borders/caption',()=>{
  const html=previewDocument('<table border="2"><caption>Courses</caption><tr><th>HTML</th></tr></table>','p {color:red} </style><script>evil()</script>');
@@ -34,13 +34,13 @@ it('removes loaded lesson on denied refresh',async()=>{
 it('keeps the current screen and lab state when the teacher returns to the tab',async()=>{
  vi.mocked(api).mockResolvedValue(data);render(<PresentationLesson slug="css-flexbox" language="ru" accessStatus="approved" onBack={()=>{}} onLogin={()=>{}}/>);
  await screen.findByText('First screen');await userEvent.click(screen.getByRole('button',{name:'2. Second screen'}));
- await userEvent.selectOptions(screen.getByLabelText('Направление'),'column');
+ await userEvent.selectOptions(screen.getByLabelText(/^Направление/),'column');
  history.replaceState(null,'','/');
  document.dispatchEvent(new Event('visibilitychange'));
  await waitFor(()=>expect(api).toHaveBeenCalledTimes(2));
  expect(screen.queryByRole('status')).toBeNull();
  expect(screen.getByRole('button',{name:'2. Second screen'}).getAttribute('aria-current')).toBe('step');
- expect((screen.getByLabelText('Направление') as HTMLSelectElement).value).toBe('column');
+ expect((screen.getByLabelText(/^Направление/) as HTMLSelectElement).value).toBe('column');
 });
 it('keeps text formatting tags in the preview',()=>{
  const html=previewDocument('<p>H<sub>2</sub>O m<sup>2</sup> <b>b</b> <i>i</i> <u>u</u> <s>10$</s> <mark>7$</mark></p>','');

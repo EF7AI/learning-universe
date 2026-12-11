@@ -18,7 +18,7 @@ class WebLessonTests(TestCase):
         AccessRequest.objects.create(user=cls.user,status='approved')
     def setUp(self): self.client.force_login(self.user)
     def test_bilingual_slides_and_lab_metadata_no_answer_leak(self):
-        for slug,count in [('html-document',15),('css-flexbox',11)]:
+        for slug,count in [('html-document',15),('css-flexbox',13)]:
             ru=self.client.get(f'/api/content/{slug}/?lang=ru');uz=self.client.get(f'/api/content/{slug}/?lang=uz')
             self.assertEqual(ru.status_code,200);self.assertEqual(uz.status_code,200)
             self.assertEqual(len(ru.json()['blocks']),count)
@@ -27,7 +27,7 @@ class WebLessonTests(TestCase):
             self.assertNotEqual(ru.json()['title'],uz.json()['title'])
             self.assertTrue(all(b['config'].get('slide_type') for b in ru.json()['blocks']))
         css=self.client.get('/api/content/css-flexbox/').json()
-        self.assertEqual(css['blocks'][2]['config']['lab'],'flexbox')
+        self.assertEqual(css['blocks'][8]['config']['lab'],'flexbox')  # lab after all single properties (owner 2026-12-11)
     def test_numeric_practice_and_current_access(self):
         url='/api/content/css-flexbox/answer/wrap-rows/'
         self.assertTrue(self.client.post(url,json.dumps({'answer':'2','language':'uz'}),content_type='application/json').json()['correct'])

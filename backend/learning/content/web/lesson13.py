@@ -32,14 +32,6 @@ LESSON = lesson(13, 'css-flexbox', 'Flexbox: блоки в ряд', 'Flexbox: qa
   '**gap** (tirqish) flex bolalari **orasidagi** masofani beradi: `gap: 12px`. Bu har kartaga margin berishdan qulayroq: chetlarda ortiqcha oraliq paydo bo‘lmaydi.\n'
   'Eslab qoling: flex + gap — maketdagi eng ko‘p uchraydigan juftlik.',
   CARDS, FLEX),
- screen('direction', 'visualization',
-  'Попробуйте все настройки flex\n'
-  'В лаборатории меняйте направление, выравнивание, промежуток и перенос — и сразу смотрите на результат и на CSS.\n'
-  '**flex-direction**: `row` — в ряд (по умолчанию), `column` — в колонку. Дальше разберём каждое свойство по отдельности.',
-  'Flex ning barcha sozlamalarini sinang\n'
-  'Laboratoriyada yo‘nalish, tekislash, oraliq va ko‘chirishni o‘zgartiring — natija va CSS ni darhol ko‘ring.\n'
-  '**flex-direction**: `row` — qatorga (sukut bo‘yicha), `column` — ustunga. Keyin har bir xususiyatni alohida ko‘ramiz.',
-  CARDS, FLEX, lab='flexbox'),
  screen('justify', 'code',
   'justify-content — по главной линии\n'
   '**justify-content** двигает блоки **вдоль ряда**: `flex-start` — в начало, `center` — по центру, `flex-end` — в конец, `space-between` — первый в начале, последний в конце, остальные между ними.\n'
@@ -48,6 +40,14 @@ LESSON = lesson(13, 'css-flexbox', 'Flexbox: блоки в ряд', 'Flexbox: qa
   '**justify-content** bloklarni **qator bo‘ylab** suradi: `flex-start` — boshiga, `center` — markazga, `flex-end` — oxiriga, `space-between` — birinchisi boshida, oxirgisi oxirida, qolganlari orasida.\n'
   '`space-between` — sayt sarlavha qismi uchun kerakli narsa: logotip chapda, tugma o‘ngda.',
   CARDS, FLEX + '\n.cards { justify-content: space-between; }'),
+ screen('spacing', 'comparison',
+  'space-around и space-evenly — ровные промежутки\n'
+  '**space-around**: у каждого блока одинаковые поля слева и справа, поэтому у краёв промежуток в два раза меньше, чем между блоками (вариант A). **space-evenly**: все промежутки одинаковые — и у краёв, и между блоками (вариант B).\n'
+  'Запомните: between — края вплотную, around — у краёв половина, evenly — всё поровну.',
+  'space-around va space-evenly — teng oraliqlar\n'
+  '**space-around**: har bir blokning chap va o‘ng tomonida bir xil joy bor, shuning uchun chetlardagi oraliq bloklar orasidagidan ikki marta kichik (A varianti). **space-evenly**: barcha oraliqlar bir xil — chetlarda ham, bloklar orasida ham (B varianti).\n'
+  'Eslab qoling: between — chetlar zich, around — chetlarda yarmi, evenly — hammasi teng.',
+  CARDS, BASE + '\n.cards { display: flex; justify-content: space-around; }', other_html=CARDS, other_css=BASE + '\n.cards { display: flex; justify-content: space-evenly; }'),
  screen('align', 'code',
   'align-items — поперёк ряда\n'
   '**align-items** выравнивает блоки **по высоте** ряда: `flex-start` — сверху, `center` — посередине, `flex-end` — снизу, `stretch` — растянуть на всю высоту (по умолчанию).\n'
@@ -57,13 +57,21 @@ LESSON = lesson(13, 'css-flexbox', 'Flexbox: блоки в ряд', 'Flexbox: qa
   'Juftlikni eslab qoling: justify-content — bo‘ylab, align-items — ko‘ndalang. `center` bilan birga ular blokni **aniq markazga** qo‘yadi.',
   CARDS, FLEX + '\n.cards { justify-content: center; align-items: center; }'),
  screen('column', 'code',
-  'flex-direction: column — в колонку\n'
-  'С `flex-direction: column` блоки встают **друг под другом**, а `gap` работает между ними по вертикали.\n'
+  'flex-direction: row и column — ряд или колонка\n'
+  '**flex-direction** (направление) задаёт, куда идёт ряд. По умолчанию `row` — в ряд слева направо. С `column` блоки встают **друг под другом**, а `gap` работает между ними по вертикали.\n'
   'Внимание: в колонке justify-content и align-items **меняются ролями** — justify-content работает сверху вниз. Для телефона ряд часто превращают в колонку.',
-  'flex-direction: column — ustunga\n'
-  '`flex-direction: column` bilan bloklar **bir-birining ostida** turadi, `gap` esa ular orasida vertikal ishlaydi.\n'
+  'flex-direction: row va column — qator yoki ustun\n'
+  '**flex-direction** (yo‘nalish) qator qayoqqa ketishini belgilaydi. Sukut bo‘yicha `row` — chapdan o‘ngga qatorga. `column` bilan bloklar **bir-birining ostida** turadi, `gap` esa ular orasida vertikal ishlaydi.\n'
   'Diqqat: ustunda justify-content va align-items **rollarini almashtiradi** — justify-content tepadan pastga ishlaydi. Telefon uchun qator ko‘pincha ustunga aylantiriladi.',
   CARDS, FLEX + '\n.cards { flex-direction: column; }'),
+ screen('reverse', 'comparison',
+  'row-reverse и column-reverse — обратный порядок\n'
+  '**row-reverse**: ряд идёт справа налево — первый блок из HTML оказывается справа (вариант A). **column-reverse**: колонка идёт снизу вверх — первый блок внизу (вариант B).\n'
+  'Запомните: меняется только порядок на экране, HTML-код остаётся тем же.',
+  'row-reverse va column-reverse — teskari tartib\n'
+  '**row-reverse**: qator o‘ngdan chapga boradi — HTML dagi birinchi blok o‘ngda bo‘ladi (A varianti). **column-reverse**: ustun pastdan tepaga boradi — birinchi blok pastda (B varianti).\n'
+  'Eslab qoling: faqat ekrandagi tartib o‘zgaradi, HTML kod o‘shaligicha qoladi.',
+  CARDS, FLEX + '\n.cards { flex-direction: row-reverse; }', other_html=CARDS, other_css=FLEX + '\n.cards { height: auto; flex-direction: column-reverse; }'),
  screen('wrap', 'comparison',
   'flex-wrap — перенос на новую строку\n'
   'По умолчанию flex старается уместить **всех в одну строку** и сжимает блоки (вариант A). **flex-wrap: wrap** (переносить) разрешает блокам, которые не помещаются, **уйти на следующую строку** (вариант B).\n'
@@ -72,6 +80,14 @@ LESSON = lesson(13, 'css-flexbox', 'Flexbox: блоки в ряд', 'Flexbox: qa
   'Sukut bo‘yicha flex **hammani bitta qatorga** sig‘dirishga harakat qiladi va bloklarni siqadi (A varianti). **flex-wrap: wrap** (ko‘chirish) sig‘magan bloklarga **keyingi qatorga o‘tishga** ruxsat beradi (B varianti).\n'
   'Eslab qoling: wrap = «sig‘madi — ko‘chir». Mahsulotlar katalogi shunday qilinadi: kompyuterda qatorda 3 ta, telefonda 1 ta.',
   SIX, FLEX + '\n.card { width: 120px; }', other_html=SIX, other_css=FLEX + '\n.card { width: 120px; }\n.cards { flex-wrap: wrap; }'),
+ screen('direction', 'visualization',
+  'Всё вместе: попробуйте все настройки flex\n'
+  'Каждое свойство вы уже видели отдельно. Теперь меняйте их вместе и сразу смотрите на результат и на CSS.\n'
+  'Рядом с каждым полем написано, какое свойство оно меняет: **flex-direction**, **justify-content**, **align-items**, **flex-wrap**, **gap**.',
+  'Hammasi birga: flex ning barcha sozlamalarini sinang\n'
+  'Har bir xususiyatni alohida ko‘rdingiz. Endi ularni birga o‘zgartiring va natija hamda CSS ni darhol ko‘ring.\n'
+  'Har bir maydon yonida u qaysi xususiyatni o‘zgartirishi yozilgan: **flex-direction**, **justify-content**, **align-items**, **flex-wrap**, **gap**.',
+  CARDS, FLEX, lab='flexbox'),
  screen('header', 'code',
   'Шапка сайта на flex\n'
   'Шапка из урока HTML (logoipsum): у `header` — `display: flex`, `justify-content: space-between` и `align-items: center`. У `nav` — свой flex с `gap`.\n'
@@ -93,9 +109,9 @@ LESSON = lesson(13, 'css-flexbox', 'Flexbox: блоки в ряд', 'Flexbox: qa
   'Ularning ustida — sayt sarlavha qismi: logotip chapda, menyu o‘rtada, tugma o‘ngda.'),
  screen('summary', 'summary',
   'Flexbox\n'
-  '`display: flex` — родителю. `gap` — промежуток, `flex-direction` — ряд или колонка, `justify-content` — вдоль (часто `space-between`), `align-items` — поперёк (часто `center`), `flex-wrap: wrap` — перенос.\n'
+  '`display: flex` — родителю. `gap` — промежуток, `flex-direction` — ряд или колонка (`-reverse` — в обратном порядке), `justify-content` — вдоль (часто `space-between`, ещё `space-around` и `space-evenly`), `align-items` — поперёк (часто `center`), `flex-wrap: wrap` — перенос.\n'
   'Следующая тема — position: значок в углу карточки.',
   'Flexbox\n'
-  '`display: flex` — ota-blokka. `gap` — oraliq, `flex-direction` — qator yoki ustun, `justify-content` — bo‘ylab (ko‘pincha `space-between`), `align-items` — ko‘ndalang (ko‘pincha `center`), `flex-wrap: wrap` — ko‘chirish.\n'
+  '`display: flex` — ota-blokka. `gap` — oraliq, `flex-direction` — qator yoki ustun (`-reverse` — teskari tartibda), `justify-content` — bo‘ylab (ko‘pincha `space-between`, yana `space-around` va `space-evenly`), `align-items` — ko‘ndalang (ko‘pincha `center`), `flex-wrap: wrap` — ko‘chirish.\n'
   'Keyingi mavzu — position: karta burchagidagi belgi.'),
 ])

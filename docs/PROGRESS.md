@@ -834,3 +834,8 @@ Docker не установлен; PostgreSQL integration не запускала
 - Each entry has `config.trace`: steps with the call line (blue) and the lines it goes to (green), plus a step text RU/UZ and Back/Next buttons.
 - Removed entries that repeat another one by meaning: cart total, (product, quantity), class counter, Counter method, shared `grades = []`. Group «Объекты вместе» → «Объект внутри объекта»; the «Корзина» group is gone.
 - Install: `manage.py update_oop_reference` (deletes removed entries, keeps the ids of kept ones).
+
+## 2026-12-11 — CSS 07 Flexbox: lab moved to the end, every lab value has its own screen
+- New screens: «space-around и space-evenly» (comparison) and «row-reverse и column-reverse» (comparison); «flex-direction: row и column» now explains row as the default.
+- The flexbox lab («Всё вместе») is screen 9 of 13, after all single properties; each lab field shows its property (`flex-direction`, `justify-content`, `align-items`, `flex-wrap`, `gap`).
+- Install: `manage.py update_css_pages` (new screens created, positions follow the source).
