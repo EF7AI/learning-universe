@@ -4,6 +4,7 @@ from importlib import import_module
 from learning.content.python_course import LESSONS
 from .applied import T
 from .homework import H
+from learning.content.python.stepik import apply_homework
 
 def short_title(text):
     title=text.split(". ")[0]
@@ -29,6 +30,7 @@ for lesson in LESSONS:
             starter=d.get('starter',''),origin='local-rehearsal'))
     for extra in T[number]:tasks.append({**deepcopy(extra),'origin':'original-applied' if number>=19 else 'original-algorithmic','starter':''})
     for index,task in enumerate(tasks,1):task['key']=f'task-{index:02}'
+    apply_homework(number,tasks)
     COLLECTIONS.append(dict(number=number,slug=f'python-lesson-{number:02}-tasks',lesson_slug=lesson['slug'],
         ru_title=f'{number:02} · Задачи — '+lesson['ru']['title'].split(' · ',1)[-1],
         uz_title=f'{number:02} · Masalalar — '+lesson['uz']['title'].split(' · ',1)[-1],tasks=tasks))
@@ -40,6 +42,7 @@ def task_blocks(collection):
         config={'lesson_format':'python-notes','output':task['expected_output']}
         if task['sample_input'] is not None:config['stdin']=task['sample_input']
         if task['files']:config['files']=task['files']
+        if task.get('tests'):config['tests']=task['tests']
         for suffix,code,ru,uz,metadata in [
             ('instructions','',task['title_ru']+'\n\n'+task['prompt_ru'],task['title_uz']+'\n\n'+task['prompt_uz'],config),
             ('starter',task['starter'],'Ваш код','Sizning kod',{'lesson_format':'python-notes'})]:

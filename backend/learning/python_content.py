@@ -2,7 +2,7 @@
 import re
 from django.core.exceptions import ValidationError
 
-PUBLIC_KEYS=('lesson_format','output','code_after','expected_error','inline_practice','python_visual','stdin','files','lesson_slug')
+PUBLIC_KEYS=('lesson_format','output','code_after','expected_error','inline_practice','python_visual','stdin','files','lesson_slug','tests')
 
 def validate_files(files):
     def fail(): raise ValidationError({'config':'Invalid Python lesson files.'})
@@ -17,11 +17,20 @@ def validate_files(files):
         names.add(name);total+=len(code)
     if total>24000:fail()
 
+def validate_tests(tests):
+    # «Тестовые данные»: at least 3 input/output pairs, shown to students as a table.
+    def fail(): raise ValidationError({'config':'Invalid Python task tests.'})
+    if not isinstance(tests,list) or not 3<=len(tests)<=10: fail()
+    for item in tests:
+        if not isinstance(item,dict) or set(item)!={'input','output'}: fail()
+        if not all(isinstance(v,str) and len(v)<=4000 for v in item.values()): fail()
+
 def validate_config(config):
     def fail(): raise ValidationError({'config':'Invalid Python lesson metadata.'})
     if not isinstance(config,dict): fail()
     if 'lesson_format' in config and config['lesson_format']!='python-notes': fail()
     if 'files' in config: validate_files(config['files'])
+    if 'tests' in config: validate_tests(config['tests'])
     if 'lesson_slug' in config:
         from .content.python_course import LESSONS
         if not isinstance(config['lesson_slug'],str) or config['lesson_slug'] not in {item['slug'] for item in LESSONS}:fail()
@@ -35,10 +44,12 @@ def validate_config(config):
     if config.get('lesson_format')!='python-notes' or not isinstance(tasks,list) or len(tasks)!=2: fail()
     ids=set()
     for t in tasks:
-        if not isinstance(t,dict) or set(t)-{'sample_input','files'}!={'id','prompt_ru','prompt_uz','starter','expected_output'}: fail()
+        if not isinstance(t,dict) or set(t)-{'sample_input','files','tests','title_ru','title_uz'}!={'id','prompt_ru','prompt_uz','starter','expected_output'}: fail()
         if not isinstance(t['id'],str) or not re.fullmatch(r'[a-z][a-z0-9-]{0,60}',t['id']) or t['id'] in ids: fail()
         ids.add(t['id'])
         if 'files' in t:validate_files(t['files'])
+        if 'tests' in t:validate_tests(t['tests'])
+        if any(k in t and (not isinstance(t[k],str) or not 1<=len(t[k])<=120) for k in ('title_ru','title_uz')): fail()
         if 'sample_input' in t and (not isinstance(t['sample_input'],str) or len(t['sample_input'])>4000): fail()
         for key in ('prompt_ru','prompt_uz'):
             if not isinstance(t[key],str) or not 1<=len(t[key])<=3000: fail()

@@ -20,8 +20,8 @@ type Token = {text:string;color?:string};
 
 const COLORS = {keyword:'8E24AA',builtin:'1A5FD0',string:'188038',comment:'A0216B',number:'B45309',title:'3E9C7B',label:'7A8288',text:'202124',caption:'5F6368',box:'F1F3F4'};
 const LABELS = {
- ru:{condition:'Условие задачи',source:'Исходный код',check:'Проверьте себя:',output:'Пример вывода',input:'Пример входных данных',hint:'Подсказка: ',tasks:'задачи',homework:'домашнее-задание',sample:'Образец (так должно получиться)',html:'Исходный HTML (дан, не меняйте)',css:'Начальный CSS',tags:'Помощь: понадобятся теги: ',properties:'Помощь: понадобятся свойства: '},
- uz:{condition:'Masala sharti',source:'Boshlang‘ich kod',check:'O‘zingizni tekshiring:',output:'Chiqish namunasi',input:'Kirish namunasi',hint:'Yordam: ',tasks:'masalalar',homework:'uy-vazifasi',sample:'Namuna (shunday chiqishi kerak)',html:'Berilgan HTML (o‘zgartirmang)',css:'Boshlang‘ich CSS',tags:'Yordam: kerakli teglar: ',properties:'Yordam: kerakli xususiyatlar: '},
+ ru:{test:'Тест',testInput:'Входные данные',testOutput:'Выходные данные',condition:'Условие задачи',source:'Исходный код',check:'Проверьте себя:',output:'Пример вывода',input:'Пример входных данных',hint:'Подсказка: ',tasks:'задачи',homework:'домашнее-задание',sample:'Образец (так должно получиться)',html:'Исходный HTML (дан, не меняйте)',css:'Начальный CSS',tags:'Помощь: понадобятся теги: ',properties:'Помощь: понадобятся свойства: '},
+ uz:{test:'Test',testInput:'Kiruvchi maʼlumotlar',testOutput:'Chiquvchi maʼlumotlar',condition:'Masala sharti',source:'Boshlang‘ich kod',check:'O‘zingizni tekshiring:',output:'Chiqish namunasi',input:'Kirish namunasi',hint:'Yordam: ',tasks:'masalalar',homework:'uy-vazifasi',sample:'Namuna (shunday chiqishi kerak)',html:'Berilgan HTML (o‘zgartirmang)',css:'Boshlang‘ich CSS',tags:'Yordam: kerakli teglar: ',properties:'Yordam: kerakli xususiyatlar: '},
 };
 
 /** `code` and **bold** inside a task paragraph. */
@@ -74,11 +74,16 @@ export function taskPieces(lesson:Lesson,language:Language,pictures?:Pictures):P
   const key = instruction.key.replace(/-instructions$/,''),[title,...paragraphs] = instruction.text.split('\n\n');
   pieces.push({kind:'title',text:`${number?number+'.':''}${i+1}. ${title}`});
   pieces.push({kind:'label',text:l.condition.toUpperCase()});
-  for (const p of paragraphs) pieces.push({kind:'text',parts:inline(p)});
+  for (const p of paragraphs.flatMap(p=>p.split('\n'))) pieces.push({kind:'text',parts:inline(p)});
   const source = find(key+'-source'),check = find(key+'-check');
   if (source) pieces.push({kind:'code',caption:source.text||l.source,code:source.code,python:true});
   if (instruction.hint) pieces.push({kind:'hint',parts:/^\S+:/.test(instruction.hint)?inline(instruction.hint):[{text:l.hint,bold:true},...inline(instruction.hint)]});
   if (check) pieces.push({kind:'code',caption:check.text||l.check,code:check.code,python:true});
+  instruction.config.tests?.forEach((test,n)=>{
+   if (test.input) pieces.push({kind:'code',caption:`${l.test} ${n+1} · ${l.testInput}`,code:test.input.replace(/\n$/,''),python:false});
+   pieces.push({kind:'code',caption:`${l.test} ${n+1} · ${l.testOutput}`,code:test.output.replace(/\n$/,''),python:false});
+  });
+  if (instruction.config.tests) return;
   if (instruction.config.stdin!==undefined) pieces.push({kind:'code',caption:l.input,code:instruction.config.stdin.replace(/\n$/,''),python:false});
   if (instruction.config.output!==undefined) pieces.push({kind:'code',caption:l.output,code:instruction.config.output.replace(/\n$/,''),python:false});
  });

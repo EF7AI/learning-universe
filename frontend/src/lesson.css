@@ -138,3 +138,15 @@
 .teacher-task-solution{margin:28px 0 0;border-top:1px solid #ffffff38;padding:18px 0 0;background:transparent}.teacher-task-solution>summary{cursor:pointer;color:inherit;font-size:16px;opacity:.85;padding:8px 0;list-style-position:inside}.teacher-task-solution[open]>summary{opacity:1}.teacher-task-solution>div{margin-top:18px}.teacher-task-solution .code-example{margin:14px 0}.teacher-task-solution p{font-size:14px;line-height:1.7}
 .code-line.is-added{background:#7ee2b81f;box-shadow:inset 3px 0 #7ee2b8;border-radius:4px}.code-line.is-added .line-number{color:#7ee2b8}.code-added-note{margin:0;padding:8px 16px;border-top:1px solid #ffffff16;font:11px 'JetBrains Mono',monospace;color:#7ee2b8}
 .code-line.is-call{background:#8ab4ff40;box-shadow:inset 3px 0 #8ab4ff;border-radius:4px}.code-line.is-call .line-number{color:#8ab4ff}
+/* Task statement and tests in the Stepik layout (2026-12-23) */
+.task-statement p{font-size:17px;line-height:1.75;margin:0 0 16px;overflow-wrap:anywhere;white-space:pre-line}
+.task-statement h5,.task-tests h5{font-size:16px;font-weight:700;margin:0 0 4px}
+.task-statement section{margin-bottom:16px}.task-statement section p{margin:0}.python-task-instructions .task-statement p{font-size:17px;line-height:1.75}
+.task-tests{border:1px solid #ffffff35;border-radius:12px;padding:14px 16px;margin:20px 0;min-width:0}
+.task-tests table{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:8px}
+.task-tests th,.task-tests td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;font-size:14px;font-weight:400}
+.task-tests tbody th{padding-top:16px}
+.task-tests thead th{opacity:.8;border-bottom:1px solid #ffffff30}
+.task-tests tr>:first-child{width:76px}
+.task-tests pre{font:14px/1.6 'JetBrains Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:8px 12px;min-height:38px;box-sizing:border-box;background:#ffffff14;border-radius:6px}
+@media(max-width:600px){.task-tests{padding:12px 10px}.task-tests tr>:first-child{width:34px}.task-tests thead th:first-child{font-size:0}.task-tests th,.task-tests td{padding-right:6px}.task-tests pre{font-size:13px;padding:7px 8px}}

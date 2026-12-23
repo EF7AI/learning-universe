@@ -27,3 +27,7 @@ LESSONS=[FIRST,SECOND,THIRD,FOURTH,FIFTH,SIXTH,SEVENTH,EIGHTH,NINTH,TENTH,ELEVEN
 # Additive classroom refinements: preserve the authored sequence and every old key.
 from .python.details import apply_details
 apply_details(LESSONS)
+
+# 2026-12-23: task statements in the Stepik format (title, input/output format, 3 tests).
+from learning.content.python.stepik import apply_inline
+apply_inline(LESSONS)

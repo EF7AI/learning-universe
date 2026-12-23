@@ -1,4 +1,5 @@
 import {TaskText} from './TaskText';
+import {TaskStatement,TaskTests} from './StepikTask';
 import {displayTitle} from './displayTitle';
 import {useEffect,useRef,useState} from 'react';
 import {ArrowLeft} from 'lucide-react';
@@ -29,12 +30,12 @@ export function PythonTaskView({slug,language,accessStatus,onBack,onLogin}:{slug
   const starter=lesson.blocks.find(b=>b.key===key+'-starter'),source=lesson.blocks.find(b=>b.key===key+'-source'),check=lesson.blocks.find(b=>b.key===key+'-check');
   return <section className="python-task-item" key={key} aria-labelledby={`task-title-${key}`} data-task={key}>
    <div className="python-task-title"><h2 id={`task-title-${key}`}>{title}</h2></div>
-   <div className="python-task-instructions"><small>{language==='ru'?'Условие задачи':'Masala sharti'}</small>{paragraphs.map((paragraph,i)=><p key={i}>{paragraph.includes('`')?<TaskText text={paragraph}/>:<OopInlineText text={paragraph}/>}</p>)}</div>
+   <div className="python-task-instructions"><small>{language==='ru'?'Условие задачи':'Masala sharti'}</small>{instruction.config.tests?<TaskStatement text={paragraphs.join('\n\n')}/>:paragraphs.map((paragraph,i)=><p key={i}>{paragraph.includes('`')?<TaskText text={paragraph}/>:<OopInlineText text={paragraph}/>}</p>)}</div>
    {source&&<div className="python-task-source"><h3>{source.text}</h3><Code code={source.code} language={language}/></div>}
    {instruction.hint&&<details className="python-hint"><summary>{t.hint}</summary><p>{instruction.hint}</p></details>}
    {check&&<div className="python-task-check"><h3>{check.text}</h3><Code code={check.code} language={language}/><p>{language==='ru'?'Вставьте этот фрагмент после своего класса в редакторе ниже и запустите код, чтобы проверить свой класс.':'Bu parchani pastdagi muharrirda o‘z klassingizdan keyin joylashtiring va klassingizni tekshirish uchun kodni bajaring.'}</p></div>}
-   {instruction.config.output!==undefined&&<div className="python-expected"><span>{language==='ru'?'Пример вывода':'Chiqish namunasi'}</span><pre>{instruction.config.output}</pre></div>}
-   {instruction.config.stdin!==undefined&&<div className="python-expected"><span>{language==='ru'?'Пример входных данных':'Kirish namunasi'}</span><pre>{instruction.config.stdin}</pre></div>}
+   {instruction.config.tests?<TaskTests tests={instruction.config.tests} language={language}/>:<>{instruction.config.output!==undefined&&<div className="python-expected"><span>{language==='ru'?'Пример вывода':'Chiqish namunasi'}</span><pre>{instruction.config.output}</pre></div>}
+   {instruction.config.stdin!==undefined&&<div className="python-expected"><span>{language==='ru'?'Пример входных данных':'Kirish namunasi'}</span><pre>{instruction.config.stdin}</pre></div>}</>}
    <PythonWorkspace key={`${requestSlug}-${key}-${generation}`} initial={starter?.code||''} initialInput={instruction.config.stdin||''} initialFiles={instruction.config.files||[]} language={language}/>
    {lesson.can_view_teacher_answers&&<TeacherSolution key={`${requestSlug}-${key}-${language}-${generation}`} slug={requestSlug} taskKey={key} language={language}/>}
   </section>;

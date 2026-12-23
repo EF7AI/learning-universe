@@ -839,3 +839,10 @@ Docker не установлен; PostgreSQL integration не запускала
 - New screens: «space-around и space-evenly» (comparison) and «row-reverse и column-reverse» (comparison); «flex-direction: row и column» now explains row as the default.
 - The flexbox lab («Всё вместе») is screen 9 of 13, after all single properties; each lab field shows its property (`flex-direction`, `justify-content`, `align-items`, `flex-wrap`, `gap`).
 - Install: `manage.py update_css_pages` (new screens created, positions follow the source).
+
+## 2026-12-23 — Python tasks in the Stepik format (lesson 02 as the sample)
+- Owner: students do not understand what a task wants; explain like Stepik and use its terms, expected output after or next to the input, at least 3 tests so the sample is not taken for the goal.
+- Python 02: 18 in-lesson exercises + 7 homework tasks rewritten RU/UZ (content/python/stepik/lesson02.py): title, statement, input format, output format, note, 3 tests each (75 tests, all checked by running the solutions). «Конфеты в коробках» now reads its numbers from input.
+- UI: StepikTask.tsx (TaskStatement, TaskTests) in PythonInlinePractice and PythonTaskView; Word / Google Docs export writes the tests too. Tasks without `tests` look as before.
+- Install: `update_python_stepik` (JSON backup; theory untouched). Installed locally (DB backup local-backups/local-before-python-stepik-02-2026-12-23.sqlite3), not on the server.
+- Checked: backend 111 OK; the components with real data in Chrome RU and UZ at narrow width on a temporary page (nobody was logged in). Not checked: the page inside a logged-in session, the .docx in Word. UZ needs a native speaker.
