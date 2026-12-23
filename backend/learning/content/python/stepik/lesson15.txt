@@ -1,0 +1,157 @@
+@ local-name | Два имени | Ikki ism
+r считывает имя в переменную `name`, затем вызывает функцию `show()` и после неё выводит `name` // Функция `show()` создаёт свою переменную `name` со значением `"Malika"` и выводит её.
+u Ismni `name` o‘zgaruvchisiga o‘qib, `show()` funksiyasini chaqiradigan va undan keyin `name` ni chiqaradigan // `show()` funksiyasi `"Malika"` qiymatli o‘z `name` o‘zgaruvchisini yaratib, uni chiqaradi.
+< одна строка — имя || bitta qator — ism
+> две строки: имя из функции, затем введённое имя || ikki qator: funksiyadagi ism, keyin kiritilgan ism
+! Переменная внутри функции не меняет переменную снаружи. || Funksiya ichidagi o‘zgaruvchi tashqaridagisini o‘zgartirmaydi.
+t Ali ;; Timur ;; Malika
+s
+def show():
+    name = "Malika"
+    print(name)
+
+name = input()
+show()
+print(name)
+@ local-number | Аргумент не меняется | Argument o‘zgarmaydi
+r Напишите функцию `next_value(number)`, которая возвращает число на 1 больше. Программа должна считать число `value`, вывести результат функции, а затем само `value`.
+u 1 ga katta sonni qaytaradigan `next_value(number)` funksiyasini yozing. Dastur `value` sonini o‘qishi, funksiya natijasini, keyin `value` ning o‘zini chiqarishi kerak.
+< int
+> два числа, каждое на отдельной строке || ikkita sonni, har birini alohida qatorda
+t 5 ;; 0 ;; -1
+s
+def next_value(number):
+    return number + 1
+
+value = int(input())
+print(next_value(value))
+print(value)
+@ append-shared | Функция меняет список | Funksiya ro‘yxatni o‘zgartiradi
+r =add_zero(numbers) добавляет `0` в конец переданного списка // Функция ничего не возвращает: она меняет сам список.
+u Berilgan ro‘yxat oxiriga `0` qo‘shadigan // Funksiya hech narsa qaytarmaydi: u ro‘yxatning o‘zini o‘zgartiradi.
+< f numbers:ints
+> Функция ничего не выводит. После вызова в списке должен появиться `0`. || Funksiya hech narsa chiqarmaydi. Chaqiruvdan keyin ro‘yxatda `0` paydo bo‘lishi kerak.
+c values = [1, 2]\nadd_zero(values)\nprint(values) ;; values = []\nadd_zero(values)\nprint(values) ;; values = [5]\nadd_zero(values)\nadd_zero(values)\nprint(values)
+@ copy-result | Функция не меняет список | Funksiya ro‘yxatni o‘zgartirmaydi
+r =with_zero(numbers) возвращает копию списка с добавленным в конец `0` // Исходный список измениться не должен.
+u Ro‘yxatning oxiriga `0` qo‘shilgan nusxasini qaytaradigan // Asl ro‘yxat o‘zgarmasligi kerak.
+< f numbers:ints
+> ret новый список || yangi ro‘yxatni
+! Сначала сделайте копию методом `copy()`. || Avval `copy()` metodi bilan nusxa oling.
+c print(with_zero([1, 2])) ;; values = [1, 2]\nwith_zero(values)\nprint(values) ;; print(with_zero([]))
+@ keyword-order | Именованные аргументы | Nomlangan argumentlar
+r =difference(first, second) возвращает разность: первое число минус второе
+u Birinchi sondan ikkinchisini ayirib, ayirmani qaytaradigan
+< f first:int second:int
+> ret одно число || bitta sonni
+! Если указать имена аргументов, их порядок не важен. || Argument nomlari ko‘rsatilsa, ularning tartibi muhim emas.
+c print(difference(10, 3)) ;; print(difference(second=3, first=10)) ;; print(difference(first=3, second=10))
+@ keyword-price | Цена и количество по именам | Narx va miqdor nomlari bilan
+r Напишите функцию `total(price, count)`, которая возвращает стоимость товара. Программа должна считать цену и количество и вызвать функцию с **именованными** аргументами.
+u Mahsulot qiymatini qaytaradigan `total(price, count)` funksiyasini yozing. Dastur narx va miqdorni o‘qib, funksiyani **nomlangan** argumentlar bilan chaqirishi kerak.
+< + два целых числа, каждое на отдельной строке: сначала количество, затем цена || ikkita butun son, har biri alohida qatorda: avval miqdor, keyin narx
+> одно число — стоимость || bitta son — qiymatni
+t 3\n100 ;; 1\n5000 ;; 12\n0
+s
+def total(price, count):
+    return price * count
+
+amount = int(input())
+cost = int(input())
+print(total(count=amount, price=cost))
+@ default-times | Значение по умолчанию | Standart qiymat
+r =repeat(text, times=2) возвращает текст, повторённый `times` раз // Если второй аргумент не передан, текст повторяется 2 раза.
+u `times` marta takrorlangan matnni qaytaradigan // Ikkinchi argument berilmasa, matn 2 marta takrorlanadi.
+< f text:str times:int
+> ret строку || satrni
+c print(repeat("Hi")) ;; print(repeat("Hi", 3)) ;; print(repeat("ab", times=1))
+@ default-quantity | Одна штука по умолчанию | Standart bitta dona
+r =total(price, count=1) возвращает стоимость покупки // Если количество не указано, считается одна штука.
+u Xarid narxini qaytaradigan // Miqdor ko‘rsatilmasa, bitta dona hisoblanadi.
+< f price:int count:int
+> ret одно число || bitta sonni
+c print(total(50)) ;; print(total(50, count=4)) ;; print(total(1000, 2))
+@ fresh-list | Новый список на каждый вызов | Har chaqiruvga yangi ro‘yxat
+r =new_items(item, items=None) добавляет `item` в список и возвращает этот список // Если список не передан, функция создаёт новый.
+u `item` ni ro‘yxatga qo‘shib, shu ro‘yxatni qaytaradigan // Ro‘yxat berilmasa, funksiya yangisini yaratadi.
+< f item:any items:list
+> ret список || ro‘yxatni
+! Не пишите `items=[]` в скобках: такой список был бы общим для всех вызовов. || Qavs ichida `items=[]` yozmang: bunday ro‘yxat barcha chaqiruvlar uchun umumiy bo‘lardi.
+c print(new_items(1)) ;; print(new_items(1))\nprint(new_items(2)) ;; print(new_items(3, [1, 2]))
+@ zero-is-value | Ноль — это значение | Nol — bu qiymat
+r =choose(value=None) возвращает переданное значение, а если аргумента нет — число `10`
+u Berilgan qiymatni, argument bo‘lmasa `10` sonini qaytaradigan
+< f value:int
+> ret одно число || bitta sonni
+! Проверяйте `value is None`: ноль — это настоящее значение. || `value is None` ni tekshiring: nol — haqiqiy qiymat.
+c print(choose()) ;; print(choose(0)) ;; print(choose(25))
+@ greet-prefix | Приветствие на выбор | Tanlangan salom
+r =greeting(name, prefix="Hello") возвращает приветствие: слово `prefix`, пробел и имя
+u `prefix` so‘zi, bo‘shliq va ismdan iborat salomni qaytaradigan
+< f name:str prefix:str
+> ret строку || satrni
+c print(greeting("Ali")) ;; print(greeting("Malika", prefix="Salom")) ;; print(greeting("Sam", "Hi"))
+@ explicit-input | Шаг увеличения | Oshirish qadami
+r =increased(number, step=1) возвращает число, увеличенное на `step`
+u `step` ga oshirilgan sonni qaytaradigan
+< f number:int step:int
+> ret одно число || bitta sonni
+c print(increased(7)) ;; print(increased(7, step=5)) ;; print(increased(0, -2))
+# HOMEWORK
+@ task-01 | Цена с налогом | Soliqli narx
+r =with_tax(price, tax=12) возвращает цену вместе с налогом // Параметр `tax` — налог в процентах, обычно он равен 12.
+u Soliq bilan birga narxni qaytaradigan // `tax` parametri — foizdagi soliq, odatda u 12 ga teng.
+< f price:int tax:int
+> ret одно число || bitta sonni
+! Налог равен `price * tax / 100`. || Soliq `price * tax / 100` ga teng.
+c print(with_tax(100)) ;; print(with_tax(100, 20)) ;; print(with_tax(5000, tax=0))
+@ task-02 | Откуда гость | Mehmon qayerdan
+r =card(name, city) выводит текст в формате `<имя> from <город>`
+u `<ism> from <shahar>` formatidagi matnni chiqaradigan
+< f name:str city:str
+> out одну строку || bitta qatorni
+c card("Aziz", "Bukhara") ;; card(city="Bukhara", name="Aziz") ;; card("Lola", city="Khiva")
+@ task-03 | Повтор с разделителем | Ajratgichli takror
+r =repeat(word, times=2, sep=" ") возвращает слово, повторённое `times` раз // Между словами стоит разделитель `sep`.
+u `times` marta takrorlangan so‘zni qaytaradigan // So‘zlar orasida `sep` ajratgichi turadi.
+< f word:str times:int sep:str
+> ret строку || satrni
+! После последнего слова разделителя быть не должно. || Oxirgi so‘zdan keyin ajratgich bo‘lmasligi kerak.
+c print(repeat("hi")) ;; print(repeat("go", 3, "-")) ;; print(repeat("la", sep="+"))
+@ task-04 | Сброс счётчика | Hisoblagichni nolga tushirish
+r считывает число в переменную `count`, вызывает функцию `reset()` и после неё выводит `count` // Функция `reset()` создаёт внутри свою переменную `count = 0` и выводит её.
+u Sonni `count` o‘zgaruvchisiga o‘qib, `reset()` funksiyasini chaqiradigan va undan keyin `count` ni chiqaradigan // `reset()` funksiyasi ichida o‘z `count = 0` o‘zgaruvchisini yaratib, uni chiqaradi.
+< int
+> два числа, каждое на отдельной строке: из функции, затем введённое || ikkita sonni, har birini alohida qatorda: funksiyadagi, keyin kiritilgani
+t 10 ;; 0 ;; -5
+s
+def reset():
+    count = 0
+    print(count)
+
+count = int(input())
+reset()
+print(count)
+@ task-05 | Собрать рюкзак | Ryukzakni yig‘ish
+r =add_item(item, items=None) кладёт предмет в рюкзак (добавляет в список) и возвращает список // Если рюкзак не передан, функция берёт новый пустой.
+u Buyumni ryukzakka soladigan (ro‘yxatga qo‘shadigan) va ro‘yxatni qaytaradigan // Ryukzak berilmasa, funksiya yangi bo‘shini oladi.
+< f item:str items:list
+> ret список || ro‘yxatni
+c print(add_item("pen")) ;; print(add_item("book", ["pen"])) ;; print(add_item("pen"))\nprint(add_item("cup"))
+@ task-06 | Не ниже минимума | Minimumdan past emas
+r =clamp(number, minimum=0) возвращает само число, но если оно меньше `minimum` — возвращает `minimum`
+u Sonning o‘zini, u `minimum` dan kichik bo‘lsa `minimum` ni qaytaradigan
+< f number:int minimum:int
+> ret одно число || bitta sonni
+c print(clamp(-5)) ;; print(clamp(-5, minimum=-10)) ;; print(clamp(3, 8))
+@ task-07 | Новая корзина | Yangi savat
+r =with_item(cart, item="bag") возвращает новую корзину: копию списка `cart` с добавленным в конец товаром // Исходная корзина измениться не должна.
+u Yangi savatni, yaʼni `cart` ro‘yxatining oxiriga mahsulot qo‘shilgan nusxasini qaytaradigan // Asl savat o‘zgarmasligi kerak.
+< f cart:words item:str
+> ret новый список || yangi ro‘yxatni
+c print(with_item(["tea"])) ;; cart = ["tea"]\nwith_item(cart, "cake")\nprint(cart) ;; print(with_item(["tea"], "cake"))
+s
+def with_item(cart, item="bag"):
+    result = cart.copy()
+    result.append(item)
+    return result

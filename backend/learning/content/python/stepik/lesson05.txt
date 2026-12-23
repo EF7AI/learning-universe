@@ -1,0 +1,180 @@
+@ three-hi | Три раза | Uch marta
+r считывает слово и выводит его ровно три раза, каждый раз на отдельной строке
+u So‘zni o‘qib, uni aynan uch marta, har safar alohida qatorda chiqaradigan
+< word
+! Используйте один цикл `for` и один `print()` внутри него. || Bitta `for` sikli va uning ichida bitta `print()` ishlating.
+t Hi ;; Python ;; Go
+s
+word = input()
+for repeat in range(3):
+    print(word)
+@ two-course | После цикла | Sikldan keyin
+r считывает название курса, выводит его два раза с помощью цикла, а затем один раз выводит слово `Done`
+u Kurs nomini o‘qib, uni sikl yordamida ikki marta, keyin `Done` so‘zini bir marta chiqaradigan
+< одна строка — название курса || bitta qator — kurs nomi
+> три строки: название курса дважды, затем `Done` || uch qator: kurs nomi ikki marta, keyin `Done`
+! Строка с `Done` не должна быть внутри цикла: следите за отступом. || `Done` qatori sikl ichida bo‘lmasligi kerak: chekinishga eʼtibor bering.
+t Python ;; HTML ;; English
+s
+course = input()
+for repeat in range(2):
+    print(course)
+print("Done")
+@ zero-four | Числа от нуля | Noldan boshlangan sonlar
+r выводит `n` чисел, начиная с нуля: 0, 1, 2 и так далее
+u Noldan boshlab `n` ta sonni (0, 1, 2 va hokazo) chiqaradigan
+< n
+> `n` чисел, каждое на отдельной строке || `n` ta sonni, har birini alohida qatorda
+! `range(n)` начинается с 0 и заканчивается на `n - 1`. || `range(n)` 0 dan boshlanib, `n - 1` da tugaydi.
+t 5 ;; 3 ;; 1
+s
+n = int(input())
+for number in range(n):
+    print(number)
+@ human-number | Номера с единицы | Birdan boshlangan raqamlar
+r Компьютер считает с нуля, а люди — с единицы. Напишите программу, которая перебирает числа с помощью `range(n)`, но выводит номера от 1 до `n`.
+u Kompyuter noldan, odamlar esa birdan sanaydi. Sonlarni `range(n)` yordamida aylanib, lekin 1 dan `n` gacha raqamlarni chiqaradigan dastur yozing.
+< n
+> номера от 1 до `n`, каждый на отдельной строке || 1 dan `n` gacha raqamlarni, har birini alohida qatorda
+! Прибавьте 1 к переменной цикла. || Sikl o‘zgaruvchisiga 1 qo‘shing.
+t 3 ;; 5 ;; 1
+s
+n = int(input())
+for number in range(n):
+    print(number + 1)
+@ letters-lines | Буквы в столбик | Ustun bo‘lib harflar
+r выводит каждую букву слова на отдельной строке
+u So‘zning har bir harfini alohida qatorda chiqaradigan
+< word
+! Цикл `for` может перебирать буквы строки. || `for` sikli satr harflarini aylanib chiqa oladi.
+t cat ;; Python ;; go
+@ letters-dash | Буквы с дефисом | Chiziqchali harflar
+r выводит буквы слова в одну строку и ставит после каждой буквы дефис, в том числе после последней
+u So‘z harflarini bitta qatorda chiqaradigan va har bir harfdan, jumladan oxirgisidan keyin ham chiziqcha qo‘yadigan
+< word
+! Используйте параметр `end` функции `print()`. || `print()` funksiyasining `end` parametridan foydalaning.
+t cat ;; hello ;; a
+@ one-five | От a до b | a dan b gacha
+r выводит все целые числа от `a` до `b` включительно
+u `a` dan `b` gacha (chegaralar bilan) barcha butun sonlarni chiqaradigan
+< + два целых числа `a` и `b`, каждое на отдельной строке (`a` не больше `b`) || ikkita butun son `a` va `b`, har biri alohida qatorda (`a` soni `b` dan katta emas)
+> числа по возрастанию, каждое на отдельной строке || sonlarni o‘sish tartibida, har birini alohida qatorda
+! Правая граница `range(start, stop)` не входит в результат. || `range(start, stop)` ning o‘ng chegarasi natijaga kirmaydi.
+t 1\n5 ;; 4\n7 ;; -1\n1
+s
+a = int(input())
+b = int(input())
+for number in range(a, b + 1):
+    print(number)
+@ four-seven | Четыре числа подряд | Ketma-ket to‘rt son
+r считывает целое число и выводит четыре числа подряд, начиная с него
+u Butun sonni o‘qib, undan boshlab ketma-ket to‘rtta sonni chiqaradigan
+< int
+> четыре числа, каждое на отдельной строке || to‘rtta sonni, har birini alohida qatorda
+t 4 ;; 10 ;; -2
+s
+start = int(input())
+for number in range(start, start + 4):
+    print(number)
+@ even-range | Числа через шаг | Qadam bilan sonlar
+r выводит все чётные числа от 2 до `n` включительно
+u 2 dan `n` gacha (`n` bilan) barcha juft sonlarni chiqaradigan
+< одно целое число `n`, не меньше 2 || bitta butun son `n` (2 dan kam emas)
+> чётные числа по возрастанию, каждое на отдельной строке || juft sonlarni o‘sish tartibida, har birini alohida qatorda
+! Используйте третий аргумент `range()` — шаг. || `range()` ning uchinchi argumenti — qadamdan foydalaning.
+t 10 ;; 7 ;; 2
+s
+n = int(input())
+for number in range(2, n + 1, 2):
+    print(number)
+@ backward | В обратном порядке | Teskari tartibda
+r выводит числа от `n` до 1 по убыванию
+u `n` dan 1 gacha sonlarni kamayish tartibida chiqaradigan
+< n
+> числа, каждое на отдельной строке || sonlarni, har birini alohida qatorda
+! Используйте отрицательный шаг. || Manfiy qadamdan foydalaning.
+t 5 ;; 3 ;; 1
+s
+n = int(input())
+for number in range(n, 0, -1):
+    print(number)
+@ n-lines | Готов n раз | n marta tayyor
+r выводит слово `Ready` ровно `n` раз
+u `Ready` so‘zini aynan `n` marta chiqaradigan
+< одно целое неотрицательное число `n` || bitta manfiy bo‘lmagan butun son `n`
+> `n` строк со словом `Ready` (если `n` равно 0, ничего не выводится) || `Ready` so‘zi bilan `n` ta qatorni (`n` 0 ga teng bo‘lsa, hech narsa chiqmaydi)
+t 3 ;; 1 ;; 0
+@ one-n | От 1 до n | 1 dan n gacha
+r выводит все целые числа от 1 до `n` включительно
+u 1 dan `n` gacha (`n` bilan) barcha butun sonlarni chiqaradigan
+< n
+> числа по возрастанию, каждое на отдельной строке || sonlarni o‘sish tartibida, har birini alohida qatorda
+t 4 ;; 7 ;; 1
+@ only-even | Условие внутри цикла | Sikl ichidagi shart
+r перебирает все числа от 1 до `n` и выводит только чётные
+u 1 dan `n` gacha barcha sonlarni aylanib, faqat juftlarini chiqaradigan
+< n
+> чётные числа, каждое на отдельной строке || juft sonlarni, har birini alohida qatorda
+! Используйте `if` внутри цикла и остаток от деления на 2. || Sikl ichida `if` va 2 ga bo‘lgandagi qoldiqdan foydalaning.
+t 6 ;; 9 ;; 2
+s
+n = int(input())
+for number in range(1, n + 1):
+    if number % 2 == 0:
+        print(number)
+@ squares | Квадраты чисел | Sonlar kvadratlari
+r выводит квадраты всех чисел от 1 до `n`
+u 1 dan `n` gacha barcha sonlarning kvadratlarini chiqaradigan
+< n
+> `n` чисел, каждое на отдельной строке || `n` ta sonni, har birini alohida qatorda
+t 3 ;; 5 ;; 1
+# HOMEWORK
+@ task-01 | Обратный отсчёт | Teskari sanoq
+r Перед запуском ракеты идёт обратный отсчёт. Напишите программу, которая выводит числа от `n` до 1, а затем слово `Start!`.
+u Raketa uchishidan oldin teskari sanoq boradi. `n` dan 1 gacha sonlarni, keyin `Start!` so‘zini chiqaradigan dastur yozing.
+< n
+> числа по убыванию, каждое на отдельной строке, и в конце `Start!` || sonlarni kamayish tartibida, har birini alohida qatorda, oxirida `Start!`
+t 3 ;; 5 ;; 1
+@ task-02 | Таблица умножения | Ko‘paytirish jadvali
+r выводит таблицу умножения числа `n` на числа от 1 до 5
+u `n` sonining 1 dan 5 gacha sonlarga ko‘paytirish jadvalini chiqaradigan
+< n
+> пять строк в формате `n x i = результат`, где вместо `n` и `i` стоят числа || `n x i = natija` formatidagi besh qatorni (`n` va `i` o‘rnida sonlar turadi)
+! Используйте f-строку. || f-satrdan foydalaning.
+t 7 ;; 3 ;; 10
+@ task-03 | Двойные буквы | Qo‘sh harflar
+r выводит каждую букву слова дважды подряд
+u So‘zning har bir harfini ketma-ket ikki marta chiqaradigan
+< word
+> столько строк, сколько букв в слове: на каждой строке одна буква, повторённая дважды || so‘zda nechta harf bo‘lsa, shuncha qator: har qatorda ikki marta takrorlangan bitta harfni
+t cat ;; go ;; Mama
+@ task-04 | Кратные трём | Uchga karralilar
+r выводит все числа от 1 до `n`, которые делятся на 3, в одну строку через пробел
+u 1 dan `n` gacha 3 ga bo‘linadigan barcha sonlarni bitta qatorda bo‘shliq bilan chiqaradigan
+< одно целое число `n`, не меньше 3 || bitta butun son `n` (3 dan kam emas)
+> числа в одну строку, после каждого числа стоит пробел || sonlarni bitta qatorda (har bir sondan keyin bo‘shliq turadi)
+t 20 ;; 9 ;; 4
+s
+n = int(input())
+for number in range(3, n + 1, 3):
+    print(number, end=" ")
+@ task-05 | Звёздная лестница | Yulduzli zina
+r выводит лестницу из звёздочек: в первой строке одна звёздочка, во второй — две и так далее до `n`
+u Yulduzchalardan zina (birinchi qatorda bitta, ikkinchisida ikkita yulduzcha va hokazo, `n` gacha) chiqaradigan
+< n
+> `n` строк из символов `*` || `*` belgilaridan iborat `n` ta qatorni
+t 4 ;; 2 ;; 6
+@ task-06 | Площади квадратов | Kvadratlar yuzi
+r Есть квадраты со стороной 1, 2, 3 и так далее до `n`. Напишите программу, которая выводит площадь каждого из них.
+u Tomoni 1, 2, 3 va hokazo `n` gacha bo‘lgan kvadratlar bor. Har birining yuzini chiqaradigan dastur yozing.
+< одно натуральное число `n`, не больше 10 || bitta natural son `n` (10 dan katta emas)
+> `n` чисел, каждое на отдельной строке || `n` ta sonni, har birini alohida qatorda
+! Площадь квадрата — это сторона, умноженная на себя. || Kvadrat yuzi — tomonining o‘ziga ko‘paytmasi.
+t 3 ;; 4 ;; 1
+@ task-07 | Каждая вторая отметка | Har ikkinchi belgi
+r На линейке отмечены числа от 0 до `n`. Напишите программу, которая выводит каждую вторую отметку, начиная с 0.
+u Chizg‘ichda 0 dan `n` gacha sonlar belgilangan. 0 dan boshlab har ikkinchi belgini chiqaradigan dastur yozing.
+< одно целое неотрицательное число `n` || bitta manfiy bo‘lmagan butun son `n`
+> числа по возрастанию, каждое на отдельной строке || sonlarni o‘sish tartibida, har birini alohida qatorda
+! Используйте шаг в `range()`. || `range()` dagi qadamdan foydalaning.
+t 6 ;; 5 ;; 0

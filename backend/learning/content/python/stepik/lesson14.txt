@@ -1,0 +1,144 @@
+@ double-result | Вернуть удвоенное | Ikki baravarini qaytarish
+r =double(number) возвращает число, умноженное на 2
+u Sonning 2 ga ko‘paytmasini qaytaradigan
+< f number:num
+> ret одно число || bitta sonni
+! Функция возвращает результат через `return` и сама ничего не выводит: `print()` стоит снаружи. || Funksiya natijani `return` orqali qaytaradi va o‘zi hech narsa chiqarmaydi: `print()` tashqarida turadi.
+c print(double(6)) ;; print(double(6) + 1) ;; print(double(-2))
+@ sum-result | Результат в выражении | Natija ifodada
+r =add(first, second) возвращает сумму двух чисел
+u Ikki son yig‘indisini qaytaradigan
+< f first:num second:num
+> ret одно число || bitta sonni
+c print(add(3, 5)) ;; print(add(3, 5) * 2) ;; print(add(-1, 1))
+@ positive-value | True или False | True yoki False
+r =is_positive(number) проверяет, больше ли число нуля
+u Son noldan kattaligini tekshiradigan
+< f number:num
+> ret `True`, если число больше нуля, иначе `False` || son noldan katta bo‘lsa `True`, aks holda `False`
+! Можно сразу вернуть результат сравнения. || Taqqoslash natijasini darhol qaytarish mumkin.
+c print(is_positive(5)) ;; print(is_positive(0)) ;; print(is_positive(-8))
+@ clean-name | Аккуратное имя | Tartibli ism
+r =clean_name(text) убирает пробелы по краям и делает первую букву каждого слова большой
+u Chetlardagi bo‘shliqlarni olib tashlab, har bir so‘zning birinchi harfini katta qiladigan
+< f text:str
+> ret строку || satrni
+! Используйте методы `strip()` и `title()`. || `strip()` va `title()` metodlaridan foydalaning.
+c print(clean_name("  ali karim  ")) ;; print(clean_name("LOLA")) ;; print(clean_name("sam "))
+@ nonnegative | Не меньше нуля | Noldan kam emas
+r =nonnegative(number) заменяет отрицательные числа нулём
+u Manfiy sonlarni nolga almashtiradigan
+< f number:int
+> ret `0`, если число отрицательное, иначе само число || son manfiy bo‘lsa `0`, aks holda sonning o‘zini
+c print(nonnegative(-3)) ;; print(nonnegative(7)) ;; print(nonnegative(0))
+@ larger-value | Большее из двух | Ikkitadan kattasi
+r =larger(first, second) возвращает большее из двух чисел
+u Ikki sondan kattasini qaytaradigan
+< f first:num second:num
+> ret одно число || bitta sonni
+! Решите задачу с помощью `if`, без функции `max()`. || Masalani `max()` siz, `if` yordamida yeching.
+c print(larger(4, 9)) ;; print(larger(5, 2)) ;; print(larger(3, 3))
+@ sum-loop | Сумма списка | Ro‘yxat yig‘indisi
+r =total(numbers) складывает числа списка с помощью цикла
+u Ro‘yxatdagi sonlarni sikl yordamida qo‘shadigan
+< f numbers:nums
+> ret сумму (для пустого списка — `0`) || yig‘indini (bo‘sh ro‘yxat uchun `0`)
+! `return` должен стоять после цикла, а не внутри него. || `return` sikl ichida emas, undan keyin turishi kerak.
+c print(total([2, 3, 4])) ;; print(total([])) ;; print(total([10, -10, 1]))
+@ first-even | Первое чётное число | Birinchi juft son
+r =first_even(numbers) находит в списке первое чётное число
+u Ro‘yxatdagi birinchi juft sonni topadigan
+< f numbers:ints
+> ret чётное число, а если его нет — `None` || juft sonni, u bo‘lmasa `None`
+! `return` внутри цикла сразу завершает функцию. || Sikl ichidagi `return` funksiyani darhol tugatadi.
+c print(first_even([1, 4, 6])) ;; print(first_even([1, 3])) ;; print(first_even([8]))
+@ edges | Два результата | Ikki natija
+r =edges(numbers) возвращает первый и последний элементы списка // Список не пустой.
+u Ro‘yxatning birinchi va oxirgi elementini qaytaradigan // Ro‘yxat bo‘sh emas.
+< f numbers:ints
+> ret два числа || ikkita sonni
+! Верните два значения через запятую: получится кортеж. || Ikki qiymatni vergul bilan qaytaring: kortej hosil bo‘ladi.
+c print(edges([4, 8, 2])) ;; first, last = edges([4, 8, 2])\nprint(first, last) ;; print(edges([7]))
+@ sum-count | Сумма и количество | Yig‘indi va son
+r =summary(numbers) возвращает сумму чисел списка и их количество
+u Ro‘yxatdagi sonlar yig‘indisi va ularning sonini qaytaradigan
+< f numbers:ints
+> ret два числа: сумму, затем количество || ikkita son: yig‘indi, keyin sonini
+c print(summary([2, 3, 4])) ;; total, count = summary([2, 3, 4])\nprint(total / count) ;; print(summary([]))
+@ double-input | Ввод, функция, вывод | Kiritish, funksiya, chiqarish
+r Напишите функцию `square(number)`, которая возвращает квадрат числа. Программа должна считать число, передать его в функцию и вывести результат.
+u Son kvadratini qaytaradigan `square(number)` funksiyasini yozing. Dastur sonni o‘qib, uni funksiyaga berishi va natijani chiqarishi kerak.
+< int
+> одно число — квадрат || bitta son — kvadratni
+! `input()` и `print()` оставьте вне функции. || `input()` va `print()` ni funksiyadan tashqarida qoldiring.
+t 7 ;; -3 ;; 0
+s
+def square(number):
+    return number * number
+
+value = int(input())
+print(square(value))
+@ total-price | Стоимость покупки | Xarid narxi
+r =total_price(price, count) вычисляет стоимость нескольких одинаковых товаров
+u Bir nechta bir xil mahsulot narxini hisoblaydigan
+< f price:int count:int
+> ret одно число || bitta sonni
+c print(total_price(12000, 3)) ;; print(total_price(12000, 3) + 5000) ;; print(total_price(700, 1))
+# HOMEWORK
+@ task-01 | Площадь комнаты | Xona yuzi
+r =area(a, b) вычисляет площадь прямоугольной комнаты
+u To‘g‘ri to‘rtburchak shaklidagi xona yuzini hisoblaydigan
+< f a:int b:int
+> ret одно число || bitta sonni
+c print(area(3, 4)) ;; print(area(3, 4) + area(2, 5)) ;; print(area(1, 1))
+@ task-02 | Совершеннолетие | Balog‘at yoshi
+r =is_adult(age) проверяет, исполнилось ли человеку 18 лет
+u Odam 18 yoshga to‘lganini tekshiradigan
+< f age:int
+> ret `True`, если человеку 18 лет или больше, иначе `False` || odam 18 yoshda yoki katta bo‘lsa `True`, aks holda `False`
+c print(is_adult(17)) ;; print(is_adult(20)) ;; print(is_adult(18))
+@ task-03 | Лучший из трёх прыжков | Uch sakrashdan eng yaxshisi
+r Спортсмен прыгает три раза, засчитывают лучший прыжок. Напишите функцию `biggest(a, b, c)`, которая возвращает наибольшее из трёх чисел.
+u Sportchi uch marta sakraydi, eng yaxshi natija hisobga olinadi. Uchta sondan eng kattasini qaytaradigan `biggest(a, b, c)` funksiyasini yozing.
+< f a:int b:int c:int
+> ret одно число || bitta sonni
+! Решите задачу без функции `max()`. || Masalani `max()` funksiyasisiz yeching.
+c print(biggest(4, 9, 2)) ;; print(biggest(8, 1, 3)) ;; print(biggest(5, 5, 7))
+@ task-04 | Общий счёт | Umumiy hisob
+r =total(numbers) складывает все цены из списка
+u Ro‘yxatdagi barcha narxlarni qo‘shadigan
+< f numbers:ints
+> ret одно число || bitta sonni
+! Решите задачу без функции `sum()`. || Masalani `sum()` funksiyasisiz yeching.
+c print(total([3, 5, 7])) ;; print(total([100])) ;; print(total([]))
+@ task-05 | Первая гласная | Birinchi unli
+r =first_vowel(word) находит в слове первую гласную букву // Гласные — это `a`, `e`, `i`, `o`, `u`.
+u So‘zdagi birinchi unli harfni topadigan // Unlilar — `a`, `e`, `i`, `o`, `u`.
+< f word:str
+> ret букву, а если гласных нет — `None` || harfni, unli bo‘lmasa `None`
+c print(first_vowel("python")) ;; print(first_vowel("rhythm")) ;; print(first_vowel("apple"))
+@ task-06 | Расстояние на прямой | To‘g‘ri chiziqdagi masofa
+r =distance(a, b) вычисляет расстояние между двумя точками на числовой прямой
+u Sonlar o‘qidagi ikki nuqta orasidagi masofani hisoblaydigan
+< f a:int b:int
+> ret неотрицательное число || manfiy bo‘lmagan sonni
+! Решите задачу с помощью `if`, без функции `abs()`. || Masalani `abs()` siz, `if` yordamida yeching.
+c print(distance(2, 10)) ;; print(distance(10, 2)) ;; print(distance(-3, 3))
+s
+def distance(a, b):
+    if a > b:
+        return a - b
+    return b - a
+@ task-07 | Доходы за неделю | Haftalik daromad
+r В списке записаны доходы (положительные числа) и расходы (отрицательные). Напишите функцию `income(numbers)`, которая возвращает сумму только доходов.
+u Ro‘yxatda daromadlar (musbat sonlar) va xarajatlar (manfiy) yozilgan. Faqat daromadlar yig‘indisini qaytaradigan `income(numbers)` funksiyasini yozing.
+< f numbers:ints
+> ret одно число (если доходов нет — `0`) || bitta sonni (daromad bo‘lmasa `0`)
+c print(income([-2, 0, 3, 5])) ;; print(income([])) ;; print(income([-100, -50]))
+s
+def income(numbers):
+    total = 0
+    for number in numbers:
+        if number > 0:
+            total += number
+    return total

@@ -846,3 +846,11 @@ Docker не установлен; PostgreSQL integration не запускала
 - UI: StepikTask.tsx (TaskStatement, TaskTests) in PythonInlinePractice and PythonTaskView; Word / Google Docs export writes the tests too. Tasks without `tests` look as before.
 - Install: `update_python_stepik` (JSON backup; theory untouched). Installed locally (DB backup local-backups/local-before-python-stepik-02-2026-12-23.sqlite3), not on the server.
 - Checked: backend 111 OK; the components with real data in Chrome RU and UZ at narrow width on a temporary page (nobody was logged in). Not checked: the page inside a logged-in session, the .docx in Word. UZ needs a native speaker.
+- Python workspace: the input block is now above the code editor (owner) and open at once when the task has input.
+
+## 2026-12-23 — Python: all 23 lessons in the Stepik format
+- Owner said «да» to the lesson 02 sample. All 306 in-lesson exercises and 161 homework tasks rewritten RU/UZ. Numbers fixed in the statement became input; function tasks have 3 calls; tasks that read nothing (37, mostly lesson 01) have one test, as on Stepik.
+- Where a homework task repeated an in-lesson exercise it got another idea (e.g. 09 «Одинаковые края», 10 «Имя файла», 13 «Кто победил» and «Рамка для слова», 14 «Расстояние на прямой», 16 «Только опоздавшие», 22 «Снятие денег»). A few in-lesson exercises changed too (08 inverted triangle, 12 top three, 16 even numbers / spread / count_below, 20 hypotenuse).
+- Outputs are not typed by hand: `build_python_stepik` runs the author solutions (442 tasks, 1254 tests + 75 of lesson 02).
+- Installed locally with `update_python_stepik` (DB backup local-backups/local-before-python-stepik-all-2026-12-23.sqlite3), not on the server.
+- Checked in Chrome logged in as the owner: homework 14 and 07 (code really run, result 45), lesson 22 in UZ. Not checked: .docx opened in Word, phone, a native UZ speaker.

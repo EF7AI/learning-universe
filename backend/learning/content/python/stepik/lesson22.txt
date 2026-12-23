@@ -1,0 +1,232 @@
+@ success-block | Блок else | else bloki
+r преобразует строку в целое число и, если это удалось, выводит удвоенное число // Если не удалось, программа выводит `Invalid`.
+u Satrni butun songa aylantirib, buning uddasidan chiqsa, ikki baravar sonni chiqaradigan // Iloji bo‘lmasa, dastur `Invalid` chiqaradi.
+< line
+! Вывод результата поместите в блок `else`: он выполняется, только если ошибки не было. || Natijani chiqarishni `else` blokiga qo‘ying: u faqat xato bo‘lmaganda bajariladi.
+t 5 ;; x ;; -4
+s
+try:
+    number = int(input())
+except ValueError:
+    print("Invalid")
+else:
+    print(number * 2)
+@ count-success | Счёт удачных | Muvaffaqiyatlilar sanog‘i
+r считает, сколько введённых значений можно преобразовать в целое число
+u Kiritilgan qiymatlardan nechtasini butun songa aylantirish mumkinligini sanaydigan
+< одна строка — значения через пробел || bitta qator — bo‘shliq bilan ajratilgan qiymatlar
+> одно число || bitta sonni
+! Увеличивайте счётчик только в блоке `else`. || Hisoblagichni faqat `else` blokida oshiring.
+t 2 x 3 ;; a b ;; 10 20 30
+s
+count = 0
+for text in input().split():
+    try:
+        int(text)
+    except ValueError:
+        pass
+    else:
+        count += 1
+print(count)
+@ two-outcomes | Блок finally | finally bloki
+r преобразует строку в целое число и выводит это число, а при ошибке — `Invalid` // В обоих случаях последней программа выводит строку `Done`.
+u Satrni butun songa aylantirib, shu sonni, xato bo‘lsa `Invalid` ni chiqaradigan // Ikkala holatda ham dastur oxirida `Done` qatorini chiqaradi.
+< line
+! Используйте все четыре части: `try`, `except`, `else`, `finally`. || To‘rttala qismdan foydalaning: `try`, `except`, `else`, `finally`.
+t 5 ;; x ;; 0
+s
+try:
+    number = int(input())
+except ValueError:
+    print("Invalid")
+else:
+    print(number)
+finally:
+    print("Done")
+@ return-cleanup | finally и return | finally va return
+r =convert(text) возвращает целое число из строки, а при ошибке `ValueError` — `None` // В обоих случаях перед выходом функция выводит слово `Cleanup`.
+u Satrdan butun sonni, `ValueError` xatosida esa `None` ni qaytaradigan // Ikkala holatda ham funksiya chiqishdan oldin `Cleanup` so‘zini chiqaradi.
+< f text:str
+> Функция должна вывести слово `Cleanup` и вернуть число или `None`. || Funksiya `Cleanup` so‘zini chiqarishi va son yoki `None` qaytarishi kerak.
+! Блок `finally` выполняется даже после `return`. || `finally` bloki `return` dan keyin ham bajariladi.
+c print(convert("7")) ;; print(convert("x")) ;; print(convert("0"))
+s
+def convert(text):
+    try:
+        return int(text)
+    except ValueError:
+        return None
+    finally:
+        print("Cleanup")
+@ negative | Своя ошибка | O‘z xatongiz
+r =checked(number) возвращает число, а если оно отрицательное — вызывает ошибку `ValueError` с текстом `Negative`
+u Sonni qaytaradigan, u manfiy bo‘lsa `Negative` matnli `ValueError` xatosini chaqiradigan
+< f number:int
+> Функция должна вернуть число или вызвать ошибку. || Funksiya sonni qaytarishi yoki xato chaqirishi kerak.
+! Ошибку вызывают так: `raise ValueError("Negative")`. || Xato shunday chaqiriladi: `raise ValueError("Negative")`.
+c print(checked(5)) ;; try:\n    print(checked(-1))\nexcept ValueError as error:\n    print(error) ;; print(checked(0))
+@ range-score | Проверка балла | Ballni tekshirish
+r =parse_score(text) превращает строку в целое число и проверяет, что оно от 0 до 100 // Если число вне этих границ, функция вызывает ошибку `ValueError` с текстом `Out of range`.
+u Satrni butun songa aylantirib, uning 0 dan 100 gacha ekanini tekshiradigan // Son bu chegaradan tashqarida bo‘lsa, funksiya `Out of range` matnli `ValueError` xatosini chaqiradi.
+< f text:str
+> Функция должна вернуть число или вызвать ошибку. || Funksiya sonni qaytarishi yoki xato chaqirishi kerak.
+c print(parse_score("100")) ;; try:\n    print(parse_score("101"))\nexcept ValueError as error:\n    print(error) ;; print(parse_score("0"))
+@ average-required | Среднее без пустоты | Bo‘shliqsiz o‘rtacha
+r =average(*numbers) возвращает среднее арифметическое // Если чисел нет, функция вызывает ошибку `ValueError` с текстом `Need numbers`.
+u O‘rta arifmetikni qaytaradigan // Son bo‘lmasa, funksiya `Need numbers` matnli `ValueError` xatosini chaqiradi.
+< f *numbers:*int
+> Функция должна вернуть среднее или вызвать ошибку. || Funksiya o‘rtachani qaytarishi yoki xato chaqirishi kerak.
+c print(average(2, 4)) ;; try:\n    average()\nexcept ValueError as error:\n    print(error) ;; print(average(10))
+@ nonempty | Непустой текст | Bo‘sh bo‘lmagan matn
+r =clean(text) убирает пробелы по краям строки // Если после этого строка пустая, функция вызывает ошибку `ValueError` с текстом `Empty`.
+u Satr chetidagi bo‘shliqlarni olib tashlaydigan // Shundan keyin satr bo‘sh bo‘lsa, funksiya `Empty` matnli `ValueError` xatosini chaqiradi.
+< f text:str
+> Функция должна вернуть строку или вызвать ошибку. || Funksiya satrni qaytarishi yoki xato chaqirishi kerak.
+c try:\n    print(clean("   "))\nexcept ValueError as error:\n    print(error) ;; print(clean("  Ali ")) ;; print(clean("cat"))
+@ all-parts | Все части вместе | Barcha qismlar birga
+r Напишите функцию `parse_score(text)`, которая превращает строку в целое число и вызывает `ValueError`, если оно не от 0 до 100. Программа должна считать балл и проверить его этой функцией.
+u Satrni butun songa aylantirib, u 0 dan 100 gacha bo‘lmasa `ValueError` chaqiradigan `parse_score(text)` funksiyasini yozing. Dastur ballni o‘qib, uni shu funksiya bilan tekshirishi kerak.
+< line
+> `Success <число>`, если балл правильный, иначе `Invalid`. Последняя строка всегда `Done` || ball to‘g‘ri bo‘lsa `Success <son>`, aks holda `Invalid`; oxirida doim `Done`
+! Функция вызывает ошибку, а ловит её программа: `try`, `except`, `else`, `finally`. || Xatoni funksiya chaqiradi, dastur esa ushlaydi: `try`, `except`, `else`, `finally`.
+t 80 ;; 150 ;; abc
+s
+def parse_score(text):
+    score = int(text)
+    if not 0 <= score <= 100:
+        raise ValueError("Out of range")
+    return score
+
+try:
+    score = parse_score(input())
+except ValueError:
+    print("Invalid")
+else:
+    print("Success", score)
+finally:
+    print("Done")
+@ count-final | Счёт всех попыток | Barcha urinishlar sanog‘i
+r Напишите программу, которая пытается преобразовать каждое значение в целое число и считает, сколько было удачных преобразований и сколько всего попыток.
+u Har bir qiymatni butun songa aylantirishga urinib, nechta muvaffaqiyatli va jami nechta urinish bo‘lganini sanaydigan dastur yozing.
+< одна строка — значения через пробел || bitta qator — bo‘shliq bilan ajratilgan qiymatlar
+> два числа, каждое на отдельной строке: удачные, затем все попытки || ikkita sonni, har birini alohida qatorda: muvaffaqiyatlilar, keyin barcha urinishlarni
+! Удачные считайте в `else`, а все попытки — в `finally`. || Muvaffaqiyatlilarni `else` da, barcha urinishlarni `finally` da sanang.
+t 1 x 2 ;; a b ;; 5
+s
+good = 0
+completed = 0
+for text in input().split():
+    try:
+        int(text)
+    except ValueError:
+        pass
+    else:
+        good += 1
+    finally:
+        completed += 1
+print(good)
+print(completed)
+@ retry-rule | Повторить по правилу | Qoida bo‘yicha qaytarish
+r Напишите функцию `parse_score(text)`, которая превращает строку в целое число и вызывает `ValueError`, если оно не от 0 до 100. Программа должна считывать строки, пока не получит правильный балл.
+u Satrni butun songa aylantirib, u 0 dan 100 gacha bo‘lmasa `ValueError` chaqiradigan `parse_score(text)` funksiyasini yozing. Dastur to‘g‘ri ball olmaguncha satrlarni o‘qishi kerak.
+< + строки, каждая на отдельной строке ввода, последняя — правильный балл || satrlar, har biri alohida qatorda (oxirgisi — to‘g‘ri ball)
+> `Retry` на каждую ошибку, а в конце — балл || har bir xatoga `Retry`, oxirida ballni
+t 150\n85 ;; 60 ;; x\n-1\n100
+s
+def parse_score(text):
+    score = int(text)
+    if not 0 <= score <= 100:
+        raise ValueError("Out of range")
+    return score
+
+while True:
+    try:
+        score = parse_score(input())
+    except ValueError:
+        print("Retry")
+        continue
+    print(score)
+    break
+@ message | Текст ошибки | Xato matni
+r =check_password(password) проверяет пароль // Если в нём меньше 8 символов, функция вызывает ошибку `ValueError` с текстом `Too short`, иначе возвращает строку `OK`.
+u Parolni tekshiradigan // Unda 8 tadan kam belgi bo‘lsa, funksiya `Too short` matnli `ValueError` xatosini chaqiradi, aks holda `OK` satrini qaytaradi.
+< f password:str
+> Функция должна вернуть строку или вызвать ошибку. || Funksiya satrni qaytarishi yoki xato chaqirishi kerak.
+! Текст ошибки можно вывести: `print(error)`. || Xato matnini chiqarish mumkin: `print(error)`.
+c try:\n    print(check_password("12345"))\nexcept ValueError as error:\n    print(error) ;; print(check_password("qwerty123")) ;; print(check_password("12345678"))
+s
+def check_password(password):
+    if len(password) < 8:
+        raise ValueError("Too short")
+    return "OK"
+# HOMEWORK
+@ task-01 | Калькулятор квадратов | Kvadratlar kalkulyatori
+r вычисляет квадрат введённого числа // Если введено не целое число, программа выводит `Not a number`. Последней строкой программа всегда выводит `Done`.
+u Kiritilgan son kvadratini hisoblaydigan // Butun son kiritilmasa, dastur `Not a number` chiqaradi. Oxirgi qatorda dastur doim `Done` chiqaradi.
+< line
+! Используйте `else` и `finally`. || `else` va `finally` dan foydalaning.
+t 7 ;; seven ;; -3
+@ task-02 | Возраст питомца | Uy hayvoni yoshi
+r =set_age(age) возвращает возраст питомца // Если возраст отрицательный, функция вызывает ошибку `ValueError` с текстом `Age must be positive`.
+u Uy hayvonining yoshini qaytaradigan // Yosh manfiy bo‘lsa, funksiya `Age must be positive` matnli `ValueError` xatosini chaqiradi.
+< f age:int
+> Функция должна вернуть возраст или вызвать ошибку. || Funksiya yoshni qaytarishi yoki xato chaqirishi kerak.
+c try:\n    print(set_age(-5))\nexcept ValueError as error:\n    print(error) ;; print(set_age(3)) ;; print(set_age(0))
+@ task-03 | Электронный журнал | Elektron jurnal
+r Учитель вводит балл в электронный журнал. Напишите программу, которая сохраняет только правильный балл: целое число от 0 до 100.
+u O‘qituvchi elektron jurnalga ball kiritadi. Faqat to‘g‘ri ballni — 0 dan 100 gacha butun sonni saqlaydigan dastur yozing.
+< line
+> `Saved: <балл>`, если балл правильный, иначе `Invalid score` || ball to‘g‘ri bo‘lsa `Saved: <ball>`, aks holda `Invalid score`
+! Если балл вне границ, вызовите `raise ValueError`, чтобы обе ошибки обработал один `except`. || Ball chegaradan tashqarida bo‘lsa, `raise ValueError` chaqiring, shunda ikkala xatoni bitta `except` qayta ishlaydi.
+t 150 ;; 85 ;; five
+@ task-04 | Средняя оценка | O‘rtacha baho
+r =average(scores) вычисляет среднюю оценку из списка // Если список пустой, функция вызывает ошибку `ValueError` с текстом `No scores`.
+u Ro‘yxatdagi o‘rtacha bahoni hisoblaydigan // Ro‘yxat bo‘sh bo‘lsa, funksiya `No scores` matnli `ValueError` xatosini chaqiradi.
+< f scores:ints
+> Функция должна вернуть среднее или вызвать ошибку. || Funksiya o‘rtachani qaytarishi yoki xato chaqirishi kerak.
+c try:\n    print(average([]))\nexcept ValueError as error:\n    print(error) ;; print(average([5, 4])) ;; print(average([3]))
+@ task-05 | Порядок сообщений | Xabarlar tartibi
+r выводит `Start`, затем делит `100` на введённое число и выводит результат // При делении на ноль программа выводит `Error`. Последней строкой программа всегда выводит `End`.
+u `Start` ni chiqaradigan, keyin `100` ni kiritilgan songa bo‘lib, natijasini chiqaradigan // Nolga bo‘lishda dastur `Error` chiqaradi. Oxirgi qatorda dastur doim `End` chiqaradi.
+< int
+! Используйте `finally`. || `finally` dan foydalaning.
+t 0 ;; 4 ;; -10
+s
+print("Start")
+try:
+    print(100 / int(input()))
+except ZeroDivisionError:
+    print("Error")
+finally:
+    print("End")
+@ task-06 | Допустимый возраст | Ruxsat etilgan yosh
+r Напишите функцию `parse_age(text)`, которая превращает строку в целое число и вызывает `ValueError`, если оно не от 0 до 120. Программа должна проверить этой функцией каждое введённое значение.
+u Satrni butun songa aylantirib, u 0 dan 120 gacha bo‘lmasa `ValueError` chaqiradigan `parse_age(text)` funksiyasini yozing. Dastur har bir kiritilgan qiymatni shu funksiya bilan tekshirishi kerak.
+< одна строка — значения через пробел || bitta qator — bo‘shliq bilan ajratilgan qiymatlar
+> для каждого значения отдельную строку: возраст, если он правильный, иначе `Invalid` || har bir qiymat uchun alohida qatorni: to‘g‘ri bo‘lsa yosh, aks holda `Invalid`
+t 18 150 ;; 0 120 121 ;; ten 10
+s
+def parse_age(text):
+    age = int(text)
+    if not 0 <= age <= 120:
+        raise ValueError("Age out of range")
+    return age
+
+for text in input().split():
+    try:
+        age = parse_age(text)
+    except ValueError:
+        print("Invalid")
+    else:
+        print(age)
+@ task-07 | Снятие денег | Pul yechish
+r =withdraw(balance, amount) возвращает остаток на счёте после снятия денег // Если на счёте не хватает денег, функция вызывает ошибку `ValueError` с текстом `Not enough money`.
+u Pul yechilgandan keyin hisobdagi qoldiqni qaytaradigan // Hisobda pul yetmasa, funksiya `Not enough money` matnli `ValueError` xatosini chaqiradi.
+< f balance:int amount:int
+> Функция должна вернуть остаток или вызвать ошибку. || Funksiya qoldiqni qaytarishi yoki xato chaqirishi kerak.
+c print(withdraw(100, 30)) ;; try:\n    print(withdraw(50, 80))\nexcept ValueError as error:\n    print(error)\nfinally:\n    print("Card returned") ;; print(withdraw(20, 20))
+s
+def withdraw(balance, amount):
+    if amount > balance:
+        raise ValueError("Not enough money")
+    return balance - amount

@@ -1,0 +1,199 @@
+@ sqrt | Квадратный корень | Kvadrat ildiz
+r вычисляет квадратный корень из числа
+u Sonning kvadrat ildizini hisoblaydigan
+< одно целое неотрицательное число || bitta manfiy bo‘lmagan butun son
+> одно число || bitta sonni
+! Импортируйте модуль `math` и используйте `math.sqrt()`. Результат всегда дробный. || `math` modulini import qilib, `math.sqrt()` dan foydalaning. Natija doim kasr ko‘rinishida.
+t 81 ;; 0 ;; 144
+s
+import math
+
+number = int(input())
+print(math.sqrt(number))
+@ ceil | Округление вверх | Yuqoriga yaxlitlash
+r округляет дробное число вверх до целого
+u Kasr sonni yuqoriga, butun songacha yaxlitlaydigan
+< одно дробное число || bitta kasr son
+> одно целое число || bitta butun sonni
+! Импортируйте только нужную функцию: `from math import ceil`. || Faqat kerakli funksiyani import qiling: `from math import ceil`.
+t 4.2 ;; 4.0 ;; -1.5
+s
+from math import ceil
+
+print(ceil(float(input())))
+@ alias-floor | Короткое имя модуля | Modulning qisqa nomi
+r округляет дробное число вниз до целого
+u Kasr sonni pastga, butun songacha yaxlitlaydigan
+< одно дробное число || bitta kasr son
+> одно целое число || bitta butun sonni
+! Импортируйте модуль под коротким именем: `import math as m`, и используйте `m.floor()`. || Modulni qisqa nom bilan import qiling: `import math as m`, va `m.floor()` dan foydalaning.
+t 4.8 ;; 7.0 ;; -1.5
+s
+import math as m
+
+print(m.floor(float(input())))
+@ named-import | Своё имя для функции | Funksiyaga o‘z nomingiz
+r По площади квадрата найдите его сторону. Импортируйте функцию `sqrt` из модуля `math` под именем `root` и используйте её.
+u Kvadrat yuzi bo‘yicha uning tomonini toping. `math` modulidan `sqrt` funksiyasini `root` nomi bilan import qilib, undan foydalaning.
+< одно натуральное число — площадь || bitta natural son — yuza
+> одно число — сторону квадрата || bitta son — kvadrat tomonini
+! `from math import sqrt as root`. || `from math import sqrt as root`.
+t 25 ;; 1 ;; 100
+s
+from math import sqrt as root
+
+print(root(int(input())))
+@ custom-call | Свой модуль | O‘z modulingiz
+r В файле `score_tools.py` уже есть переменная `COURSE` и функция `total()`, которая складывает переданные числа. Напишите программу, которая импортирует этот модуль, выводит название курса и сумму введённых баллов.
+u `score_tools.py` faylida `COURSE` o‘zgaruvchisi va berilgan sonlarni qo‘shadigan `total()` funksiyasi tayyor. Shu modulni import qilib, kurs nomi va kiritilgan ballar yig‘indisini chiqaradigan dastur yozing.
+< int3
+> две строки: название курса, затем сумму || ikki qator: kurs nomi, keyin yig‘indini
+! К содержимому модуля обращаются через точку: `score_tools.COURSE`. || Modul ichidagiga nuqta orqali murojaat qilinadi: `score_tools.COURSE`.
+t 4\n5\n3 ;; 10\n0\n0 ;; 1\n1\n1
+s
+import score_tools
+
+a = int(input())
+b = int(input())
+c = int(input())
+print(score_tools.COURSE)
+print(score_tools.total(a, b, c))
+@ custom-from | Одна функция из модуля | Moduldan bitta funksiya
+r Из файла `score_tools.py` импортируйте только функцию `total()`. Напишите программу, которая с её помощью складывает два числа.
+u `score_tools.py` faylidan faqat `total()` funksiyasini import qiling. Uning yordamida ikki sonni qo‘shadigan dastur yozing.
+< int2
+> одно число || bitta sonni
+! После `from score_tools import total` имя модуля писать не нужно. || `from score_tools import total` dan keyin modul nomini yozish kerak emas.
+t 2\n3 ;; -5\n5 ;; 100\n1
+s
+from score_tools import total
+
+a = int(input())
+b = int(input())
+print(total(a, b))
+@ guarded-import | Импорт без лишнего вывода | Ortiqcha chiqarishsiz import
+r В файле `demo_tools.py` есть функция `double()`, а под условием `if __name__ == "__main__"` — демонстрация. Напишите программу, которая импортирует модуль и выводит удвоенное введённое число.
+u `demo_tools.py` faylida `double()` funksiyasi, `if __name__ == "__main__"` sharti ostida esa namoyish bor. Modulni import qilib, kiritilgan sonning ikki baravarini chiqaradigan dastur yozing.
+< int
+> одно число (слова `Demo` в выводе быть не должно) || bitta sonni (chiqishda `Demo` so‘zi bo‘lmasligi kerak)
+t 5 ;; 0 ;; -8
+s
+import demo_tools
+
+print(demo_tools.double(int(input())))
+@ main-name | Главный файл | Asosiy fayl
+r выводит значение переменной `__name__`, а затем слово `Main`, если файл запущен напрямую
+u `__name__` o‘zgaruvchisi qiymatini, keyin fayl bevosita ishga tushirilgan bo‘lsa `Main` so‘zini chiqaradigan
+! Проверка выглядит так: `if __name__ == "__main__":`. || Tekshiruv shunday ko‘rinadi: `if __name__ == "__main__":`.
+@ write-helper | Напишите модуль | Modul yozing
+r В файле `tools.py` напишите функцию `double(number)`, которая возвращает удвоенное число. Программа в `main.py` должна импортировать модуль и вывести результат для введённого числа.
+u `tools.py` faylida sonning ikki baravarini qaytaradigan `double(number)` funksiyasini yozing. `main.py` dagi dastur modulni import qilib, kiritilgan son uchun natijani chiqarishi kerak.
+< int
+> одно число || bitta sonni
+! Начало `main.py` уже написано: замените в нём число `5` на ввод. || `main.py` boshlanishi yozilgan: undagi `5` sonini kiritishga almashtiring.
+t 5 ;; -3 ;; 0
+s
+import tools
+
+print(tools.double(int(input())))
+@ write-clean | Модуль для текста | Matn uchun modul
+r В файле `text_tools.py` напишите функцию `clean(text)`, которая убирает пробелы по краям и делает все буквы маленькими. Программа в `main.py` должна импортировать функцию и применить её к введённой строке.
+u `text_tools.py` faylida chetlardagi bo‘shliqlarni olib tashlab, barcha harflarni kichik qiladigan `clean(text)` funksiyasini yozing. `main.py` dagi dastur funksiyani import qilib, kiritilgan satrga qo‘llashi kerak.
+< line
+> обработанную строку || qayta ishlangan satrni
+! Начало `main.py` уже написано: замените в нём готовый текст на ввод. || `main.py` boshlanishi yozilgan: undagi tayyor matnni kiritishga almashtiring.
+t   PYTHON   ;; Ali ;;  Hello World
+s
+from text_tools import clean
+
+print(clean(input()))
+@ use-input | Два числа и модуль | Ikki son va modul
+r Напишите программу, которая считывает два числа и выводит их сумму, увеличенную в 10 раз. Для сложения используйте функцию `total()` из файла `score_tools.py`.
+u Ikki sonni o‘qib, ularning 10 baravar oshirilgan yig‘indisini chiqaradigan dastur yozing. Qo‘shish uchun `score_tools.py` faylidagi `total()` funksiyasidan foydalaning.
+< int2
+> одно число || bitta sonni
+t 4\n5 ;; 0\n1 ;; -2\n2
+s
+from score_tools import total
+
+first = int(input())
+second = int(input())
+print(total(first, second) * 10)
+@ module-plus-local | Гипотенуза | Gipotenuza
+r =hypotenuse(a, b) вычисляет гипотенузу прямоугольного треугольника по двум катетам // Используйте модуль `math`.
+u To‘g‘ri burchakli uchburchak gipotenuzasini ikki katet bo‘yicha hisoblaydigan // `math` modulidan foydalaning.
+< f a:int b:int
+> ret одно число || bitta sonni
+! Гипотенуза — это корень из `a ** 2 + b ** 2`. || Gipotenuza — `a ** 2 + b ** 2` ning ildizi.
+c print(hypotenuse(3, 4)) ;; print(hypotenuse(6, 8)) ;; print(hypotenuse(0, 5))
+s
+import math
+
+def hypotenuse(a, b):
+    return math.sqrt(a ** 2 + b ** 2)
+# HOMEWORK
+@ task-01 | Сторона участка | Yer maydoni tomoni
+r Участок имеет форму квадрата. Напишите программу, которая по площади находит длину стороны, а затем сколько целых метров забора нужно купить на одну сторону.
+u Yer maydoni kvadrat shaklida. Yuza bo‘yicha tomon uzunligini, keyin bitta tomonga necha butun metr devor sotib olish kerakligini topadigan dastur yozing.
+< одно натуральное число — площадь || bitta natural son — yuza
+> два числа, каждое на отдельной строке: сторону, затем сторону, округлённую вверх || ikkita sonni, har birini alohida qatorda: tomon, keyin yuqoriga yaxlitlangan tomonni
+! Используйте `math.sqrt()` и `math.ceil()`. || `math.sqrt()` va `math.ceil()` dan foydalaning.
+t 9 ;; 20 ;; 1
+@ task-02 | Площадь пиццы | Pitsa yuzi
+r вычисляет площадь круглой пиццы по её радиусу
+u Dumaloq pitsaning yuzini radiusi bo‘yicha hisoblaydigan
+< одно число, целое или дробное, — радиус || bitta son, butun yoki kasr, — radius
+> одно число с двумя знаками после точки || nuqtadan keyin ikki raqamli bitta sonni
+! Площадь круга равна `pi * radius ** 2`. Импортируйте `pi` из модуля `math`. || Doira yuzi `pi * radius ** 2` ga teng. `math` modulidan `pi` ni import qiling.
+t 2 ;; 1 ;; 12.5
+@ task-03 | Округление и степень | Yaxlitlash va daraja
+r считывает дробное число, округляет его вниз и возводит результат в квадрат
+u Kasr sonni o‘qib, uni pastga yaxlitlaydigan va natijani kvadratga oshiradigan
+< одно положительное дробное число || bitta musbat kasr son
+> два числа, каждое на отдельной строке: округлённое вниз, затем его квадрат || ikkita sonni, har birini alohida qatorda: pastga yaxlitlangani, keyin uning kvadratini
+! Импортируйте `math` под именем `m` и используйте `m.floor()` и `m.pow()`. Функция `pow()` из `math` возвращает дробное число. || `math` ni `m` nomi bilan import qilib, `m.floor()` va `m.pow()` dan foydalaning. `math` dagi `pow()` kasr son qaytaradi.
+t 7.9 ;; 2.0 ;; 0.5
+s
+import math as m
+
+number = m.floor(float(input()))
+print(number)
+print(m.pow(number, 2))
+@ task-04 | Расстояние между точками | Nuqtalar orasidagi masofa
+r вычисляет расстояние между двумя точками на плоскости
+u Tekislikdagi ikki nuqta orasidagi masofani hisoblaydigan
+< + две строки: координаты первой точки (два целых числа через пробел), затем координаты второй || ikki qator: birinchi nuqta koordinatalari (bo‘shliq bilan ikkita butun son), keyin ikkinchisiniki
+> одно число || bitta sonni
+! Расстояние — это корень из `(x2 - x1) ** 2 + (y2 - y1) ** 2`. || Masofa — `(x2 - x1) ** 2 + (y2 - y1) ** 2` ning ildizi.
+t 0 0\n3 4 ;; 1 1\n1 1 ;; -2 0\n4 8
+s
+from math import sqrt
+
+x1, y1 = [int(part) for part in input().split()]
+x2, y2 = [int(part) for part in input().split()]
+print(sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2))
+@ task-05 | Одинаковые подарки | Bir xil sovg‘alar
+r Есть конфеты и мандарины. Напишите программу, которая находит наибольшее количество одинаковых подарков, в которые можно разложить всё без остатка.
+u Konfetlar va mandarinlar bor. Hammasini qoldiqsiz joylash mumkin bo‘lgan bir xil sovg‘alarning eng katta sonini topadigan dastur yozing.
+< + два натуральных числа, каждое на отдельной строке: количество конфет, затем количество мандаринов || ikkita natural son, har biri alohida qatorda: konfetlar, keyin mandarinlar soni
+> одно число || bitta sonni
+! Это наибольший общий делитель: `math.gcd(a, b)`. || Bu eng katta umumiy bo‘luvchi: `math.gcd(a, b)`.
+t 18\n24 ;; 7\n5 ;; 10\n10
+@ task-06 | Модуль для урока | Dars uchun modul
+r В файле `lesson_tools.py` напишите функцию `triple(number)`, которая возвращает число, умноженное на 3. Программа в `main.py` должна импортировать модуль и вывести результат для введённого числа.
+u `lesson_tools.py` faylida 3 ga ko‘paytirilgan sonni qaytaradigan `triple(number)` funksiyasini yozing. `main.py` dagi dastur modulni import qilib, kiritilgan son uchun natijani chiqarishi kerak.
+< int
+> одно число || bitta sonni
+! Файл `lesson_tools.py` раскрывается над редактором. || `lesson_tools.py` fayli muharrir ustida ochiladi.
+t 4 ;; 0 ;; -10
+s
+import lesson_tools
+
+print(lesson_tools.triple(int(input())))
+@ task-07 | Функция под новым именем | Yangi nomli funksiya
+r В файле `text_tools.py` уже есть функция `clean(text)`: она убирает пробелы по краям и делает буквы маленькими. Напишите программу, которая импортирует её под именем `normalize` и применяет к введённой строке.
+u `text_tools.py` faylida `clean(text)` funksiyasi tayyor: u chetlardagi bo‘shliqlarni olib tashlab, harflarni kichik qiladi. Uni `normalize` nomi bilan import qilib, kiritilgan satrga qo‘llaydigan dastur yozing.
+< line
+> обработанную строку || qayta ishlangan satrni
+! `from ... import ... as ...`. || `from ... import ... as ...`.
+t   PYTHON   ;; Tashkent ;;   I LIKE Tea

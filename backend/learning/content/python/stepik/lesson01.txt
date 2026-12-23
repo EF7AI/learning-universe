@@ -1,0 +1,94 @@
+@ hello | Первая строка | Birinchi qator
+r выводит на экран текст `Hello, Python!`
+u Ekranga `Hello, Python!` matnini chiqaradigan
+! Текст пишем в кавычках внутри `print()`. || Matn `print()` ichida qo‘shtirnoqda yoziladi.
+@ card | Два слова | Ikki so‘z
+r выводит слова `Python` и `Backend`, каждое на отдельной строке
+u `Python` va `Backend` so‘zlarini har birini alohida qatorda chiqaradigan
+! Каждый `print()` начинает вывод с новой строки. || Har bir `print()` chiqarishni yangi qatordan boshlaydi.
+@ quote | Кавычки внутри текста | Matn ichidagi qo‘shtirnoq
+r выводит на экран текст `Ali said: "Hi!"` вместе с двойными кавычками
+u Ekranga `Ali said: "Hi!"` matnini qo‘shtirnoqlari bilan chiqaradigan
+! Если внутри текста есть двойные кавычки, снаружи поставьте одинарные. || Matn ichida qo‘shtirnoq bo‘lsa, tashqarisiga bittalik tirnoq qo‘ying.
+@ word | Слово, а не переменная | O‘zgaruvchi emas, so‘z
+r выводит на экран слово `price` // Переменную создавать не нужно.
+u Ekranga `price` so‘zini chiqaradigan // O‘zgaruvchi yaratish kerak emas.
+@ sum | Число и текст | Son va matn
+r выводит на первой строке результат сложения `4 + 3`, а на второй — сам текст `4 + 3`
+u Birinchi qatorda `4 + 3` qo‘shish natijasini, ikkinchi qatorda esa `4 + 3` matnining o‘zini chiqaradigan
+! Без кавычек Python считает, в кавычках — выводит текст как есть. || Qo‘shtirnoqsiz Python hisoblaydi, qo‘shtirnoqda matnni o‘z holicha chiqaradi.
+@ different | Число и слово | Son va so‘z
+r выводит число `25` и слово `Python`, каждое на отдельной строке
+u `25` sonini va `Python` so‘zini har birini alohida qatorda chiqaradigan
+! Числу кавычки не нужны. || Songa qo‘shtirnoq kerak emas.
+@ student | Имя в переменной | O‘zgaruvchidagi ism
+r сохраняет имя `Ali` в переменной `student_name` и выводит значение этой переменной
+u `Ali` ismini `student_name` o‘zgaruvchisida saqlab, shu o‘zgaruvchi qiymatini chiqaradigan
+@ city | Значение и слово | Qiymat va so‘z
+r сохраняет название `Samarkand` в переменной `city`, а затем выводит две строки: значение переменной и само слово `city`
+u `Samarkand` nomini `city` o‘zgaruvchisida saqlab, keyin o‘zgaruvchi qiymatini va `city` so‘zining o‘zini ikki qatorda chiqaradigan
+! `city` без кавычек — переменная, `"city"` в кавычках — текст. || Qo‘shtirnoqsiz `city` — o‘zgaruvchi, qo‘shtirnoqdagi `"city"` — matn.
+@ basic-types | Типы переменных | O‘zgaruvchi turlari
+r создаёт переменную `age` со значением `18` и переменную `student_name` со значением `"Ali"`, а затем выводит тип каждой из них
+u `18` qiymatli `age` va `"Ali"` qiymatli `student_name` o‘zgaruvchilarini yaratib, har birining turini chiqaradigan
+> две строки: тип `age`, затем тип `student_name` || ikki qator: `age` turi, keyin `student_name` turini
+! Тип значения показывает функция `type()`. || Qiymat turini `type()` funksiyasi ko‘rsatadi.
+@ flag-type | Логический и дробный | Mantiqiy va kasr
+r создаёт переменную `is_active` со значением `False` и переменную `price` со значением `12.5`, а затем выводит тип каждой из них
+u `False` qiymatli `is_active` va `12.5` qiymatli `price` o‘zgaruvchilarini yaratib, har birining turini chiqaradigan
+> две строки: тип `is_active`, затем тип `price` || ikki qator: `is_active` turi, keyin `price` turini
+@ score | Новое значение | Yangi qiymat
+r создаёт переменную `score` со значением `5` и выводит её, затем меняет значение на `8` и снова выводит переменную
+u `5` qiymatli `score` o‘zgaruvchisini yaratib chiqaradigan, keyin qiymatini `8` ga almashtirib, yana chiqaradigan
+@ add | Плюс один | Plyus bir
+r создаёт переменную `lessons` со значением `2`, увеличивает её на 1 и выводит результат
+u `2` qiymatli `lessons` o‘zgaruvchisini yaratib, uni 1 ga oshiradigan va natijani chiqaradigan
+! Новое значение можно посчитать из старого: `lessons = lessons + 1`. || Yangi qiymatni eskisidan hisoblash mumkin: `lessons = lessons + 1`.
+@ independent | Две переменные | Ikki o‘zgaruvchi
+r по порядку выполняет три действия: записывает в `first` число `4`, записывает в `second` значение `first`, записывает в `first` число `9` // Затем программа выводит `first` и `second`, каждую на отдельной строке.
+u Tartib bilan `first` ga `4` ni, `second` ga `first` qiymatini, `first` ga `9` ni yozadigan // Keyin dastur `first` va `second` ni alohida qatorlarda chiqaradi.
+@ repair | Исправьте порядок | Tartibni tuzating
+r Программа в редакторе должна вывести имя `Ali`, но строки в ней стоят в неправильном порядке, поэтому возникает ошибка `NameError`. Исправьте программу.
+u Muharrirdagi dastur `Ali` ismini chiqarishi kerak, lekin qatorlari noto‘g‘ri tartibda, shuning uchun `NameError` xatosi chiqadi. Dasturni tuzating.
+! Сначала создаём переменную, потом выводим. || Avval o‘zgaruvchi yaratiladi, keyin chiqariladi.
+@ comment | Комментарий | Izoh
+r состоит из двух строк: комментария с описанием программы и вывода слова `Ready`
+u Dastur haqidagi izoh va `Ready` so‘zini chiqarishdan iborat ikki qatorli
+> только слово `Ready`: комментарий на экран не попадает || faqat `Ready` so‘zini (izoh ekranga chiqmaydi)
+! Комментарий начинается с символа `#`. || Izoh `#` belgisi bilan boshlanadi.
+@ valid | Правильное имя переменной | To‘g‘ri o‘zgaruvchi nomi
+r Ученик хотел сохранить имя `Malika` в переменной `2name`, но имя переменной не может начинаться с цифры. Напишите программу, которая сохраняет это имя в переменной `student_name` и выводит её значение.
+u O‘quvchi `Malika` ismini `2name` o‘zgaruvchisida saqlamoqchi edi, lekin o‘zgaruvchi nomi raqamdan boshlanmaydi. Shu ismni `student_name` o‘zgaruvchisida saqlab, qiymatini chiqaradigan dastur yozing.
+@ badge | Карточка ученика | O‘quvchi kartasi
+r сохраняет в трёх переменных имя `Ali`, название курса `Python` и число занятий `1`, а затем выводит их значения в этом же порядке
+u Uchta o‘zgaruvchida `Ali` ismi, `Python` kursi nomi va `1` darslar sonini saqlab, qiymatlarini shu tartibda chiqaradigan
+> три строки: имя, название курса, число занятий || uch qator: ism, kurs nomi, darslar sonini
+@ change | Сначала HTML, потом Python | Avval HTML, keyin Python
+r создаёт переменную `course` со значением `"HTML"` и выводит её, затем записывает в эту же переменную `"Python"` и снова выводит
+u `"HTML"` qiymatli `course` o‘zgaruvchisini yaratib chiqaradigan, keyin shu o‘zgaruvchiga `"Python"` ni yozib, yana chiqaradigan
+# HOMEWORK
+@ task-01 | Визитка | Vizitka
+r сохраняет в переменных имя `Aziz` и город `Tashkent`, а затем выводит их, каждое значение на отдельной строке
+u `Aziz` ismi va `Tashkent` shahrini o‘zgaruvchilarda saqlab, har bir qiymatni alohida qatorda chiqaradigan
+@ task-02 | Типы данных | Maʼlumot turlari
+r выводит типы четырёх значений: `7`, `7.5`, `"7"`, `True`
+u `7`, `7.5`, `"7"` va `True` qiymatlarining turlarini chiqaradigan
+> четыре строки: тип каждого значения в указанном порядке || to‘rt qator: har bir qiymat turini ko‘rsatilgan tartibda
+@ task-03 | Новый рекорд | Yangi rekord
+r В игре рекорд был `40`, а новый рекорд — `55`. Напишите программу, которая создаёт переменную `record` со старым рекордом, записывает в неё новый и выводит её.
+u O‘yinda rekord `40` edi, yangi rekord — `55`. Eski rekordli `record` o‘zgaruvchisini yaratib, unga yangisini yozadigan va uni chiqaradigan dastur yozing.
+@ task-04 | Очки игрока | O‘yinchi ochkolari
+r У игрока `10` очков. Он два раза подряд заработал по `5` очков. Напишите программу, которая хранит очки в переменной `points`, дважды увеличивает её и выводит итог.
+u O‘yinchida `10` ochko bor. U ketma-ket ikki marta `5` tadan ochko oldi. Ochkolarni `points` o‘zgaruvchisida saqlab, uni ikki marta oshiradigan va natijani chiqaradigan dastur yozing.
+! Используйте `points = points + 5`. || `points = points + 5` dan foydalaning.
+@ task-05 | Сложение чисел и строк | Son va satrlarni qo‘shish
+r выводит результат `5 + 5`, а затем результат `"5" + "5"`
+u `5 + 5` natijasini, keyin `"5" + "5"` natijasini chiqaradigan
+> две строки: сначала результат для чисел, потом для строк || ikki qator: avval sonlar, keyin satrlar natijasini
+! Числа складываются, а строки склеиваются. || Sonlar qo‘shiladi, satrlar esa ulanadi.
+@ task-06 | Две группы | Ikki guruh
+r В первой группе `12` учеников, во второй — `8`. Напишите программу, которая сохраняет эти числа в переменных и выводит общее количество учеников.
+u Birinchi guruhda `12`, ikkinchisida `8` o‘quvchi bor. Bu sonlarni o‘zgaruvchilarda saqlab, o‘quvchilarning umumiy sonini chiqaradigan dastur yozing.
+@ task-07 | Остаток денег | Pul qoldig‘i
+r У Али было `100` монет. Сначала он потратил `30`, потом ещё `20`. Напишите программу, которая хранит деньги в переменной `balance`, вычитает каждую покупку по очереди и выводит остаток.
+u Alida `100` tanga bor edi. Avval `30`, keyin yana `20` tangani sarfladi. Pulni `balance` o‘zgaruvchisida saqlab, har bir xaridni navbat bilan ayiradigan va qoldiqni chiqaradigan dastur yozing.

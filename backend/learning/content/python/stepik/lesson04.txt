@@ -1,0 +1,130 @@
+@ inside | Число от 1 до 10 | 1 dan 10 gacha son
+r проверяет, находится ли число в промежутке от 1 до 10 включительно
+u Son 1 dan 10 gacha (chegaralar bilan) oraliqda ekanini tekshiradigan
+< int
+> `True`, если число входит в промежуток, иначе `False` || son oraliqqa kirsa `True`, aks holda `False`
+! Соедините два сравнения оператором `and`. || Ikki taqqoslashni `and` operatori bilan birlashtiring.
+t 10 ;; 0 ;; 5
+@ both | Хватит ли товара | Mahsulot yetadimi
+r проверяет, можно ли выполнить заказ // Заказ можно выполнить, если количество больше нуля и не больше остатка на складе.
+u Buyurtmani bajarish mumkinligini tekshiradigan // Miqdor noldan katta va ombordagi qoldiqdan ko‘p bo‘lmasa, buyurtmani bajarish mumkin.
+< + два целых числа, каждое на отдельной строке: остаток на складе, затем заказанное количество || ikkita butun son, har biri alohida qatorda: ombordagi qoldiq, keyin buyurtma miqdori
+> `True`, если заказ можно выполнить, иначе `False` || buyurtmani bajarish mumkin bo‘lsa `True`, aks holda `False`
+t 5\n6 ;; 5\n5 ;; 5\n0
+@ outside | За пределами шкалы | Shkaladan tashqarida
+r проверяет, что число лежит вне промежутка от 0 до 100: меньше 0 или больше 100
+u Son 0 dan 100 gacha oraliqdan tashqarida (0 dan kichik yoki 100 dan katta) ekanini tekshiradigan
+< int
+> `True`, если число вне промежутка, иначе `False` || son oraliqdan tashqarida bo‘lsa `True`, aks holda `False`
+! Используйте оператор `or`. || `or` operatoridan foydalaning.
+t 101 ;; -1 ;; 100
+@ weekend | Рабочий или выходной | Ish kuni yoki dam olish kuni
+r по номеру дня недели определяет, рабочий это день или выходной // Дни 6 и 7 — выходные.
+u Hafta kunining raqami bo‘yicha u ish kuni yoki dam olish kuni ekanini aniqlaydigan // 6 va 7-kunlar — dam olish kunlari.
+< одно целое число от 1 до 7 — номер дня || 1 dan 7 gacha bitta butun son — kun raqami
+> `Rest`, если день выходной, иначе `Work` || dam olish kuni bo‘lsa `Rest`, aks holda `Work`
+t 7 ;; 6 ;; 1
+@ not-equal | Разные слова | Har xil so‘zlar
+r проверяет, что два слова разные
+u Ikki so‘z har xil ekanini tekshiradigan
+< word2
+> `True`, если слова разные, и `False`, если одинаковые || so‘zlar har xil bo‘lsa `True`, bir xil bo‘lsa `False`
+! Используйте оператор `not`: `not (first == second)`. || `not` operatoridan foydalaning: `not (first == second)`.
+t Ali\nMalika ;; Ali\nAli ;; cat\nCat
+@ not-empty | Пустая строка | Bo‘sh satr
+r проверяет, ввёл ли пользователь хоть что-нибудь
+u Foydalanuvchi biror narsa kiritganini tekshiradigan
+< одна строка, она может быть пустой || bitta qator (u bo‘sh bo‘lishi mumkin)
+> `Filled`, если строка не пустая, и `Empty`, если пустая || satr bo‘sh bo‘lmasa `Filled`, bo‘sh bo‘lsa `Empty`
+! Пустая строка — это `""`. || Bo‘sh satr — bu `""`.
+t  ;; Ali ;; Hello Python
+@ none-check | Данных нет | Maʼlumot yo‘q
+r создаёт переменную `data` со значением `None`, проверяет её и, если данных нет, выводит `No data`
+u `None` qiymatli `data` o‘zgaruvchisini yaratib, uni tekshiradigan va maʼlumot bo‘lmasa `No data` chiqaradigan
+! С `None` сравнивают так: `data is None`. || `None` bilan shunday taqqoslanadi: `data is None`.
+@ not-none | Данные есть | Maʼlumot bor
+r создаёт переменную `scores` со списком `[5, 4]` и, если `scores` не равна `None`, выводит количество оценок
+u `[5, 4]` ro‘yxatli `scores` o‘zgaruvchisini yaratib, `scores` `None` bo‘lmasa, baholar sonini chiqaradigan
+! Используйте `is not None` и функцию `len()`. || `is not None` va `len()` funksiyasidan foydalaning.
+@ teen | Подросток | O‘smir
+r определяет, подросток ли человек // Подросток — это возраст от 13 до 19 лет включительно.
+u Odam o‘smir ekanini aniqlaydigan // O‘smir — 13 dan 19 yoshgacha (chegaralar bilan).
+< одно целое число — возраст || bitta butun son — yosh
+> `Teen`, если это подросток, иначе `Other` || o‘smir bo‘lsa `Teen`, aks holda `Other`
+! Используйте цепочку сравнений: `13 <= age <= 19`. || Taqqoslash zanjiridan foydalaning: `13 <= age <= 19`.
+t 19 ;; 12 ;; 15
+@ strict | Строго между | Qatʼiy orasida
+r проверяет, что число строго больше 0 и строго меньше 10
+u Son 0 dan qatʼiy katta va 10 dan qatʼiy kichik ekanini tekshiradigan
+< int
+> `True`, если условие выполнено, иначе `False` || shart bajarilsa `True`, aks holda `False`
+t 10 ;; 9 ;; 0
+@ ticket | Вход на концерт | Konsertga kirish
+r решает, пустить ли человека на концерт // Сначала проверяется возраст: моложе 18 лет вход запрещён. Затем проверяется билет.
+u Odamni konsertga kiritishni hal qiladigan // Avval yosh tekshiriladi: 18 yoshdan kichiklarga kirish taqiqlangan. Keyin chipta tekshiriladi.
+< + две строки: возраст (целое число), затем наличие билета (`yes` или `no`) || ikki qator: yosh (butun son), keyin chipta borligi (`yes` yoki `no`)
+> `Young`, если человеку меньше 18, `Enter`, если возраст подходит и билет есть, и `Ticket`, если билета нет || yosh 18 dan kichik bo‘lsa `Young`, yosh mos va chipta bor bo‘lsa `Enter`, chipta bo‘lmasa `Ticket`
+t 18\nno ;; 25\nyes ;; 16\nyes
+@ stock-reason | Ответ на заказ | Buyurtmaga javob
+r проверяет заказ и объясняет результат
+u Buyurtmani tekshirib, natijasini tushuntiradigan
+< + два целых числа, каждое на отдельной строке: остаток на складе, затем заказанное количество || ikkita butun son, har biri alohida qatorda: ombordagi qoldiq, keyin buyurtma miqdori
+> `Invalid`, если количество меньше или равно нулю, `Ready`, если товара хватает, и `Shortage`, если не хватает || miqdor noldan kichik yoki teng bo‘lsa `Invalid`, mahsulot yetsa `Ready`, yetmasa `Shortage`
+t 3\n4 ;; 10\n10 ;; 5\n0
+@ allowed-city | Доставка | Yetkazib berish
+r определяет, есть ли доставка в город // Доставка работает только в городах `Samarkand` и `Tashkent`.
+u Shaharga yetkazib berish borligini aniqlaydigan // Yetkazib berish faqat `Samarkand` va `Tashkent` shaharlarida ishlaydi.
+< одна строка — название города || bitta qator — shahar nomi
+> `Delivery`, если доставка есть, иначе `Pickup` || yetkazib berish bo‘lsa `Delivery`, aks holda `Pickup`
+t Bukhara ;; Samarkand ;; Tashkent
+@ valid-score | Проверка баллов | Ballarni tekshirish
+r проверяет баллы за экзамен // Баллы могут быть только от 0 до 100, экзамен сдан от 60 баллов.
+u Imtihon ballarini tekshiradigan // Ball faqat 0 dan 100 gacha bo‘ladi, 60 balldan imtihon topshirilgan hisoblanadi.
+< int
+> `Invalid`, если таких баллов не бывает, `Pass`, если экзамен сдан, иначе `Retry` || bunday ball bo‘lmasa `Invalid`, imtihon topshirilgan bo‘lsa `Pass`, aks holda `Retry`
+t 110 ;; 60 ;; 35
+# HOMEWORK
+@ task-01 | Вход в кинотеатр | Kinoteatrga kirish
+r На фильм пускают зрителей от 12 лет и только с билетом. Напишите программу, которая решает, пустить ли зрителя.
+u Filmga 12 yoshdan va faqat chipta bilan kiritishadi. Tomoshabinni kiritishni hal qiladigan dastur yozing.
+< + две строки: возраст (целое число), затем наличие билета (`yes` или `no`) || ikki qator: yosh (butun son), keyin chipta borligi (`yes` yoki `no`)
+> `Welcome`, если зрителя можно пустить, иначе `Sorry` || tomoshabinni kiritish mumkin bo‘lsa `Welcome`, aks holda `Sorry`
+t 14\nyes ;; 14\nno ;; 10\nyes
+@ task-02 | Выходной | Dam olish kuni
+r по названию дня недели определяет, выходной это или рабочий день
+u Hafta kunining nomi bo‘yicha u dam olish yoki ish kuni ekanini aniqlaydigan
+< одно слово — день недели на английском языке с большой буквы || bitta so‘z — katta harf bilan yozilgan inglizcha hafta kuni
+> `Weekend` для `Saturday` и `Sunday`, иначе `Workday` || `Saturday` va `Sunday` uchun `Weekend`, aks holda `Workday`
+t Sunday ;; Saturday ;; Monday
+@ task-03 | Температура в комнате | Xonadagi harorat
+r определяет, комфортно ли в комнате // Комфортная температура — от 18 до 25 градусов включительно.
+u Xonada qulay ekanini aniqlaydigan // Qulay harorat — 18 dan 25 darajagacha (chegaralar bilan).
+< одно целое число — температура || bitta butun son — harorat
+> `Comfortable`, если температура комфортная, иначе `Not comfortable` || harorat qulay bo‘lsa `Comfortable`, aks holda `Not comfortable`
+! Используйте цепочку сравнений. || Taqqoslash zanjiridan foydalaning.
+t 30 ;; 18 ;; 21
+@ task-04 | Имя обязательно | Ism majburiy
+r здоровается с пользователем, если он ввёл имя, и напоминает об имени, если строка пустая
+u Foydalanuvchi ism kiritgan bo‘lsa salomlashadigan, satr bo‘sh bo‘lsa ismni eslatadigan
+< одна строка — имя, она может быть пустой || bitta qator — ism (u bo‘sh bo‘lishi mumkin)
+> `Hi, <имя>`, если имя введено, иначе `Name is required` || ism kiritilgan bo‘lsa `Hi, <ism>`, aks holda `Name is required`
+! Используйте оператор `not`. || `not` operatoridan foydalaning.
+t Lola ;;  ;; Timur
+@ task-05 | Високосный год | Kabisa yili
+r определяет, високосный ли год // Год високосный, если он делится на 4, но не делится на 100, или если он делится на 400.
+u Yil kabisa yili ekanini aniqlaydigan // Yil 4 ga bo‘linib, 100 ga bo‘linmasa yoki 400 ga bo‘linsa, u kabisa yilidir.
+< одно натуральное число — год || bitta natural son — yil
+> `Leap`, если год високосный, иначе `Common` || kabisa yili bo‘lsa `Leap`, aks holda `Common`
+t 2024 ;; 1900 ;; 2000 ;; 2023
+@ task-06 | Билет со скидкой | Chegirmali chipta
+r Скидку на билет получают дети младше 7 лет и студенты. Напишите программу, которая определяет, какой билет продать.
+u Chiptaga 7 yoshdan kichik bolalar va talabalar chegirma oladi. Qaysi chiptani sotishni aniqlaydigan dastur yozing.
+< + две строки: возраст (целое число), затем есть ли студенческий билет (`yes` или `no`) || ikki qator: yosh (butun son), keyin talabalik guvohnomasi borligi (`yes` yoki `no`)
+> `Discount`, если скидка положена, иначе `Regular` || chegirma berilsa `Discount`, aks holda `Regular`
+t 18\nyes ;; 5\nno ;; 30\nno
+@ task-07 | Точка на отрезке | Kesmadagi nuqta
+r определяет, попадает ли число `x` на отрезок от `left` до `right`, включая границы
+u `x` soni `left` dan `right` gacha kesmaga (chegaralar bilan) tushishini aniqlaydigan
+< + три целых числа, каждое на отдельной строке: `left`, `right`, `x`. Число `left` не больше `right` || uchta butun son, har biri alohida qatorda: `left`, `right`, `x` (`left` soni `right` dan katta emas)
+> `Inside`, если число на отрезке, иначе `Outside` || son kesmada bo‘lsa `Inside`, aks holda `Outside`
+t 2\n8\n8 ;; 2\n8\n1 ;; -5\n5\n0

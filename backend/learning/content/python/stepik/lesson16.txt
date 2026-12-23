@@ -1,0 +1,175 @@
+@ parse-integers | Строка в список чисел | Satrdan sonlar ro‘yxati
+r =parse_numbers(text) превращает строку с числами в список целых чисел
+u Sonli satrni butun sonlar ro‘yxatiga aylantiradigan
+< f text:str
+> ret список целых чисел (для пустой строки — пустой список) || butun sonlar ro‘yxatini (bo‘sh satr uchun bo‘sh ro‘yxat)
+! `input()` внутри функции не нужен: текст приходит через параметр. || Funksiya ichida `input()` kerak emas: matn parametr orqali keladi.
+c print(parse_numbers("4 6 2")) ;; print(parse_numbers("")) ;; print(parse_numbers("-7"))
+@ clean-words | Слова маленькими буквами | Kichik harfli so‘zlar
+r =clean_words(text) возвращает список слов строки, записанных маленькими буквами
+u Satr so‘zlarining kichik harflar bilan yozilgan ro‘yxatini qaytaradigan
+< f text:str
+> ret список строк || satrlar ro‘yxatini
+c print(clean_words("  ALI   Karim  ")) ;; print(clean_words("I Like Python")) ;; print(clean_words(""))
+@ threshold | Отбор по порогу | Chegara bo‘yicha saralash
+r =select_at_least(numbers, minimum=60) выбирает из списка числа, которые не меньше `minimum` // Исходный список измениться не должен.
+u Ro‘yxatdan `minimum` dan kam bo‘lmagan sonlarni tanlaydigan // Asl ro‘yxat o‘zgarmasligi kerak.
+< f numbers:ints minimum:int
+> ret новый список || yangi ro‘yxatni
+c print(select_at_least([50, 60, 90])) ;; print(select_at_least([50, 60, 90], 80)) ;; scores = [50, 60]\nselect_at_least(scores)\nprint(scores)
+@ positive-list | Только чётные | Faqat juftlar
+r =even_only(numbers) выбирает из списка чётные числа
+u Ro‘yxatdan juft sonlarni tanlaydigan
+< f numbers:ints
+> ret новый список || yangi ro‘yxatni
+c print(even_only([1, 2, 3, 4])) ;; print(even_only([7, 9])) ;; print(even_only([0, -2]))
+s
+def even_only(numbers):
+    result = []
+    for number in numbers:
+        if number % 2 == 0:
+            result.append(number)
+    return result
+@ average-values | Среднее или None | O‘rtacha yoki None
+r =average(numbers) вычисляет среднее арифметическое чисел списка
+u Ro‘yxatdagi sonlarning o‘rta arifmetigini hisoblaydigan
+< f numbers:ints
+> ret среднее, а для пустого списка — `None` || o‘rtachani, bo‘sh ro‘yxat uchun `None`
+! Проверьте пустой список до деления, иначе будет деление на ноль. || Bo‘lishdan oldin bo‘sh ro‘yxatni tekshiring, aks holda nolga bo‘lish bo‘ladi.
+c print(average([2, 4, 6])) ;; print(average([])) ;; print(average([5]))
+@ maximum-or-none | Наибольшее или None | Eng kattasi yoki None
+r =maximum(numbers) находит наибольшее число списка
+u Ro‘yxatdagi eng katta sonni topadigan
+< f numbers:ints
+> ret наибольшее число, а для пустого списка — `None` || eng katta sonni, bo‘sh ro‘yxat uchun `None`
+c print(maximum([-5, -2])) ;; print(maximum([])) ;; print(maximum([3, 9, 4]))
+@ format-count | Строка отчёта | Hisobot qatori
+r =count_line(count) возвращает строку в формате `Count: <число>`
+u `Count: <son>` formatidagi satrni qaytaradigan
+< f count:int
+> ret строку || satrni
+c print(count_line(3)) ;; print(count_line(0)) ;; print(count_line(125))
+@ format-missing | Нет данных | Maʼlumot yo‘q
+r =average_line(value) готовит строку для отчёта // Значение `None` означает, что данных нет.
+u Hisobot uchun satr tayyorlaydigan // `None` qiymati maʼlumot yo‘qligini bildiradi.
+< f value:num
+> ret строку `No data`, если передано `None`, иначе строку в формате `Average: <число>` || `None` berilsa `No data` satrini, aks holda `Average: <son>` formatidagi satrni
+! Число `0.0` — это данные, а не их отсутствие. || `0.0` soni — bu maʼlumot, uning yo‘qligi emas.
+c print(average_line(None)) ;; print(average_line(0.0)) ;; print(average_line(4.5))
+@ test-boundary | Проверка границы | Chegarani tekshirish
+r =count_below(numbers, limit) считает, сколько чисел списка меньше `limit` // Число, равное `limit`, не считается.
+u Ro‘yxatda `limit` dan kichik nechta son borligini sanaydigan // `limit` ga teng son hisobga olinmaydi.
+< f numbers:ints limit:int
+> ret одно число || bitta sonni
+! Проверяйте функцию на самой границе: число рядом с ней слева, на ней и справа. || Funksiyani aynan chegarada tekshiring: undan chapdagi, o‘zidagi va o‘ngdagi son.
+c print(count_below([59, 60, 61], 60)) ;; print(count_below([], 60)) ;; print(count_below([1, 2, 3], 10))
+s
+def count_below(numbers, limit):
+    count = 0
+    for number in numbers:
+        if number < limit:
+            count += 1
+    return count
+@ test-zero | Размах списка | Ro‘yxat kengligi
+r =spread(numbers) вычисляет разницу между наибольшим и наименьшим числом списка
+u Ro‘yxatdagi eng katta va eng kichik son farqini hisoblaydigan
+< f numbers:ints
+> ret разницу, а для пустого списка — `None` || farqni, bo‘sh ro‘yxat uchun `None`
+! Для списка из одного числа ответ `0`, а не `None`. || Bitta sonli ro‘yxat uchun javob `None` emas, `0`.
+c print(spread([2, 10, 4])) ;; print(spread([5])) ;; print(spread([]))
+s
+def spread(numbers):
+    if not numbers:
+        return None
+    return max(numbers) - min(numbers)
+@ parse-and-sum | Чтение и сумма | O‘qish va yig‘indi
+r Напишите функцию `parse_numbers(text)`, которая превращает строку в список целых чисел. Программа должна считать строку, передать её в функцию и вывести сумму полученных чисел.
+u Satrni butun sonlar ro‘yxatiga aylantiradigan `parse_numbers(text)` funksiyasini yozing. Dastur satrni o‘qib, funksiyaga berishi va olingan sonlar yig‘indisini chiqarishi kerak.
+< nums
+> одно число — сумму || bitta son — yig‘indini
+t 4 6 2 ;; 10 ;; -5 5 1
+@ filter-and-average | Среднее сдавших | Topshirganlar o‘rtachasi
+r Напишите две функции: `select_at_least(numbers, minimum=60)` возвращает список чисел не меньше `minimum`, `average(numbers)` возвращает среднее, а для пустого списка — `None`. Программа должна считать баллы и вывести среднее среди тех, кто набрал не меньше 60.
+u Ikki funksiya yozing: `select_at_least(numbers, minimum=60)` `minimum` dan kam bo‘lmagan sonlar ro‘yxatini, `average(numbers)` o‘rtachani, bo‘sh ro‘yxat uchun `None` ni qaytaradi. Dastur ballarni o‘qib, kamida 60 to‘plaganlar o‘rtachasini chiqarishi kerak.
+< nums
+> одно число или `None` || bitta sonni yoki `None`
+t 50 70 90 ;; 60 ;; 10 20
+s
+def select_at_least(numbers, minimum=60):
+    selected = []
+    for number in numbers:
+        if number >= minimum:
+            selected.append(number)
+    return selected
+
+def average(numbers):
+    if not numbers:
+        return None
+    return sum(numbers) / len(numbers)
+
+scores = [int(part) for part in input().split()]
+print(average(select_at_least(scores)))
+# HOMEWORK
+@ task-01 | Чек магазина | Do‘kon cheki
+r Напишите две функции: `read_prices()` считывает цены и возвращает список чисел, `receipt(prices)` возвращает строку в формате `Total: <сумма>`. Программа должна вывести чек.
+u Ikki funksiya yozing: `read_prices()` narxlarni o‘qib, sonlar ro‘yxatini qaytaradi, `receipt(prices)` `Total: <summa>` formatidagi satrni qaytaradi. Dastur chekni chiqarishi kerak.
+< одна строка — цены (целые числа) через пробел || bitta qator — bo‘shliq bilan ajratilgan narxlar (butun sonlar)
+> чек || chekni
+t 10 20 5 ;; 12000 ;; 1 1 1 1
+@ task-02 | Сколько сдали экзамен | Nechtasi imtihonni topshirdi
+r Напишите функцию `passed(scores)`, которая возвращает список баллов не меньше 50, и функцию `report(scores)`, которая возвращает строку в формате `Passed: <сдали> of <всего>`.
+u 50 dan kam bo‘lmagan ballar ro‘yxatini qaytaradigan `passed(scores)` va `Passed: <topshirgan> of <jami>` formatidagi satrni qaytaradigan `report(scores)` funksiyalarini yozing.
+< Обе функции принимают аргумент `scores` — список целых чисел. || Ikkala funksiya `scores` argumentini — butun sonlar ro‘yxatini oladi.
+> Функция `report()` должна вернуть строку. || `report()` funksiyasi satr qaytarishi kerak.
+! Внутри `report()` вызовите `passed()`. || `report()` ichida `passed()` ni chaqiring.
+c print(report([40, 75, 50, 30])) ;; print(report([])) ;; print(report([90, 100]))
+@ task-03 | Инициалы | Initsiallar
+r Напишите функцию `initials(full_name)`, которая возвращает первые буквы всех слов имени: большие и с точкой после каждой. Программа должна считать полное имя и вывести инициалы.
+u Ismdagi barcha so‘zlarning birinchi harflarini (katta va har biridan keyin nuqta bilan) qaytaradigan `initials(full_name)` funksiyasini yozing. Dastur to‘liq ismni o‘qib, initsiallarni chiqarishi kerak.
+< одна строка — имя и фамилия через пробел || bitta qator — bo‘shliq bilan ajratilgan ism va familiya
+> инициалы без пробелов || initsiallarni bo‘shliqsiz
+t Ali Valiev ;; lola karimova ;; John Ronald Tolkien
+@ task-04 | Средняя оценка фильма | Filmning o‘rtacha bahosi
+r =rating(marks) вычисляет среднюю оценку фильма // Если оценок ещё нет, рейтинг равен `0`.
+u Filmning o‘rtacha bahosini hisoblaydigan // Hali baho bo‘lmasa, reyting `0` ga teng.
+< f marks:ints
+> ret одно число || bitta sonni
+c print(rating([])) ;; print(rating([2, 4])) ;; print(rating([5, 5, 5]))
+s
+def rating(marks):
+    if len(marks) == 0:
+        return 0
+    return sum(marks) / len(marks)
+@ task-05 | Обмен валюты | Valyuta ayirboshlash
+r Напишите функцию `to_sum(dollars, rate=12500)`, которая переводит доллары в сумы, и функцию `show(amount)`, которая возвращает строку в формате `<число> sum`.
+u Dollarni so‘mga o‘tkazadigan `to_sum(dollars, rate=12500)` va `<son> sum` formatidagi satrni qaytaradigan `show(amount)` funksiyalarini yozing.
+< Функция `to_sum()` принимает количество долларов и курс, функция `show()` — сумму. || `to_sum()` funksiyasi dollarlar soni va kursni, `show()` esa summani oladi.
+> Функция `to_sum()` должна вернуть число, функция `show()` — строку. || `to_sum()` funksiyasi son, `show()` funksiyasi satr qaytarishi kerak.
+c print(show(to_sum(3))) ;; print(show(to_sum(10, rate=12000))) ;; print(to_sum(1))
+@ task-06 | Только опоздавшие | Faqat kechikkanlar
+r Напишите функцию `parse(text)`, которая превращает строку в список целых чисел, и функцию `late(minutes)`, которая возвращает список чисел больше 10. Программа должна считать, на сколько минут пришли ученики, и вывести только опоздания больше 10 минут.
+u Satrni butun sonlar ro‘yxatiga aylantiradigan `parse(text)` va 10 dan katta sonlar ro‘yxatini qaytaradigan `late(minutes)` funksiyalarini yozing. Dastur o‘quvchilar necha daqiqa kechikkanini o‘qib, faqat 10 daqiqadan ko‘p kechikishlarni chiqarishi kerak.
+< nums
+> список || ro‘yxatni
+t 5 12 0 30 ;; 10 ;; 11 15
+s
+def parse(text):
+    result = []
+    for part in text.split():
+        result.append(int(part))
+    return result
+
+def late(minutes):
+    result = []
+    for value in minutes:
+        if value > 10:
+            result.append(value)
+    return result
+
+print(late(parse(input())))
+@ task-07 | Отчёт учителя | O‘qituvchi hisoboti
+r Напишите функцию `count_passed(scores, minimum=60)`, которая считает баллы не меньше `minimum`, и функцию `report(count)`, которая возвращает строку в формате `Passed: <число>`.
+u `minimum` dan kam bo‘lmagan ballarni sanaydigan `count_passed(scores, minimum=60)` va `Passed: <son>` formatidagi satrni qaytaradigan `report(count)` funksiyalarini yozing.
+< Функция `count_passed()` принимает список баллов и порог, функция `report()` — количество. || `count_passed()` funksiyasi ballar ro‘yxati va chegarani, `report()` esa sonni oladi.
+> Функция `count_passed()` должна вернуть число, функция `report()` — строку. || `count_passed()` funksiyasi son, `report()` funksiyasi satr qaytarishi kerak.
+c print(report(count_passed([59, 60, 61]))) ;; print(report(count_passed([59, 60, 61], 50))) ;; print(count_passed([]))

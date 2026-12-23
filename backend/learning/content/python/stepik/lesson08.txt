@@ -1,0 +1,190 @@
+@ two-by-two | Пары чисел | Son juftliklari
+r выводит все пары чисел от 1 до `n`: сначала все пары, которые начинаются с 1, потом с 2 и так далее
+u 1 dan `n` gacha sonlarning barcha juftliklarini (avval 1 dan, keyin 2 dan boshlanadiganlarini va hokazo) chiqaradigan
+< n
+> пары, каждую на отдельной строке, числа через пробел || juftliklarni, har birini alohida qatorda, sonlar orasida bo‘shliq bilan
+! Используйте два вложенных цикла `for`. || Ikkita ichma-ich `for` siklidan foydalaning.
+t 2 ;; 1 ;; 3
+s
+n = int(input())
+for row in range(1, n + 1):
+    for column in range(1, n + 1):
+        print(row, column)
+@ three-by-two | Места в зале | Zaldagi joylar
+r выводит все места в зале: номер ряда и номер места // Сначала все места первого ряда, затем второго и так далее. В каждом ряду ровно 2 места.
+u Zaldagi barcha joylarni (qator va joy raqamini) chiqaradigan // Avval birinchi qatorning, keyin ikkinchisining joylari va hokazo. Har qatorda aynan 2 ta joy bor.
+< одно натуральное число — количество рядов || bitta natural son — qatorlar soni
+> номер ряда и номер места через пробел, каждое место на отдельной строке || qator va joy raqamini bo‘shliq bilan, har bir joyni alohida qatorda
+t 3 ;; 1 ;; 2
+s
+rows = int(input())
+for row in range(1, rows + 1):
+    for seat in range(1, 3):
+        print(row, seat)
+@ rectangle | Две строки звёзд | Ikki qator yulduz
+r выводит прямоугольник из звёздочек: 2 строки по `n` звёздочек
+u Yulduzchalardan to‘g‘ri to‘rtburchak (2 qator, har birida `n` ta yulduzcha) chiqaradigan
+< n
+> две строки из символов `*` без пробелов || `*` belgilaridan iborat ikki qatorni bo‘shliqsiz
+! Во внутреннем цикле пишите `print("*", end="")`, а после него — пустой `print()`, чтобы закончить строку. || Ichki siklda `print("*", end="")` yozing, undan keyin esa qatorni tugatish uchun bo‘sh `print()`.
+t 3 ;; 5 ;; 1
+s
+n = int(input())
+for row in range(2):
+    for column in range(n):
+        print("*", end="")
+    print()
+@ two-digits | Строки из цифр | Raqamli qatorlar
+r выводит две одинаковые строки, в каждой из которых подряд записаны числа от 1 до `n`
+u Har birida 1 dan `n` gacha sonlar ketma-ket yozilgan ikkita bir xil qatorni chiqaradigan
+< одно натуральное число `n`, не больше 9 || bitta natural son `n` (9 dan katta emas)
+> две строки, числа без пробелов || ikkita qatorni, sonlar orasida bo‘shliqsiz
+t 2 ;; 5 ;; 1
+s
+n = int(input())
+for row in range(2):
+    for number in range(1, n + 1):
+        print(number, end="")
+    print()
+@ three-stars | Лестница вложенными циклами | Ichma-ich siklli zina
+r выводит `n` строк: в первой одна звёздочка, во второй — две, в третьей — три и так далее
+u Birinchisida bitta, ikkinchisida ikkita, uchinchisida uchta yulduzcha va hokazo bo‘lgan `n` ta qatorni chiqaradigan
+< n
+> `n` строк из символов `*` || `*` belgilaridan iborat `n` ta qatorni
+! Количество повторений внутреннего цикла зависит от номера строки. || Ichki siklning takrorlar soni qator raqamiga bog‘liq.
+t 3 ;; 1 ;; 5
+s
+n = int(input())
+for row in range(1, n + 1):
+    for column in range(row):
+        print("*", end="")
+    print()
+@ n-triangle | Перевёрнутый треугольник | Teskari uchburchak
+r выводит треугольник из символов `#`: в первой строке `n` символов, в каждой следующей на один меньше
+u `#` belgilaridan uchburchak (birinchi qatorda `n` ta belgi, har keyingisida bittaga kam) chiqaradigan
+< n
+> `n` строк, в последней один символ || `n` ta qatorni (oxirgisida bitta belgi)
+! Решите задачу вложенными циклами. || Masalani ichma-ich sikllar bilan yeching.
+t 4 ;; 2 ;; 1
+s
+n = int(input())
+for row in range(n, 0, -1):
+    for column in range(row):
+        print("#", end="")
+    print()
+@ two-groups | Сумма каждой пары | Har bir juftlik yig‘indisi
+r считывает две группы по два числа и выводит сумму каждой группы
+u Ikki sondan iborat ikkita guruhni o‘qib, har bir guruh yig‘indisini chiqaradigan
+< + четыре целых числа, каждое на отдельной строке: сначала первая группа, затем вторая || to‘rtta butun son, har biri alohida qatorda: avval birinchi, keyin ikkinchi guruh
+> две суммы, каждую на отдельной строке || ikkita yig‘indini, har birini alohida qatorda
+! Перед внутренним циклом обнуляйте сумму. || Ichki sikldan oldin yig‘indini nolga tenglang.
+t 3\n4\n10\n20 ;; 0\n0\n5\n-5 ;; 1\n1\n1\n1
+@ group-count | Положительные в группах | Guruhlardagi musbatlar
+r считывает две группы по три числа и для каждой группы выводит, сколько в ней положительных чисел
+u Uch sondan iborat ikkita guruhni o‘qib, har bir guruhda nechta musbat son borligini chiqaradigan
+< + шесть целых чисел, каждое на отдельной строке: сначала первая группа, затем вторая || oltita butun son, har biri alohida qatorda: avval birinchi, keyin ikkinchi guruh
+> два числа, каждое на отдельной строке || ikkita sonni, har birini alohida qatorda
+t 1\n-2\n3\n0\n-1\n4 ;; 5\n5\n5\n-5\n-5\n-5 ;; 0\n0\n0\n1\n2\n0
+@ break-inner | Стоп на месте | Joyda to‘xtash
+r В зале 2 ряда по 4 места. Кассир перебирает места по порядку, но в каждом ряду останавливается, когда доходит до места `k`. Напишите программу, которая выводит все места до остановки.
+u Zalda 2 qator, har birida 4 ta joy bor. Kassir joylarni tartib bilan ko‘radi, lekin har qatorda `k`-joyga yetganda to‘xtaydi. To‘xtashgacha bo‘lgan barcha joylarni chiqaradigan dastur yozing.
+< одно целое число `k` от 2 до 4 || 2 dan 4 gacha bitta butun son `k`
+> номер ряда и номер места через пробел, каждое место на отдельной строке (само место `k` не выводится) || qator va joy raqamini bo‘shliq bilan, har birini alohida qatorda (`k`-joyning o‘zi chiqmaydi)
+! `break` останавливает только внутренний цикл. || `break` faqat ichki siklni to‘xtatadi.
+t 3 ;; 2 ;; 4
+s
+k = int(input())
+for row in range(1, 3):
+    for seat in range(1, 5):
+        if seat == k:
+            break
+        print(row, seat)
+@ skip-diagonal | Без одинаковых | Bir xillarsiz
+r выводит все пары чисел от 1 до `n`, кроме пар с одинаковыми числами
+u 1 dan `n` gacha sonlarning bir xil sonlidan boshqa barcha juftliklarini chiqaradigan
+< одно целое число `n`, не меньше 2 || bitta butun son `n` (2 dan kam emas)
+> пары, каждую на отдельной строке, числа через пробел || juftliklarni, har birini alohida qatorda, sonlar orasida bo‘shliq bilan
+! Используйте `continue`. || `continue` dan foydalaning.
+t 2 ;; 3 ;; 4
+s
+n = int(input())
+for row in range(1, n + 1):
+    for column in range(1, n + 1):
+        if row == column:
+            continue
+        print(row, column)
+@ table-values | Произведения ряда и колонки | Qator va ustun ko‘paytmasi
+r для каждого ряда и каждой колонки выводит произведение их номеров // Сначала весь первый ряд, затем второй и так далее.
+u Har bir qator va ustun uchun raqamlari ko‘paytmasini chiqaradigan // Avval butun birinchi qator, keyin ikkinchisi va hokazo.
+< + два натуральных числа, каждое на отдельной строке: количество рядов, затем количество колонок || ikkita natural son, har biri alohida qatorda: qatorlar soni, keyin ustunlar soni
+> произведения, каждое на отдельной строке || ko‘paytmalarni, har birini alohida qatorda
+t 2\n3 ;; 1\n4 ;; 3\n1
+s
+rows = int(input())
+columns = int(input())
+for row in range(1, rows + 1):
+    for column in range(1, columns + 1):
+        print(row * column)
+@ custom-rectangle | Прямоугольник по размерам | O‘lchamli to‘rtburchak
+r выводит прямоугольник из звёздочек с заданной высотой и шириной
+u Berilgan balandlik va enli yulduzchali to‘g‘ri to‘rtburchakni chiqaradigan
+< + два натуральных числа, каждое на отдельной строке: высота, затем ширина || ikkita natural son, har biri alohida qatorda: balandlik, keyin eni
+> прямоугольник из символов `*` без пробелов || `*` belgilaridan to‘rtburchakni bo‘shliqsiz
+! Решите задачу вложенными циклами, без умножения строк. || Masalani satrlarni ko‘paytirmasdan, ichma-ich sikllar bilan yeching.
+t 2\n4 ;; 1\n1 ;; 3\n2
+# HOMEWORK
+@ task-01 | Забор | Devor
+r рисует забор из символов `#` с заданной высотой и шириной
+u Berilgan balandlik va enli `#` belgilaridan devor chizadigan
+< + два натуральных числа, каждое на отдельной строке: высота, затем ширина || ikkita natural son, har biri alohida qatorda: balandlik, keyin eni
+> прямоугольник из символов `#` без пробелов || `#` belgilaridan to‘rtburchakni bo‘shliqsiz
+! Решите задачу вложенными циклами, без умножения строк. || Masalani satrlarni ko‘paytirmasdan, ichma-ich sikllar bilan yeching.
+t 2\n4 ;; 3\n3 ;; 1\n6
+@ task-02 | Квадратная таблица умножения | Kvadrat ko‘paytirish jadvali
+r выводит таблицу умножения размером `n` на `n`
+u `n` ga `n` o‘lchamli ko‘paytirish jadvalini chiqaradigan
+< одно натуральное число `n`, не больше 9 || bitta natural son `n` (9 dan katta emas)
+> `n` строк: в каждой `n` произведений, после каждого числа стоит пробел || `n` ta qatorni: har birida `n` ta ko‘paytma (har bir sondan keyin bo‘shliq turadi)
+t 3 ;; 2 ;; 5
+s
+n = int(input())
+for i in range(1, n + 1):
+    for j in range(1, n + 1):
+        print(i * j, end=" ")
+    print()
+@ task-03 | Треугольник чисел | Sonlar uchburchagi
+r выводит треугольник из чисел: в каждой строке записаны числа от 1 до номера этой строки
+u Har qatorida 1 dan shu qator raqamigacha sonlar yozilgan uchburchakni chiqaradigan
+< n
+> `n` строк, после каждого числа стоит пробел || `n` ta qatorni (har bir sondan keyin bo‘shliq turadi)
+t 3 ;; 1 ;; 5
+@ task-04 | Баллы по группам | Guruhlar bo‘yicha ballar
+r В двух группах по 3 ученика. Напишите программу, которая вычисляет сумму баллов каждой группы.
+u Ikki guruhda 3 tadan o‘quvchi bor. Har bir guruhning ballar yig‘indisini hisoblaydigan dastur yozing.
+< + шесть целых чисел — баллы, каждое на отдельной строке: сначала первая группа, затем вторая || oltita butun son — ballar, har biri alohida qatorda: avval birinchi, keyin ikkinchi guruh
+> две суммы, каждую на отдельной строке || ikkita yig‘indini, har birini alohida qatorda
+t 5\n4\n6\n8\n9\n7 ;; 10\n10\n10\n0\n0\n0 ;; 1\n2\n3\n4\n5\n6
+@ task-05 | Два кубика | Ikki kubik
+r Бросают два игровых кубика с числами от 1 до 6. Напишите программу, которая выводит все варианты, при которых сумма равна `s`.
+u 1 dan 6 gacha sonli ikkita o‘yin kubigi tashlanadi. Yig‘indisi `s` ga teng bo‘lgan barcha variantlarni chiqaradigan dastur yozing.
+< одно целое число `s` от 2 до 12 || 2 dan 12 gacha bitta butun son `s`
+> пары, каждую на отдельной строке: число на первом кубике, пробел, число на втором || juftliklarni, har birini alohida qatorda: birinchi kubikdagi son, bo‘shliq, ikkinchisidagi sonni
+t 4 ;; 12 ;; 7
+s
+s = int(input())
+for a in range(1, 7):
+    for b in range(1, 7):
+        if a + b == s:
+            print(a, b)
+@ task-06 | Билеты в кино | Kino chiptalari
+r печатает билеты на все места кинозала
+u Kinozaldagi barcha joylar uchun chipta chiqaradigan
+< + два натуральных числа, каждое на отдельной строке: количество рядов, затем количество мест в ряду || ikkita natural son, har biri alohida qatorda: qatorlar soni, keyin har qatordagi joylar soni
+> номер ряда и номер места через пробел, каждый билет на отдельной строке || qator va joy raqamini bo‘shliq bilan, har bir chiptani alohida qatorda
+t 2\n3 ;; 1\n2 ;; 3\n1
+@ task-07 | Пары с нужной суммой | Kerakli yig‘indili juftliklar
+r находит все пары чисел от 1 до `n`, сумма которых равна `total`
+u 1 dan `n` gacha sonlarning yig‘indisi `total` ga teng barcha juftliklarini topadigan
+< + два натуральных числа, каждое на отдельной строке: `n`, затем `total` || ikkita natural son, har biri alohida qatorda: `n`, keyin `total`
+> пары, каждую на отдельной строке, числа через пробел (если пар нет, ничего не выводится) || juftliklarni, har birini alohida qatorda, bo‘shliq bilan (juftlik bo‘lmasa, hech narsa chiqmaydi)
+t 3\n4 ;; 5\n10 ;; 2\n9

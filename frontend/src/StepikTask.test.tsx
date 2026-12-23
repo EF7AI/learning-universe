@@ -14,6 +14,11 @@ it('shows section headings, inline code and every test side by side',()=>{
  const rows=screen.getAllByRole('row').slice(1);expect(rows).toHaveLength(3);
  expect([...rows[0].querySelectorAll('pre')].map(p=>p.textContent)).toEqual(['17','18']);
 });
+it('shows function calls instead of input',()=>{
+ render(<TaskTests tests={[{call:'print(area(3, 4))',output:'12\n'}]} language="ru"/>);
+ expect(screen.getByRole('columnheader',{name:'Вызов функции'})).toBeTruthy();expect(screen.getByText('print(area(3, 4))')).toBeTruthy();
+ expect(screen.getByText(/под ней вставьте вызов/)).toBeTruthy();
+});
 it('exports every test to the document once',()=>{
  const lesson={slug:'python-lesson-02-tasks',subject:'python',title:'02 · Задачи',blocks:[{key:'task-01-instructions',kind:'theory',text:'Через год\n\n'+text,hint:'',code:'',visualization:'',config:{tests,stdin:'17\n',output:'18\n'}}]} as unknown as Lesson;
  const captions=taskPieces(lesson,'ru').flatMap(p=>p.kind==='code'?[p.caption]:[]);

@@ -1,0 +1,143 @@
+@ total | Сколько угодно чисел | Istalgancha son
+r =total(*numbers) возвращает сумму всех переданных чисел
+u Berilgan barcha sonlar yig‘indisini qaytaradigan
+< f *numbers:*int
+> ret одно число (без аргументов — `0`) || bitta sonni (argumentsiz — `0`)
+! Внутри функции `numbers` — это кортеж. || Funksiya ichida `numbers` — bu kortej.
+c print(total(2, 3, 4)) ;; print(total()) ;; print(total(100))
+@ product | Произведение аргументов | Argumentlar ko‘paytmasi
+r =multiply(*numbers) возвращает произведение всех переданных чисел
+u Berilgan barcha sonlar ko‘paytmasini qaytaradigan
+< f *numbers:*int
+> ret одно число (без аргументов — `1`) || bitta sonni (argumentsiz — `1`)
+c print(multiply(2, 3, 4)) ;; print(multiply()) ;; print(multiply(5, 0))
+@ student-total | Имя и баллы | Ism va ballar
+r =show_total(name, *scores) выводит имя ученика и сумму его баллов через пробел
+u O‘quvchi ismi va uning ballari yig‘indisini bo‘shliq bilan chiqaradigan
+< f name:str *scores:*int
+> out одну строку || bitta qatorni
+! Первый аргумент попадает в `name`, все остальные — в `scores`. || Birinchi argument `name` ga, qolganlarning hammasi `scores` ga tushadi.
+c show_total("Ali", 4, 5) ;; show_total("Malika") ;; show_total("Sam", 10, 20, 30)
+@ rest-count | Сколько лишних | Nechta ortiqcha
+r =rest_count(first, *rest) возвращает количество аргументов, переданных после первого
+u Birinchisidan keyin berilgan argumentlar sonini qaytaradigan
+< f first:any *rest:*any
+> ret одно число || bitta sonni
+c print(rest_count(10, 20, 30)) ;; print(rest_count(10)) ;; print(rest_count("a", "b"))
+@ details | Именованные данные | Nomlangan maʼlumotlar
+r =show(**details) выводит все переданные именованные аргументы: имя и значение через пробел
+u Berilgan barcha nomlangan argumentlarni — nomi va qiymatini bo‘shliq bilan chiqaradigan
+< f **details:**
+> out каждую пару на отдельной строке || har bir juftlikni alohida qatorda
+! Внутри функции `details` — это словарь. || Funksiya ichida `details` — bu lug‘at.
+c show(city="Samarkand", level="beginner") ;; show(age=18) ;; show(a=1, b=2, c=3)
+@ keyword-count | Сколько полей | Nechta maydon
+r =count_fields(**details) возвращает количество именованных аргументов
+u Nomlangan argumentlar sonini qaytaradigan
+< f **details:**
+> ret одно число || bitta sonni
+c print(count_fields(a=1, b=2)) ;; print(count_fields()) ;; print(count_fields(name="Ali", age=18, city="Khiva"))
+@ unpack-list | Распаковать список | Ro‘yxatni yoyish
+r Напишите функцию `total(*numbers)`, которая возвращает сумму переданных чисел. Программа должна считать числа в список и передать все его элементы в функцию с помощью `*`.
+u Berilgan sonlar yig‘indisini qaytaradigan `total(*numbers)` funksiyasini yozing. Dastur sonlarni ro‘yxatga o‘qib, uning barcha elementlarini `*` yordamida funksiyaga berishi kerak.
+< nums
+> одно число — сумму || bitta son — yig‘indini
+! Вызов выглядит так: `total(*values)`. || Chaqiruv shunday ko‘rinadi: `total(*values)`.
+t 4 5 6 ;; 10 ;; -1 1 7
+s
+def total(*numbers):
+    return sum(numbers)
+
+values = [int(part) for part in input().split()]
+print(total(*values))
+@ unpack-ordinary | Список в обычные параметры | Ro‘yxat oddiy parametrlarga
+r Напишите функцию `difference(first, second)`, которая возвращает разность двух чисел. Программа должна считать список из двух чисел и передать его в функцию с помощью `*`.
+u Ikki son ayirmasini qaytaradigan `difference(first, second)` funksiyasini yozing. Dastur ikki sondan iborat ro‘yxatni o‘qib, uni `*` yordamida funksiyaga berishi kerak.
+< одна строка — два целых числа через пробел || bitta qator — bo‘shliq bilan ajratilgan ikkita butun son
+> одно число: первое минус второе || bitta son: birinchisi minus ikkinchisini
+t 10 3 ;; 3 10 ;; 5 5
+s
+def difference(first, second):
+    return first - second
+
+values = [int(part) for part in input().split()]
+print(difference(*values))
+@ unpack-dict | Распаковать словарь | Lug‘atni yoyish
+r =greet(name, city) возвращает строку в формате `<имя>: <город>` // Проверьте, что функцию можно вызвать и с распаковкой словаря.
+u `<ism>: <shahar>` formatidagi satrni qaytaradigan // Funksiyani lug‘atni yoyib ham chaqirish mumkinligini tekshiring.
+< f name:str city:str
+> ret строку || satrni
+! `greet(**person)` передаёт значения словаря по именам ключей. || `greet(**person)` lug‘at qiymatlarini kalit nomlari bo‘yicha beradi.
+c person = {"city": "Samarkand", "name": "Ali"}\nprint(greet(**person)) ;; print(greet("Lola", "Khiva")) ;; person = {"name": "Sam", "city": "Paris"}\nprint(greet(**person))
+@ explicit-not-captured | Имя отдельно от остального | Ism qolganlaridan alohida
+r =profile(name, **details) выводит имя, а затем количество остальных полей
+u Ismni, keyin qolgan maydonlar sonini chiqaradigan
+< f name:str **details:**
+> out две строки || ikki qatorni
+! Аргумент `name` не попадает в `details`. || `name` argumenti `details` ga tushmaydi.
+c profile(name="Ali", city="Samarkand") ;; profile("Lola") ;; profile("Sam", age=9, city="Paris")
+@ keyword-option | Сумма с бонусом | Bonusli yig‘indi
+r =total(*numbers, bonus=0) возвращает сумму чисел плюс бонус
+u Sonlar yig‘indisiga bonusni qo‘shib qaytaradigan
+< f *numbers:*int bonus:int
+> ret одно число || bitta sonni
+! После `*numbers` параметр `bonus` можно передать только по имени. || `*numbers` dan keyin `bonus` parametrini faqat nomi bilan berish mumkin.
+c print(total(2, 3, bonus=5)) ;; print(total(2, 3)) ;; print(total(bonus=10))
+@ list-is-one | Список или его элементы | Ro‘yxatmi yoki elementlarimi
+r =inspect(*items) возвращает количество переданных аргументов // Сравните вызовы со звёздочкой и без неё.
+u Berilgan argumentlar sonini qaytaradigan // Yulduzchali va yulduzchasiz chaqiruvlarni solishtiring.
+< f *items:*any
+> ret одно число || bitta sonni
+! Список без `*` — это один аргумент. || `*` siz ro‘yxat — bitta argument.
+c print(inspect([2, 4, 6])) ;; print(inspect(*[2, 4, 6])) ;; print(inspect())
+# HOMEWORK
+@ task-01 | Счёт в кафе | Kafedagi hisob
+r =add_all(*numbers) складывает цены всех заказанных блюд
+u Buyurtma qilingan barcha taomlar narxini qo‘shadigan
+< f *numbers:*int
+> ret одно число || bitta sonni
+c print(add_all(1, 2, 3)) ;; print(add_all(10)) ;; print(add_all(15000, 8000, 12000, 5000))
+@ task-02 | Приглашения | Taklifnomalar
+r =invite(host, *guests) выводит строку `<хозяин> invites:`, а затем имена всех гостей
+u `<mezbon> invites:` qatorini, keyin barcha mehmonlar ismlarini chiqaradigan
+< f host:str *guests:*str
+> out первую строку и каждое имя на отдельной строке || birinchi qatorni va har bir ismni alohida qatorda
+c invite("Ali", "Bob", "Lola") ;; invite("Nora", "Sam") ;; invite("Aziz")
+@ task-03 | Анкета | Anketa
+r =profile(name, **info) выводит имя человека, а затем все сведения о нём в формате `<название>: <значение>`
+u Odam ismini, keyin u haqidagi barcha maʼlumotlarni `<nomi>: <qiymati>` formatida chiqaradigan
+< f name:str **info:**
+> out имя и каждое сведение на отдельной строке || ism va har bir maʼlumotni alohida qatorda
+c profile("Lola", age=15, city="Tashkent") ;; profile("Sam") ;; profile("Ali", job="teacher")
+@ task-04 | Объём коробки | Quti hajmi
+r Напишите функцию `box(width, height, depth)`, которая возвращает объём коробки. Программа должна считать три размера в список и вызвать функцию с распаковкой этого списка.
+u Quti hajmini qaytaradigan `box(width, height, depth)` funksiyasini yozing. Dastur uchta o‘lchamni ro‘yxatga o‘qib, funksiyani shu ro‘yxatni yoyib chaqirishi kerak.
+< одна строка — три целых числа через пробел || bitta qator — bo‘shliq bilan ajratilgan uchta butun son
+> одно число — объём || bitta son — hajmni
+! Объём равен произведению трёх размеров. || Hajm uchta o‘lcham ko‘paytmasiga teng.
+t 2 3 4 ;; 1 1 1 ;; 10 20 5
+s
+def box(width, height, depth):
+    return width * height * depth
+
+sizes = [int(part) for part in input().split()]
+print(box(*sizes))
+@ task-05 | Адрес сервера | Server manzili
+r =connect(host, port) возвращает адрес сервера в формате `<host>:<port>` // Настройки хранятся в словаре, поэтому проверяйте функцию вызовом с `**`.
+u Server manzilini `<host>:<port>` formatida qaytaradigan // Sozlamalar lug‘atda saqlanadi, shuning uchun funksiyani `**` bilan chaqirib tekshiring.
+< f host:str port:int
+> ret строку || satrni
+c settings = {"host": "localhost", "port": 8000}\nprint(connect(**settings)) ;; settings = {"port": 443, "host": "example.com"}\nprint(connect(**settings)) ;; print(connect("127.0.0.1", 5173))
+@ task-06 | Средняя скорость | O‘rtacha tezlik
+r =average(*numbers) вычисляет среднее арифметическое переданных чисел
+u Berilgan sonlarning o‘rta arifmetigini hisoblaydigan
+< f *numbers:*int
+> ret среднее, а если аргументов нет — `None` || o‘rtachani, argument bo‘lmasa `None`
+c print(average(2, 4, 6)) ;; print(average()) ;; print(average(60, 75))
+@ task-07 | Карточка пользователя | Foydalanuvchi kartasi
+r =card(name, **details) собирает словарь: ключ `name` с именем и все дополнительные поля
+u Ismli `name` kaliti va barcha qo‘shimcha maydonlardan lug‘at yig‘adigan
+< f name:str **details:**
+> ret словарь || lug‘atni
+! Дополнительные поля удобно добавить методом `update()`. || Qo‘shimcha maydonlarni `update()` metodi bilan qo‘shish qulay.
+c print(card("Ali", city="Samarkand")) ;; print(card("Lola")) ;; print(card("Sam", age=9, pet="cat"))

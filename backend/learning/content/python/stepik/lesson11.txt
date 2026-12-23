@@ -1,0 +1,193 @@
+@ three-names | Первый список | Birinchi ro‘yxat
+r считывает три имени, создаёт из них список и выводит этот список и его длину
+u Uchta ismni o‘qib, ulardan ro‘yxat tuzadigan va shu ro‘yxatni hamda uning uzunligini chiqaradigan
+< + три имени, каждое на отдельной строке || uchta ism, har biri alohida qatorda
+> две строки: список, затем его длину || ikki qator: ro‘yxat, keyin uning uzunligini
+! Список записывают в квадратных скобках: `[a, b, c]`. || Ro‘yxat kvadrat qavsda yoziladi: `[a, b, c]`.
+t Ali\nMalika\nTimur ;; Sam\nBob\nLola ;; Aziz\nAziz\nNora
+s
+a = input()
+b = input()
+c = input()
+names = [a, b, c]
+print(names)
+print(len(names))
+@ first-last | Края списка | Ro‘yxat chetlari
+r считывает слова и выводит первое и последнее из них
+u So‘zlarni o‘qib, ulardan birinchi va oxirgisini chiqaradigan
+< words
+> два слова, каждое на отдельной строке || ikkita so‘zni, har birini alohida qatorda
+! `split()` возвращает список. Последний элемент имеет индекс `-1`. || `split()` ro‘yxat qaytaradi. Oxirgi element indeksi `-1`.
+t red green blue ;; one two ;; cat
+s
+words = input().split()
+print(words[0])
+print(words[-1])
+@ slice-first-three | Первые три элемента | Birinchi uch element
+r считывает слова и выводит список из первых трёх
+u So‘zlarni o‘qib, birinchi uchtasidan iborat ro‘yxatni chiqaradigan
+< words
+> список || ro‘yxatni
+! Срез списка записывается так же, как срез строки. || Ro‘yxat kesimi satr kesimi kabi yoziladi.
+t red green blue black ;; one two ;; a b c d e
+s
+words = input().split()
+print(words[:3])
+@ slice-last-two | Последние два числа | Oxirgi ikki son
+r считывает числа, создаёт из них список целых чисел и выводит список из двух последних
+u Sonlarni o‘qib, butun sonlar ro‘yxatini tuzadigan va oxirgi ikkitasidan iborat ro‘yxatni chiqaradigan
+< nums
+> список || ro‘yxatni
+t 1 2 3 4 ;; 10 20 ;; 5 -7 0
+@ replace-middle | Замена среднего | O‘rtadagini almashtirish
+r Есть список `numbers = [10, 20, 30]`. Напишите программу, которая заменяет средний элемент списка на введённое число.
+u `numbers = [10, 20, 30]` ro‘yxati bor. Ro‘yxatning o‘rtadagi elementini kiritilgan songa almashtiradigan dastur yozing.
+< int
+> изменённый список || o‘zgargan ro‘yxatni
+! Элемент списка можно изменить по индексу: `numbers[1] = ...`. || Ro‘yxat elementini indeks orqali o‘zgartirish mumkin: `numbers[1] = ...`.
+t 99 ;; 0 ;; -5
+s
+numbers = [10, 20, 30]
+numbers[1] = int(input())
+print(numbers)
+@ increase-first | Увеличить первый | Birinchisini oshirish
+r Есть список `numbers = [5, 7]`. Напишите программу, которая увеличивает его первый элемент на введённое число.
+u `numbers = [5, 7]` ro‘yxati bor. Uning birinchi elementini kiritilgan songa oshiradigan dastur yozing.
+< int
+> изменённый список || o‘zgargan ro‘yxatni
+t 1 ;; 10 ;; -5
+s
+numbers = [5, 7]
+numbers[0] = numbers[0] + int(input())
+print(numbers)
+@ append-two | Добавить в конец | Oxiriga qo‘shish
+r Есть список `names = ["Ali"]`. Напишите программу, которая добавляет в конец списка два введённых имени.
+u `names = ["Ali"]` ro‘yxati bor. Ro‘yxat oxiriga kiritilgan ikkita ismni qo‘shadigan dastur yozing.
+< + два имени, каждое на отдельной строке || ikkita ism, har biri alohida qatorda
+> список из трёх имён || uchta ismdan iborat ro‘yxatni
+! Используйте метод `append()`. || `append()` metodidan foydalaning.
+t Malika\nTimur ;; Bob\nSam ;; Ali\nLola
+s
+names = ["Ali"]
+names.append(input())
+names.append(input())
+print(names)
+@ append-read | Список с нуля | Noldan ro‘yxat
+r создаёт пустой список, добавляет в него две введённые строки и выводит длину списка и сам список
+u Bo‘sh ro‘yxat yaratib, unga kiritilgan ikki satrni qo‘shadigan va ro‘yxat uzunligi hamda o‘zini chiqaradigan
+< + две строки, каждая на отдельной строке ввода || ikkita satr, har biri alohida qatorda
+> две строки: длину, затем список || ikki qator: uzunlik, keyin ro‘yxatni
+t HTML\nPython ;; red\nblue ;; I like\nto code
+@ n-values | Список из n чисел | n ta sondan ro‘yxat
+r считывает `n` чисел и собирает их в список
+u `n` ta sonni o‘qib, ularni ro‘yxatga yig‘adigan
+< nseq
+> список целых чисел || butun sonlar ro‘yxatini
+! Создайте пустой список до цикла, а внутри цикла используйте `append()`. || Sikldan oldin bo‘sh ro‘yxat yarating, sikl ichida `append()` dan foydalaning.
+t 3\n4\n-2\n8 ;; 1\n100 ;; 4\n0\n0\n1\n1
+@ one-line | Числа из одной строки | Bitta qatordan sonlar
+r считывает числа, записанные в одной строке, и собирает из них список целых чисел
+u Bitta qatorda yozilgan sonlarni o‘qib, ulardan butun sonlar ro‘yxatini tuzadigan
+< nums
+> список целых чисел || butun sonlar ro‘yxatini
+! После `split()` получаются строки: преобразуйте каждую в цикле. || `split()` dan keyin satrlar chiqadi: har birini siklda aylantiring.
+t 7 5 -1 ;; 10 ;; 3 3 3 3
+@ sum-list | Сумма списка циклом | Sikl bilan ro‘yxat yig‘indisi
+r считывает числа в список и находит их сумму с помощью цикла
+u Sonlarni ro‘yxatga o‘qib, ularning yig‘indisini sikl yordamida topadigan
+< nums
+> одно число — сумму || bitta son — yig‘indini
+! Решите задачу без функции `sum()`. || Masalani `sum()` funksiyasisiz yeching.
+t 3 5 7 ;; -1 1 ;; 100
+s
+numbers = []
+for part in input().split():
+    numbers.append(int(part))
+total = 0
+for number in numbers:
+    total += number
+print(total)
+@ positive-list | Новый список | Yangi ro‘yxat
+r считывает числа и собирает новый список, в котором остались только числа больше 10
+u Sonlarni o‘qib, faqat 10 dan katta sonlar qolgan yangi ro‘yxatni tuzadigan
+< nums
+> список чисел в исходном порядке || sonlar ro‘yxatini asl tartibda
+t 5 12 10 47 ;; 1 2 3 ;; 11 100
+s
+result = []
+for part in input().split():
+    number = int(part)
+    if number > 10:
+        result.append(number)
+print(result)
+@ values-and-total | Список и сумма | Ro‘yxat va yig‘indi
+r считывает числа, выводит список целых чисел и их сумму
+u Sonlarni o‘qib, butun sonlar ro‘yxatini va ularning yig‘indisini chiqaradigan
+< nums
+> две строки: список, затем сумму || ikki qator: ro‘yxat, keyin yig‘indini
+! Используйте функцию `sum()`. || `sum()` funksiyasidan foydalaning.
+t 4 6 2 ;; 10 -10 ;; 7
+@ safe-last | Последнее слово | Oxirgi so‘z
+r выводит последнее слово строки, а если слов нет — `Empty`
+u Satrning oxirgi so‘zini, so‘z bo‘lmasa `Empty` ni chiqaradigan
+< одна строка — слова через пробел, она может быть пустой || bitta qator — bo‘shliq bilan ajratilgan so‘zlar (u bo‘sh bo‘lishi mumkin)
+! Прежде чем обращаться к элементу, проверьте длину списка. || Elementga murojaat qilishdan oldin ro‘yxat uzunligini tekshiring.
+t  ;; I like Python ;; hello
+# HOMEWORK
+@ task-01 | Список покупок | Xaridlar ro‘yxati
+r составляет список покупок из трёх товаров
+u Uchta mahsulotdan xaridlar ro‘yxatini tuzadigan
+< + названия трёх товаров, каждое на отдельной строке || uchta mahsulot nomi, har biri alohida qatorda
+> список || ro‘yxatni
+! Начните с пустого списка и используйте цикл. || Bo‘sh ro‘yxatdan boshlang va sikldan foydalaning.
+t milk\nbread\ntea ;; rice\noil\nsalt ;; pen\npen\nbook
+@ task-02 | Средний балл группы | Guruhning o‘rtacha bali
+r вычисляет средний балл группы и округляет его до одного знака после точки
+u Guruhning o‘rtacha balini hisoblab, uni nuqtadan keyin bitta raqamgacha yaxlitlaydigan
+< одна строка — баллы учеников (целые числа) через пробел || bitta qator — bo‘shliq bilan ajratilgan o‘quvchilar ballari (butun sonlar)
+> одно число || bitta sonni
+! Среднее — это сумма, делённая на количество: используйте `sum()` и `len()`. || O‘rtacha — yig‘indining songa bo‘linmasi: `sum()` va `len()` dan foydalaning.
+t 5 4 3 5 4 ;; 5 5 5 ;; 3 4 4
+@ task-03 | Перенос урока | Darsni ko‘chirish
+r Уроки идут в дни `days = ["Mon", "Tue", "Wed"]`. Один день стал праздником. Напишите программу, которая заменяет этот день в списке на `"Holiday"`.
+u Darslar `days = ["Mon", "Tue", "Wed"]` kunlari bo‘ladi. Bir kun bayram bo‘lib qoldi. Ro‘yxatda shu kunni `"Holiday"` ga almashtiradigan dastur yozing.
+< одно целое число от 0 до 2 — индекс дня в списке || 0 dan 2 gacha bitta butun son — kunning ro‘yxatdagi indeksi
+> изменённый список || o‘zgargan ro‘yxatni
+t 1 ;; 0 ;; 2
+s
+days = ["Mon", "Tue", "Wed"]
+index = int(input())
+days[index] = "Holiday"
+print(days)
+@ task-04 | Лучший и худший результат | Eng yaxshi va eng yomon natija
+r находит лучший и худший результаты соревнования
+u Musobaqaning eng yaxshi va eng yomon natijalarini topadigan
+< nums
+> два числа, каждое на отдельной строке: наибольшее, затем наименьшее || ikkita sonni, har birini alohida qatorda: eng kattasi, keyin eng kichigini
+! Используйте функции `max()` и `min()`. || `max()` va `min()` funksiyalaridan foydalaning.
+t 7 2 15 9 ;; 4 ;; -3 -10 0
+@ task-05 | Длинные имена | Uzun ismlar
+r выбирает из списка имена, в которых больше 4 букв
+u Ro‘yxatdan 4 harfdan uzun ismlarni tanlaydigan
+< одна строка — имена через пробел || bitta qator — bo‘shliq bilan ajratilgan ismlar
+> подходящие имена, каждое на отдельной строке || mos ismlarni, har birini alohida qatorda
+t Ali Malika Bob Timur ;; Sam Lola ;; Aziza Nora Kamila
+@ task-06 | Перепад температуры | Harorat farqi
+r определяет, на сколько градусов самая высокая температура дня больше самой низкой
+u Kunning eng yuqori harorati eng pastidan necha darajaga katta ekanini aniqlaydigan
+< nums
+> одно число — разницу || bitta son — farqni
+t 2 10 4 ;; -5 5 ;; 20 20
+@ task-07 | Без нулей | Nollarsiz
+r убирает из ряда чисел все нули
+u Sonlar qatoridan barcha nollarni olib tashlaydigan
+< nums
+> список оставшихся чисел в исходном порядке || qolgan sonlar ro‘yxatini asl tartibda
+t -2 3 0 5 ;; 0 0 ;; 7 0 7
+s
+result = []
+for part in input().split():
+    number = int(part)
+    if number != 0:
+        result.append(number)
+print(result)

@@ -1,0 +1,225 @@
+@ read-text | Прочитать файл | Faylni o‘qish
+r В файле `notes.txt` записаны имена, каждое на отдельной строке. Напишите программу, которая выводит содержимое файла целиком.
+u `notes.txt` faylida ismlar yozilgan, har biri alohida qatorda. Fayl mazmunini to‘liq chiqaradigan dastur yozing.
+> содержимое файла без лишней пустой строки в конце || fayl mazmunini oxirida ortiqcha bo‘sh qatorsiz
+! Откройте файл через `with open(...)`, прочитайте методом `read()` и выведите с `end=""`. || Faylni `with open(...)` orqali oching, `read()` bilan o‘qing va `end=""` bilan chiqaring.
+@ read-lines | Сколько строк в файле | Faylda nechta qator
+r В файле `notes.txt` записаны имена, каждое на отдельной строке. Напишите программу, которая считает, сколько в файле строк.
+u `notes.txt` faylida ismlar yozilgan, har biri alohida qatorda. Faylda nechta qator borligini sanaydigan dastur yozing.
+> одно число || bitta sonni
+! Файл можно перебирать циклом `for`: каждый шаг — одна строка. || Faylni `for` sikli bilan aylanish mumkin: har qadam — bitta qator.
+@ write-read | Записать и прочитать | Yozish va o‘qish
+r записывает введённую строку в файл `result.txt`, а затем открывает файл снова и выводит его содержимое
+u Kiritilgan satrni `result.txt` fayliga yozib, keyin faylni qayta ochadigan va mazmunini chiqaradigan
+< line
+> содержимое файла || fayl mazmunini
+! Для записи нужен режим `"w"`, для чтения — `"r"`. || Yozish uchun `"w"`, o‘qish uchun `"r"` rejimi kerak.
+t Hello ;; I like Python ;; 12345
+s
+with open("result.txt", "w", encoding="utf-8") as file:
+    file.write(input())
+with open("result.txt", "r", encoding="utf-8") as file:
+    print(file.read())
+@ unicode | Русские буквы и смайлики | Kirill harflari va smayliklar
+r записывает введённую строку три раза в файл `greeting.txt`, каждый раз с новой строки, а затем читает файл и выводит его содержимое
+u Kiritilgan satrni `greeting.txt` fayliga uch marta, har safar yangi qatordan yozib, keyin faylni o‘qib, mazmunini chiqaradigan
+< одна строка, в ней могут быть любые символы || bitta qator (unda istalgan belgilar bo‘lishi mumkin)
+> три одинаковые строки || uchta bir xil qatorni
+! Всегда указывайте `encoding="utf-8"`, а перевод строки `\n` метод `write()` сам не добавляет. || Doim `encoding="utf-8"` ni ko‘rsating, `\n` qator ko‘chirishni esa `write()` o‘zi qo‘shmaydi.
+t Hello, 🌍! ;; Привет ;; Oʻzbekiston
+s
+text = input()
+with open("greeting.txt", "w", encoding="utf-8") as file:
+    for i in range(3):
+        file.write(text + "\n")
+with open("greeting.txt", "r", encoding="utf-8") as file:
+    print(file.read(), end="")
+@ append-name | Дописать в конец | Oxiriga qo‘shib yozish
+r В файле `notes.txt` записаны имена, каждое на отдельной строке. Напишите программу, которая дописывает в конец файла введённое имя и выводит всё содержимое файла.
+u `notes.txt` faylida ismlar yozilgan, har biri alohida qatorda. Fayl oxiriga kiritilgan ismni qo‘shib yozadigan va faylning butun mazmunini chiqaradigan dastur yozing.
+< одна строка — имя || bitta qator — ism
+> все имена, каждое на отдельной строке || barcha ismlarni, har birini alohida qatorda
+! Режим `"a"` дописывает в конец и не стирает файл. || `"a"` rejimi oxiriga qo‘shib yozadi va faylni o‘chirmaydi.
+t Timur ;; Lola ;; Sam
+s
+with open("notes.txt", "a", encoding="utf-8") as file:
+    file.write(input() + "\n")
+with open("notes.txt", "r", encoding="utf-8") as file:
+    print(file.read(), end="")
+@ overwrite | Стереть и записать заново | O‘chirib, qaytadan yozish
+r В файле `notes.txt` уже записаны имена. Напишите программу, которая заменяет всё содержимое файла введённой строкой и выводит новое содержимое.
+u `notes.txt` faylida ismlar yozilgan. Faylning butun mazmunini kiritilgan satr bilan almashtirib, yangi mazmunni chiqaradigan dastur yozing.
+< line
+> только новую строку: старых имён быть не должно || faqat yangi satrni (eski ismlar bo‘lmasligi kerak)
+! Режим `"w"` стирает старое содержимое. || `"w"` rejimi eski mazmunni o‘chiradi.
+t New ;; Hello file ;; 2026
+s
+with open("notes.txt", "w", encoding="utf-8") as file:
+    file.write(input())
+with open("notes.txt", "r", encoding="utf-8") as file:
+    print(file.read())
+@ load-profile | Прочитать JSON | JSON o‘qish
+r В файле `profile.json` записан ученик: ключ `name` — имя, ключ `scores` — список баллов. Напишите программу, которая выводит имя и сумму баллов.
+u `profile.json` faylida o‘quvchi yozilgan: `name` kaliti — ism, `scores` kaliti — ballar ro‘yxati. Ism va ballar yig‘indisini chiqaradigan dastur yozing.
+> две строки: имя, затем сумму || ikki qator: ism, keyin yig‘indini
+! Импортируйте модуль `json`. Функция `json.load(file)` вернёт словарь. || `json` modulini import qiling. `json.load(file)` funksiyasi lug‘at qaytaradi.
+@ json-types | Значения JSON в Python | Python da JSON qiymatlari
+r Загрузите словарь из файла `profile.json` и выведите значение по введённому ключу и тип этого значения.
+u `profile.json` faylidan lug‘atni yuklang va kiritilgan kalit bo‘yicha qiymatni hamda shu qiymat turini chiqaring.
+< один из ключей: `name`, `scores`, `active` или `comment` || kalitlardan biri: `name`, `scores`, `active` yoki `comment`
+> две строки: значение, затем его тип || ikki qator: qiymat, keyin uning turini
+! `true` из JSON становится `True`, а `null` — `None`. || JSON dagi `true` `True` ga, `null` esa `None` ga aylanadi.
+t active ;; comment ;; scores
+s
+import json
+
+with open("profile.json", "r", encoding="utf-8") as file:
+    profile = json.load(file)
+value = profile[input()]
+print(value)
+print(type(value))
+@ dump-load | Сохранить словарь | Lug‘atni saqlash
+r считывает имя и баллы, сохраняет их в файл `student.json` как словарь с ключами `name` и `scores`, а затем загружает файл и выводит имя и среднее арифметическое баллов
+u Ism va ballarni o‘qib, ularni `name` va `scores` kalitli lug‘at sifatida `student.json` fayliga saqlaydigan, keyin faylni yuklab, ism va ballar o‘rtachasini chiqaradigan
+< + две строки: имя, затем баллы (целые числа) через пробел || ikki qator: ism, keyin bo‘shliq bilan ajratilgan ballar (butun sonlar)
+> две строки: имя, затем среднее || ikki qator: ism, keyin o‘rtachani
+! `json.dump(данные, файл)` сохраняет, `json.load(файл)` загружает. || `json.dump(maʼlumot, fayl)` saqlaydi, `json.load(fayl)` yuklaydi.
+t Malika\n90 100 ;; Ali\n5 ;; Sam\n3 4 5 4
+s
+import json
+
+student = {"name": input(), "scores": [int(part) for part in input().split()]}
+with open("student.json", "w", encoding="utf-8") as file:
+    json.dump(student, file, ensure_ascii=False, indent=2)
+with open("student.json", "r", encoding="utf-8") as file:
+    restored = json.load(file)
+print(restored["name"])
+print(sum(restored["scores"]) / len(restored["scores"]))
+@ list-json | Список в JSON | JSON dagi ro‘yxat
+r считывает числа, сохраняет их списком в файл `numbers.json`, затем загружает файл и выводит список и сумму чисел
+u Sonlarni o‘qib, ularni ro‘yxat sifatida `numbers.json` fayliga saqlaydigan, keyin faylni yuklab, ro‘yxat va sonlar yig‘indisini chiqaradigan
+< nums
+> две строки: список, затем сумму || ikki qator: ro‘yxat, keyin yig‘indini
+! В JSON можно хранить не только словарь, но и список. || JSON da faqat lug‘at emas, ro‘yxat ham saqlash mumkin.
+t 1 2 3 ;; 10 ;; -5 5
+s
+import json
+
+with open("numbers.json", "w", encoding="utf-8") as file:
+    json.dump([int(part) for part in input().split()], file)
+with open("numbers.json", "r", encoding="utf-8") as file:
+    numbers = json.load(file)
+print(numbers)
+print(sum(numbers))
+@ missing | Файла нет | Fayl yo‘q
+r пытается прочитать файл `absent.txt`, которого не существует // Вместо ошибки программа выводит слово `Missing`.
+u Mavjud bo‘lmagan `absent.txt` faylini o‘qishga urinadigan // Xato o‘rniga dastur `Missing` so‘zini chiqaradi.
+! Поймайте ошибку `FileNotFoundError`. || `FileNotFoundError` xatosini ushlang.
+@ invalid-json | Испорченный JSON | Buzilgan JSON
+r Файл `broken.json` записан с ошибкой, и прочитать его как JSON нельзя. Напишите программу, которая пытается загрузить файл и вместо ошибки выводит `Invalid JSON`.
+u `broken.json` fayli xato yozilgan, uni JSON sifatida o‘qib bo‘lmaydi. Faylni yuklashga urinib, xato o‘rniga `Invalid JSON` chiqaradigan dastur yozing.
+! Поймайте ошибку `json.JSONDecodeError`. || `json.JSONDecodeError` xatosini ushlang.
+# HOMEWORK
+@ task-01 | Записка | Eslatma
+r Напишите программу, которая сохраняет записку в файл `note.txt`, затем открывает файл для чтения и выводит длину записки и её текст.
+u Eslatmani `note.txt` fayliga saqlaydigan, keyin faylni o‘qish uchun ochib, eslatma uzunligi va matnini chiqaradigan dastur yozing.
+< одна строка — текст записки || bitta qator — eslatma matni
+> две строки: количество символов, затем текст || ikki qator: belgilar soni, keyin matnni
+t Hello file ;; Buy milk ;; Call Ali at 5
+s
+with open("note.txt", "w", encoding="utf-8") as file:
+    file.write(input())
+
+with open("note.txt", encoding="utf-8") as file:
+    text = file.read()
+print(len(text))
+print(text)
+@ task-02 | Дневник | Kundalik
+r Напишите программу, которая записывает в файл `diary.txt` первую запись, затем открывает файл ещё раз и дописывает вторую. После этого программа читает файл и выводит записи с номерами.
+u `diary.txt` fayliga birinchi yozuvni yozadigan, keyin faylni yana ochib, ikkinchisini qo‘shib yozadigan dastur yozing. Shundan keyin dastur faylni o‘qib, yozuvlarni raqamlari bilan chiqaradi.
+< + две строки — две записи || ikki qator — ikkita yozuv
+> две строки в формате `<номер>. <запись>` || `<raqam>. <yozuv>` formatidagi ikki qatorni
+! Для второй записи нужен режим `"a"`. Перевод строки в конце убирает `strip()`. || Ikkinchi yozuv uchun `"a"` rejimi kerak. Oxiridagi qator ko‘chirishni `strip()` olib tashlaydi.
+t first\nsecond ;; Woke up\nWent to school ;; a\nb
+s
+with open("diary.txt", "w", encoding="utf-8") as file:
+    file.write(input() + "\n")
+
+with open("diary.txt", "a", encoding="utf-8") as file:
+    file.write(input() + "\n")
+
+number = 1
+with open("diary.txt", encoding="utf-8") as file:
+    for line in file:
+        print(f"{number}. {line.strip()}")
+        number += 1
+@ task-03 | Словарь в строку JSON | Lug‘atdan JSON satriga
+r =to_json(name, score) создаёт словарь с ключами `name` и `score` и превращает его в строку JSON
+u `name` va `score` kalitli lug‘at yaratib, uni JSON satriga aylantiradigan
+< f name:str score:int
+> ret строку JSON || JSON satrini
+! Используйте `json.dumps()`. || `json.dumps()` dan foydalaning.
+c print(to_json("Ali", 90)) ;; print(to_json("Lola", 0)) ;; print(to_json("Sam", 100))
+s
+import json
+
+def to_json(name, score):
+    return json.dumps({"name": name, "score": score})
+@ task-04 | Заказ с сайта | Saytdan buyurtma
+r Сайт прислал заказ строкой JSON: названия товаров и их цены. Напишите функцию `order_total(text)`, которая возвращает сумму заказа.
+u Sayt buyurtmani JSON satri sifatida yubordi: mahsulot nomlari va narxlari. Buyurtma summasini qaytaradigan `order_total(text)` funksiyasini yozing.
+< f text:str
+> ret одно число || bitta sonni
+! `json.loads()` превращает строку JSON в словарь. || `json.loads()` JSON satrini lug‘atga aylantiradi.
+c print(order_total('{"tea": 5, "cake": 12}')) ;; print(order_total('{"book": 100}')) ;; print(order_total('{}'))
+s
+import json
+
+def order_total(text):
+    prices = json.loads(text)
+    return sum(prices.values())
+@ task-05 | Список дел | Ishlar ro‘yxati
+r Напишите программу, которая сохраняет список дел в файл `tasks.json`, затем загружает его и выводит количество дел и последнее дело.
+u Ishlar ro‘yxatini `tasks.json` fayliga saqlaydigan, keyin uni yuklab, ishlar soni va oxirgi ishni chiqaradigan dastur yozing.
+< одна строка — дела через пробел (каждое дело — одно слово) || bitta qator — bo‘shliq bilan ajratilgan ishlar (har bir ish — bitta so‘z)
+> две строки: количество, затем последнее дело || ikki qator: soni, keyin oxirgi ishni
+t read code ;; sleep ;; cook clean study rest
+s
+import json
+
+with open("tasks.json", "w", encoding="utf-8") as file:
+    json.dump(input().split(), file)
+
+with open("tasks.json", encoding="utf-8") as file:
+    tasks = json.load(file)
+print(len(tasks))
+print(tasks[-1])
+@ task-06 | Отчёт о продажах | Savdo hisoboti
+r Напишите программу, которая создаёт словарь с именем продавца (`name`) и суммой его продаж (`total`), сохраняет словарь в файл `report.json`, затем загружает файл и выводит отчёт.
+u Sotuvchi ismi (`name`) va uning savdolari yig‘indisi (`total`) bilan lug‘at yaratadigan, uni `report.json` fayliga saqlaydigan, keyin faylni yuklab, hisobotni chiqaradigan dastur yozing.
+< + две строки: имя, затем продажи (целые числа) через пробел || ikki qator: ism, keyin bo‘shliq bilan ajratilgan savdolar (butun sonlar)
+> имя и сумму через пробел || ism va yig‘indini bo‘shliq bilan
+t Ali\n4 5 3 ;; Lola\n1000 ;; Sam\n0 0
+s
+import json
+
+report = {"name": input(), "total": sum([int(part) for part in input().split()])}
+with open("report.json", "w", encoding="utf-8") as file:
+    json.dump(report, file)
+with open("report.json", "r", encoding="utf-8") as file:
+    restored = json.load(file)
+print(restored["name"], restored["total"])
+@ task-07 | Журнал событий | Voqealar jurnali
+r В файле `log.txt` уже записана строка `Start`. Напишите программу, которая дописывает в файл введённое событие, а затем выводит количество строк и последнюю строку файла.
+u `log.txt` faylida `Start` qatori yozilgan. Faylga kiritilgan voqeani qo‘shib yozadigan, keyin qatorlar soni va faylning oxirgi qatorini chiqaradigan dastur yozing.
+< одна строка — событие || bitta qator — voqea
+> две строки: количество строк, затем последнюю строку || ikki qator: qatorlar soni, keyin oxirgi qatorni
+! Строку `Start` не стирайте. Список строк возвращает метод `readlines()`. || `Start` qatorini o‘chirmang. Qatorlar ro‘yxatini `readlines()` metodi qaytaradi.
+t Done ;; User logged in ;; Error 404
+s
+with open("log.txt", "a", encoding="utf-8") as file:
+    file.write(input() + "\n")
+with open("log.txt", "r", encoding="utf-8") as file:
+    lines = file.readlines()
+print(len(lines))
+print(lines[-1].strip())

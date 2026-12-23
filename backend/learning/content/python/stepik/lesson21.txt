@@ -1,0 +1,210 @@
+@ bad-number | Программа не падает | Dastur to‘xtab qolmaydi
+r преобразует введённую строку в целое число // Если это невозможно, программа выводит `Invalid`. В конце программа всегда выводит `Done`.
+u Kiritilgan satrni butun songa aylantiradigan // Buning iloji bo‘lmasa, dastur `Invalid` chiqaradi. Oxirida dastur doim `Done` chiqaradi.
+< line
+! Опасную строку поместите в `try`, а ошибку поймайте с помощью `except ValueError`. || Xavfli qatorni `try` ichiga qo‘ying, xatoni esa `except ValueError` bilan ushlang.
+t bad ;; 12 ;; 3.5
+s
+try:
+    number = int(input())
+except ValueError:
+    print("Invalid")
+print("Done")
+@ good-number | Число или Invalid | Son yoki Invalid
+r выводит введённое число, увеличенное на 1 // Если введено не целое число, программа выводит `Invalid`.
+u Kiritilgan sonni 1 ga oshirib chiqaradigan // Butun son kiritilmasa, dastur `Invalid` chiqaradi.
+< line
+t 12 ;; twelve ;; -1
+s
+try:
+    number = int(input())
+    print(number + 1)
+except ValueError:
+    print("Invalid")
+@ skipped | Что пропускается | Nima o‘tkazib yuboriladi
+r по порядку выводит `Before`, затем в блоке `try` преобразует строку в целое число и выводит `Converted`, а после всей конструкции выводит `After` // Если преобразовать не удалось, вместо `Converted` программа выводит `Invalid`.
+u Tartib bilan `Before` ni chiqaradigan, keyin `try` blokida satrni butun songa aylantirib `Converted` ni, butun konstruksiyadan keyin esa `After` ni chiqaradigan // Aylantirib bo‘lmasa, dastur `Converted` o‘rniga `Invalid` chiqaradi.
+< line
+! После ошибки оставшиеся строки блока `try` не выполняются. || Xatodan keyin `try` blokining qolgan qatorlari bajarilmaydi.
+t x ;; 7 ;; 1 000
+s
+print("Before")
+try:
+    int(input())
+    print("Converted")
+except ValueError:
+    print("Invalid")
+print("After")
+@ float-text | Нужно дробное число | Kasr son kerak
+r считывает вес посылки и выводит его, увеличенный в 2 раза // Если введено не число, программа выводит `Need number`.
+u Posilka vaznini o‘qib, 2 baravar oshirib chiqaradigan // Son kiritilmasa, dastur `Need number` chiqaradi.
+< line
+! `float()` принимает и `3.5`, и `3`, а запятую не понимает. || `float()` `3.5` ni ham, `3` ni ham qabul qiladi, vergulni esa tushunmaydi.
+t 3.5 ;; 3,5 ;; 4
+s
+try:
+    print(float(input()) * 2)
+except ValueError:
+    print("Need number")
+@ zero | Две разные ошибки | Ikki xil xato
+r делит число `10` на введённое число
+u `10` sonini kiritilgan songa bo‘ladigan
+< line
+> результат деления; `Invalid`, если введено не целое число; `Zero`, если введён ноль || bo‘lish natijasini; butun son kiritilmasa `Invalid`; nol kiritilsa `Zero`
+! Нужны два обработчика: `ValueError` и `ZeroDivisionError`. || Ikkita ishlovchi kerak: `ValueError` va `ZeroDivisionError`.
+t 0 ;; 4 ;; bad
+s
+try:
+    print(10 / int(input()))
+except ValueError:
+    print("Invalid")
+except ZeroDivisionError:
+    print("Zero")
+@ bad-divisor | Деление двух чисел | Ikki sonni bo‘lish
+r считывает два числа и выводит целую часть от деления первого на второе
+u Ikki sonni o‘qib, birinchisini ikkinchisiga bo‘lishning butun qismini chiqaradigan
+< + две строки ввода || ikkita qator
+> результат деления; `Invalid`, если хотя бы одна строка — не целое число; `Zero`, если делить нужно на ноль || bo‘lish natijasini; kamida bitta qator butun son bo‘lmasa `Invalid`; nolga bo‘lish kerak bo‘lsa `Zero`
+t 17\n5 ;; 17\nfive ;; 17\n0
+s
+try:
+    first = int(input())
+    second = int(input())
+    print(first // second)
+except ValueError:
+    print("Invalid")
+except ZeroDivisionError:
+    print("Zero")
+@ caller | Ошибка внутри функции | Funksiya ichidagi xato
+r =safe_int(text) превращает строку в целое число // Если это невозможно, функция возвращает `None`.
+u Satrni butun songa aylantiradigan // Buning iloji bo‘lmasa, funksiya `None` qaytaradi.
+< f text:str
+> ret число или `None` || son yoki `None`
+c print(safe_int("x")) ;; print(safe_int("25")) ;; print(safe_int(""))
+s
+def safe_int(text):
+    try:
+        return int(text)
+    except ValueError:
+        return None
+@ error-name | Имя ошибки | Xato nomi
+r пытается преобразовать введённую строку в целое число и выводит само число или имя возникшей ошибки
+u Kiritilgan satrni butun songa aylantirishga urinib, sonning o‘zini yoki yuzaga kelgan xato nomini chiqaradigan
+< line
+! Поймайте ошибку так: `except ValueError as error`. Имя — `type(error).__name__`. || Xatoni shunday ushlang: `except ValueError as error`. Nomi — `type(error).__name__`.
+t x ;; 8 ;; 2.5
+s
+try:
+    print(int(input()))
+except ValueError as error:
+    print(type(error).__name__)
+@ attempts | Первое число в списке | Ro‘yxatdagi birinchi son
+r =first_number(texts) перебирает строки списка и находит первую, которая записывает целое число
+u Ro‘yxat satrlarini aylanib, butun son yozilgan birinchisini topadigan
+< f texts:words
+> ret это число, а если его нет — `None` || shu sonni, u bo‘lmasa `None`
+! При ошибке переходите к следующей строке с помощью `continue`. || Xato bo‘lsa, `continue` yordamida keyingi satrga o‘ting.
+c print(first_number(["x", "7"])) ;; print(first_number(["a", "b"])) ;; print(first_number(["3", "4"]))
+s
+def first_number(texts):
+    for text in texts:
+        try:
+            number = int(text)
+        except ValueError:
+            continue
+        return number
+    return None
+@ prepared-input | Спрашивать до успеха | Muvaffaqiyatgacha so‘rash
+r считывает строки, пока не встретится целое число // На каждую неудачную попытку программа выводит `Retry`, а в конце — само число.
+u Butun son uchraguncha satrlarni o‘qiydigan // Har bir muvaffaqiyatsiz urinishga dastur `Retry`, oxirida esa sonning o‘zini chiqaradi.
+< + строки, каждая на отдельной строке ввода, последняя — целое число || satrlar, har biri alohida qatorda (oxirgisi — butun son)
+! Используйте `while True`, `continue` и `break`. || `while True`, `continue` va `break` dan foydalaning.
+t x\n7 ;; 10 ;; one\n2.5\n3
+@ missing-key | Нет такого ключа | Bunday kalit yo‘q
+r Есть словарь `record = {"name": "Ali", "age": 18}`. Напишите программу, которая выводит значение по введённому ключу.
+u `record = {"name": "Ali", "age": 18}` lug‘ati bor. Kiritilgan kalit bo‘yicha qiymatni chiqaradigan dastur yozing.
+< одно слово — ключ || bitta so‘z — kalit
+> значение, а если ключа нет — `Missing` || qiymatni, kalit bo‘lmasa `Missing`
+! Поймайте ошибку `KeyError`. || `KeyError` xatosini ushlang.
+t score ;; name ;; age
+s
+record = {"name": "Ali", "age": 18}
+try:
+    print(record[input()])
+except KeyError:
+    print("Missing")
+@ index | Вне списка | Ro‘yxatdan tashqarida
+r Есть список `values = [10, 20, 30]`. Напишите программу, которая выводит элемент с введённым индексом.
+u `values = [10, 20, 30]` ro‘yxati bor. Kiritilgan indeksli elementni chiqaradigan dastur yozing.
+< int
+> элемент, а если такого индекса нет — `Outside` || elementni, bunday indeks bo‘lmasa `Outside`
+! Поймайте ошибку `IndexError`. || `IndexError` xatosini ushlang.
+t 5 ;; 0 ;; -1
+s
+values = [10, 20, 30]
+try:
+    print(values[int(input())])
+except IndexError:
+    print("Outside")
+# HOMEWORK
+@ task-01 | Безопасный ввод возраста | Yoshni xavfsiz kiritish
+r спрашивает возраст и выводит, сколько лет человеку будет через год // Если введено не целое число, программа напоминает, что нужно число.
+u Yoshni so‘rab, bir yildan keyin odam necha yoshda bo‘lishini chiqaradigan // Butun son kiritilmasa, dastur son kerakligini eslatadi.
+< line
+> возраст через год или `Enter a number` || bir yildan keyingi yosh yoki `Enter a number`
+t twenty ;; 20 ;; 17.5
+@ task-02 | Делим пиццу | Pitsani bo‘lamiz
+r Несколько друзей делят кусочки пиццы поровну. Напишите программу, которая вычисляет, сколько кусочков достанется каждому.
+u Bir necha do‘st pitsa bo‘laklarini teng bo‘ladi. Har biriga necha bo‘lak tegishini hisoblaydigan dastur yozing.
+< + два целых числа, каждое на отдельной строке: количество кусочков, затем количество друзей || ikkita butun son, har biri alohida qatorda: bo‘laklar soni, keyin do‘stlar soni
+> результат деления, а если друзей ноль — `Cannot divide by zero` || bo‘lish natijasini, do‘stlar nol bo‘lsa `Cannot divide by zero`
+t 10\n0 ;; 8\n4 ;; 9\n2
+@ task-03 | Цвет по номеру | Raqam bo‘yicha rang
+r Есть список `colors = ["red", "green", "blue"]`. Напишите программу, которая выводит цвет по его индексу.
+u `colors = ["red", "green", "blue"]` ro‘yxati bor. Rangni indeksi bo‘yicha chiqaradigan dastur yozing.
+< int
+> цвет, а если такого индекса нет — `No such color` || rangni, bunday indeks bo‘lmasa `No such color`
+t 5 ;; 1 ;; 2
+@ task-04 | Сто разделить на число | Yuzni songa bo‘lish
+r Приз в 100 монет делят между победителями. Напишите программу, которая вычисляет долю каждого и не падает при неправильном вводе.
+u 100 tangalik mukofot g‘oliblar orasida bo‘linadi. Har birining ulushini hisoblaydigan va noto‘g‘ri kiritishda to‘xtab qolmaydigan dastur yozing.
+< одна строка — количество победителей || bitta qator — g‘oliblar soni
+> долю; `Not a number`, если введено не целое число; `Zero`, если победителей ноль || ulushni; butun son kiritilmasa `Not a number`; g‘oliblar nol bo‘lsa `Zero`
+t 0 ;; 4 ;; many
+@ task-05 | Сумма корректных значений | To‘g‘ri qiymatlar yig‘indisi
+r Датчик записывает числа, но иногда ошибается и пишет текст. Напишите программу, которая складывает только целые числа, а остальное пропускает.
+u Datchik sonlarni yozadi, lekin baʼzan xato qilib matn yozadi. Faqat butun sonlarni qo‘shib, qolganini o‘tkazib yuboradigan dastur yozing.
+< одна строка — значения через пробел || bitta qator — bo‘shliq bilan ajratilgan qiymatlar
+> одно число — сумму || bitta son — yig‘indini
+t 5 abc 10 x ;; error error ;; 1 2.5 3
+@ task-06 | Сколько ошибок в анкете | Anketada nechta xato
+r считает, сколько введённых значений не являются целыми числами
+u Kiritilgan qiymatlardan nechtasi butun son emasligini sanaydigan
+< одна строка — значения через пробел || bitta qator — bo‘shliq bilan ajratilgan qiymatlar
+> одно число — количество ошибок || bitta son — xatolar sonini
+! Увеличивайте счётчик в блоке `except ValueError`. || Hisoblagichni `except ValueError` blokida oshiring.
+t 4 x 3.5 7 ;; 1 2 3 ;; a b c
+s
+failed = 0
+for text in input().split():
+    try:
+        int(text)
+    except ValueError:
+        failed += 1
+print(failed)
+@ task-07 | Код от двери | Eshik kodi
+r Робот-охранник просит ввести код — целое число. Напишите программу, которая повторяет запрос, пока не получит число.
+u Qorovul robot kodni — butun sonni kiritishni so‘raydi. Son olmaguncha so‘rovni takrorlaydigan dastur yozing.
+< + строки, каждая на отдельной строке ввода, последняя — целое число || satrlar, har biri alohida qatorda (oxirgisi — butun son)
+> `Wrong code` на каждую ошибку, а в конце — `Code: <число>` || har bir xatoga `Wrong code`, oxirida `Code: <son>`
+t bad\n2.5\n9 ;; 1234 ;; open\n77
+s
+while True:
+    text = input()
+    try:
+        number = int(text)
+    except ValueError:
+        print("Wrong code")
+        continue
+    print(f"Code: {number}")
+    break

@@ -20,8 +20,8 @@ type Token = {text:string;color?:string};
 
 const COLORS = {keyword:'8E24AA',builtin:'1A5FD0',string:'188038',comment:'A0216B',number:'B45309',title:'3E9C7B',label:'7A8288',text:'202124',caption:'5F6368',box:'F1F3F4'};
 const LABELS = {
- ru:{test:'Тест',testInput:'Входные данные',testOutput:'Выходные данные',condition:'Условие задачи',source:'Исходный код',check:'Проверьте себя:',output:'Пример вывода',input:'Пример входных данных',hint:'Подсказка: ',tasks:'задачи',homework:'домашнее-задание',sample:'Образец (так должно получиться)',html:'Исходный HTML (дан, не меняйте)',css:'Начальный CSS',tags:'Помощь: понадобятся теги: ',properties:'Помощь: понадобятся свойства: '},
- uz:{test:'Test',testInput:'Kiruvchi maʼlumotlar',testOutput:'Chiquvchi maʼlumotlar',condition:'Masala sharti',source:'Boshlang‘ich kod',check:'O‘zingizni tekshiring:',output:'Chiqish namunasi',input:'Kirish namunasi',hint:'Yordam: ',tasks:'masalalar',homework:'uy-vazifasi',sample:'Namuna (shunday chiqishi kerak)',html:'Berilgan HTML (o‘zgartirmang)',css:'Boshlang‘ich CSS',tags:'Yordam: kerakli teglar: ',properties:'Yordam: kerakli xususiyatlar: '},
+ ru:{test:'Тест',testInput:'Входные данные',testCall:'Вызов функции',testOutput:'Выходные данные',condition:'Условие задачи',source:'Исходный код',check:'Проверьте себя:',output:'Пример вывода',input:'Пример входных данных',hint:'Подсказка: ',tasks:'задачи',homework:'домашнее-задание',sample:'Образец (так должно получиться)',html:'Исходный HTML (дан, не меняйте)',css:'Начальный CSS',tags:'Помощь: понадобятся теги: ',properties:'Помощь: понадобятся свойства: '},
+ uz:{test:'Test',testInput:'Kiruvchi maʼlumotlar',testCall:'Funksiya chaqiruvi',testOutput:'Chiquvchi maʼlumotlar',condition:'Masala sharti',source:'Boshlang‘ich kod',check:'O‘zingizni tekshiring:',output:'Chiqish namunasi',input:'Kirish namunasi',hint:'Yordam: ',tasks:'masalalar',homework:'uy-vazifasi',sample:'Namuna (shunday chiqishi kerak)',html:'Berilgan HTML (o‘zgartirmang)',css:'Boshlang‘ich CSS',tags:'Yordam: kerakli teglar: ',properties:'Yordam: kerakli xususiyatlar: '},
 };
 
 /** `code` and **bold** inside a task paragraph. */
@@ -80,6 +80,7 @@ export function taskPieces(lesson:Lesson,language:Language,pictures?:Pictures):P
   if (instruction.hint) pieces.push({kind:'hint',parts:/^\S+:/.test(instruction.hint)?inline(instruction.hint):[{text:l.hint,bold:true},...inline(instruction.hint)]});
   if (check) pieces.push({kind:'code',caption:check.text||l.check,code:check.code,python:true});
   instruction.config.tests?.forEach((test,n)=>{
+   if (test.call) pieces.push({kind:'code',caption:`${l.test} ${n+1} · ${l.testCall}`,code:test.call,python:true});
    if (test.input) pieces.push({kind:'code',caption:`${l.test} ${n+1} · ${l.testInput}`,code:test.input.replace(/\n$/,''),python:false});
    pieces.push({kind:'code',caption:`${l.test} ${n+1} · ${l.testOutput}`,code:test.output.replace(/\n$/,''),python:false});
   });

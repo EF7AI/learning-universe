@@ -1,0 +1,165 @@
+@ sum-four | Сумма отрезка | Oraliq yig‘indisi
+r складывает все целые числа от `a` до `b` включительно с помощью цикла
+u `a` dan `b` gacha (chegaralar bilan) barcha butun sonlarni sikl yordamida qo‘shadigan
+< + два целых числа `a` и `b`, каждое на отдельной строке (`a` не больше `b`) || ikkita butun son `a` va `b`, har biri alohida qatorda (`a` soni `b` dan katta emas)
+> одно число — сумму || bitta son — yig‘indini
+! Перед циклом создайте `total = 0`, а выводите сумму после цикла. || Sikldan oldin `total = 0` yarating, yig‘indini sikldan keyin chiqaring.
+t 1\n4 ;; 5\n7 ;; -2\n2
+s
+a = int(input())
+b = int(input())
+total = 0
+for number in range(a, b + 1):
+    total = total + number
+print(total)
+@ sum-n | Сумма от 1 до n | 1 dan n gacha yig‘indi
+r вычисляет сумму всех чисел от 1 до `n`
+u 1 dan `n` gacha barcha sonlar yig‘indisini hisoblaydigan
+< одно целое неотрицательное число `n` || bitta manfiy bo‘lmagan butun son `n`
+> одно число — сумму (если `n` равно 0, сумма равна 0) || bitta son — yig‘indini (`n` 0 ga teng bo‘lsa, yig‘indi 0)
+t 5 ;; 0 ;; 100
+@ three-values | Сумма трёх чисел | Uch son yig‘indisi
+r считывает три числа с помощью цикла и выводит их сумму
+u Uchta sonni sikl yordamida o‘qib, ularning yig‘indisini chiqaradigan
+< int3
+> одно число — сумму || bitta son — yig‘indini
+! `input()` можно написать внутри цикла: он выполнится на каждом шаге. || `input()` ni sikl ichida yozish mumkin: u har qadamda bajariladi.
+t 4\n-2\n10 ;; 1\n1\n1 ;; 0\n0\n7
+@ count-then-values | Сумма n чисел | n ta son yig‘indisi
+r считывает `n` чисел и выводит их сумму
+u `n` ta sonni o‘qib, ularning yig‘indisini chiqaradigan
+< nseq
+> одно число — сумму || bitta son — yig‘indini
+t 2\n5\n8 ;; 3\n10\n-10\n4 ;; 1\n6
+@ positive-count | Сколько положительных | Nechta musbat
+r считывает четыре числа и определяет, сколько из них больше нуля
+u To‘rtta sonni o‘qib, ulardan nechtasi noldan kattaligini aniqlaydigan
+< int4
+> одно число — количество положительных чисел || bitta son — musbat sonlar sonini
+! Счётчик увеличивают так: `count += 1`. || Hisoblagich shunday oshiriladi: `count += 1`.
+t 5\n0\n-2\n7 ;; 1\n2\n3\n4 ;; -1\n-5\n0\n-3
+@ even-count | Сколько чётных | Nechta juft son
+r перебирает числа от 1 до `n` и считает, сколько среди них чётных
+u 1 dan `n` gacha sonlarni aylanib, ular orasida nechta juft son borligini sanaydigan
+< n
+> одно число — количество чётных чисел || bitta son — juft sonlar sonini
+! Используйте цикл, условие и счётчик. || Sikl, shart va hisoblagichdan foydalaning.
+t 10 ;; 7 ;; 1
+s
+n = int(input())
+count = 0
+for number in range(1, n + 1):
+    if number % 2 == 0:
+        count += 1
+print(count)
+@ count-o | Буква o | o harfi
+r считает, сколько раз буква `o` встречается в слове
+u So‘zda `o` harfi necha marta uchrashini sanaydigan
+< одно слово из маленьких латинских букв || kichik lotin harflaridan iborat bitta so‘z
+> одно число || bitta sonni
+t football ;; cat ;; zoo
+@ count-spaces | Пробелы в тексте | Matndagi bo‘shliqlar
+r считает, сколько пробелов в строке
+u Satrda nechta bo‘shliq borligini sanaydigan
+< line
+> одно число || bitta sonni
+t I love Python ;; Hello ;; one two three four
+@ positive-sum | Сумма положительных | Musbatlar yig‘indisi
+r считывает четыре числа и складывает только положительные
+u To‘rtta sonni o‘qib, faqat musbatlarini qo‘shadigan
+< int4
+> одно число — сумму положительных чисел || bitta son — musbat sonlar yig‘indisini
+t 5\n0\n-2\n7 ;; 1\n2\n3\n4 ;; -1\n-5\n0\n-3
+@ even-sum | Сумма чётных | Juftlar yig‘indisi
+r складывает все чётные числа от 1 до `n` включительно
+u 1 dan `n` gacha (`n` bilan) barcha juft sonlarni qo‘shadigan
+< n
+> одно число — сумму || bitta son — yig‘indini
+! Используйте цикл и `if`. || Sikl va `if` dan foydalaning.
+t 6 ;; 9 ;; 1
+s
+n = int(input())
+total = 0
+for number in range(1, n + 1):
+    if number % 2 == 0:
+        total += number
+print(total)
+@ product-four | Произведение от 1 до n | 1 dan n gacha ko‘paytma
+r вычисляет произведение всех чисел от 1 до `n`
+u 1 dan `n` gacha barcha sonlar ko‘paytmasini hisoblaydigan
+< n
+> одно число — произведение || bitta son — ko‘paytmani
+! Начальное значение произведения — 1, а не 0. || Ko‘paytmaning boshlang‘ich qiymati 0 emas, 1.
+t 4 ;; 1 ;; 6
+s
+n = int(input())
+product = 1
+for number in range(1, n + 1):
+    product *= number
+print(product)
+@ three-multiply | Произведение трёх чисел | Uch son ko‘paytmasi
+r считывает три числа с помощью цикла и выводит их произведение
+u Uchta sonni sikl yordamida o‘qib, ularning ko‘paytmasini chiqaradigan
+< int3
+> одно число — произведение || bitta son — ko‘paytmani
+t 2\n3\n5 ;; -1\n4\n2 ;; 7\n0\n9
+@ max-three | Наибольшее из трёх | Uchtadan eng kattasi
+r считывает три числа и находит наибольшее из них
+u Uchta sonni o‘qib, eng kattasini topadigan
+< int3
+> одно число — наибольшее || bitta son — eng kattasini
+! Функцию `max()` не используйте. Запомните первое число как лучшее и сравнивайте с ним остальные. || `max()` funksiyasini ishlatmang. Birinchi sonni eng yaxshi deb eslab qoling va qolganlarini u bilan taqqoslang.
+t -8\n-2\n-5 ;; 4\n9\n1 ;; 7\n7\n3
+@ total-and-count | Сумма и количество | Yig‘indi va son
+r считывает четыре числа и находит сумму и количество положительных среди них
+u To‘rtta sonni o‘qib, ular orasidagi musbatlarning yig‘indisi va sonini topadigan
+< int4
+> два числа, каждое на отдельной строке: сумму положительных, затем их количество || ikkita sonni, har birini alohida qatorda: musbatlar yig‘indisi, keyin ularning sonini
+t 5\n0\n-2\n7 ;; 1\n2\n3\n4 ;; -1\n-5\n0\n-3
+# HOMEWORK
+@ task-01 | Сумма покупок | Xaridlar summasi
+r вычисляет общую стоимость покупок
+u Xaridlarning umumiy narxini hisoblaydigan
+< На первой строке подаётся натуральное число `n` — количество товаров, затем `n` целых чисел — цены, каждая на отдельной строке. || Birinchi qatorda natural son `n` — mahsulotlar soni, keyin `n` ta butun son — narxlar beriladi, har biri alohida qatorda.
+> одно число — общую стоимость || bitta son — umumiy narxni
+t 3\n10\n20\n30 ;; 1\n500 ;; 4\n5\n5\n5\n5
+@ task-02 | Сколько сдали | Nechtasi topshirdi
+r считает, сколько учеников сдали экзамен // Экзамен сдан, если набрано 50 баллов или больше.
+u Nechta o‘quvchi imtihonni topshirganini sanaydigan // 50 yoki undan ko‘p ball to‘plansa, imtihon topshirilgan hisoblanadi.
+< На первой строке подаётся натуральное число `n` — количество учеников, затем `n` целых чисел — их баллы, каждое на отдельной строке. || Birinchi qatorda natural son `n` — o‘quvchilar soni, keyin `n` ta butun son — ularning ballari beriladi, har biri alohida qatorda.
+> одно число — количество сдавших || bitta son — topshirganlar sonini
+t 4\n45\n80\n50\n10 ;; 2\n30\n49 ;; 3\n90\n70\n100
+@ task-03 | Самый дорогой товар | Eng qimmat mahsulot
+r находит самую высокую цену
+u Eng yuqori narxni topadigan
+< На первой строке подаётся натуральное число `n` — количество товаров, затем `n` целых чисел — цены, каждая на отдельной строке. || Birinchi qatorda natural son `n` — mahsulotlar soni, keyin `n` ta butun son — narxlar beriladi, har biri alohida qatorda.
+> одно число — самую высокую цену || bitta son — eng yuqori narxni
+! Решите задачу без функции `max()`. || Masalani `max()` funksiyasisiz yeching.
+t 4\n15\n90\n40\n7 ;; 1\n25 ;; 3\n8\n12\n30
+@ task-04 | Гласные в слове | So‘zdagi unlilar
+r считает гласные буквы в слове // Гласные — это `a`, `e`, `i`, `o`, `u`.
+u So‘zdagi unli harflarni sanaydigan // Unlilar — `a`, `e`, `i`, `o`, `u`.
+< одно слово из маленьких латинских букв || kichik lotin harflaridan iborat bitta so‘z
+> одно число — количество гласных || bitta son — unlilar sonini
+! Используйте `if` с оператором `or`. || `or` operatorli `if` dan foydalaning.
+t banana ;; rhythm ;; education
+@ task-05 | Сумма цифр | Raqamlar yig‘indisi
+r вычисляет сумму цифр числа
+u Son raqamlarining yig‘indisini hisoblaydigan
+< одно целое неотрицательное число || bitta manfiy bo‘lmagan butun son
+> одно число — сумму цифр || bitta son — raqamlar yig‘indisini
+! Не преобразуйте всё число: переберите строку циклом и примените `int()` к каждой цифре. || Butun sonni aylantirmang: satrni siklda aylanib, har bir raqamga `int()` ni qo‘llang.
+t 12345 ;; 7 ;; 9090
+@ task-06 | Монеты в копилке | Omonatdagi tangalar
+r В первый день Лола положила в копилку 1 монету, во второй — 2, в третий — 3 и так далее. Напишите программу, которая вычисляет, сколько монет будет в копилке через `n` дней.
+u Lola omonatga birinchi kuni 1 ta, ikkinchi kuni 2 ta, uchinchi kuni 3 ta tanga soldi va hokazo. `n` kundan keyin omonatda nechta tanga bo‘lishini hisoblaydigan dastur yozing.
+< одно натуральное число `n` — количество дней || bitta natural son `n` — kunlar soni
+> одно число — количество монет || bitta son — tangalar sonini
+! Используйте цикл и накопление. || Sikl va yig‘ib borishdan foydalaning.
+t 5 ;; 1 ;; 30
+@ task-07 | Тёплые дни | Iliq kunlar
+r считает дни, когда было теплее нуля // Ровно 0 градусов тёплым днём не считается.
+u Harorat noldan yuqori bo‘lgan kunlarni sanaydigan // Aynan 0 daraja iliq kun hisoblanmaydi.
+< На первой строке подаётся натуральное число `n` — количество дней, затем `n` целых чисел — температура в каждый день, каждое на отдельной строке. || Birinchi qatorda natural son `n` — kunlar soni, keyin `n` ta butun son — har kungi harorat beriladi, har biri alohida qatorda.
+> одно число — количество тёплых дней || bitta son — iliq kunlar sonini
+t 4\n5\n0\n-2\n7 ;; 3\n-1\n-8\n0 ;; 2\n12\n20

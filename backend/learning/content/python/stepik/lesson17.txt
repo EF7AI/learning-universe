@@ -1,0 +1,206 @@
+@ student-name | Карточка ученика | O‘quvchi kartasi
+r считывает имя и возраст, сохраняет их в словаре `student` с ключами `name` и `age` и выводит значения из словаря
+u Ism va yoshni o‘qib, ularni `name` va `age` kalitli `student` lug‘atida saqlaydigan va lug‘atdagi qiymatlarni chiqaradigan
+< + две строки: имя, затем возраст (целое число) || ikki qator: ism, keyin yosh (butun son)
+> два значения, каждое на отдельной строке || ikkita qiymatni, har birini alohida qatorda
+! Значение получают по ключу: `student["name"]`. || Qiymat kalit bo‘yicha olinadi: `student["name"]`.
+t Ali\n18 ;; Malika\n20 ;; Sam\n7
+s
+student = {"name": input(), "age": int(input())}
+print(student["name"])
+print(student["age"])
+@ empty-record | Новый ключ | Yangi kalit
+r создаёт пустой словарь, добавляет в него ключ `city` с введённым названием города и выводит словарь и его длину
+u Bo‘sh lug‘at yaratib, unga kiritilgan shahar nomi bilan `city` kalitini qo‘shadigan va lug‘at hamda uning uzunligini chiqaradigan
+< одна строка — название города || bitta qator — shahar nomi
+> две строки: словарь, затем его длину || ikki qator: lug‘at, keyin uning uzunligini
+! Пустой словарь — это `{}`. || Bo‘sh lug‘at — bu `{}`.
+t Samarkand ;; Tashkent ;; Khiva
+s
+profile = {}
+profile["city"] = input()
+print(profile)
+print(len(profile))
+@ get-score | Ключа может не быть | Kalit bo‘lmasligi mumkin
+r =score_of(student) возвращает значение по ключу `score`, а если такого ключа нет — `0`
+u `score` kaliti bo‘yicha qiymatni, bunday kalit bo‘lmasa `0` ni qaytaradigan
+< f student:dict
+> ret одно число || bitta sonni
+! Используйте метод `get()` со вторым аргументом. || Ikkinchi argumentli `get()` metodidan foydalaning.
+c print(score_of({"name": "Ali"})) ;; print(score_of({"name": "Lola", "score": 90})) ;; print(score_of({}))
+s
+def score_of(student):
+    return student.get("score", 0)
+@ present-zero | Есть ли ключ | Kalit bormi
+r =has_score(record) проверяет, есть ли в словаре ключ `score`
+u Lug‘atda `score` kaliti borligini tekshiradigan
+< f record:dict
+> ret `True`, если ключ есть, иначе `False` || kalit bo‘lsa `True`, aks holda `False`
+! Оператор `in` проверяет ключи, а не значения. Значение `0` тоже считается. || `in` operatori qiymatlarni emas, kalitlarni tekshiradi. `0` qiymati ham hisobga olinadi.
+c print(has_score({"score": 0})) ;; print(has_score({"name": "Ali"})) ;; print(has_score({"name": "score"}))
+s
+def has_score(record):
+    return "score" in record
+@ replace-age | День рождения | Tug‘ilgan kun
+r =birthday(student) увеличивает значение по ключу `age` на 1 // Функция меняет сам словарь и ничего не возвращает.
+u `age` kaliti bo‘yicha qiymatni 1 ga oshiradigan // Funksiya lug‘atning o‘zini o‘zgartiradi va hech narsa qaytarmaydi.
+< f student:dict
+> Функция ничего не выводит. После вызова возраст в словаре должен измениться. || Funksiya hech narsa chiqarmaydi. Chaqiruvdan keyin lug‘atdagi yosh o‘zgarishi kerak.
+c student = {"name": "Ali", "age": 18}\nbirthday(student)\nprint(student) ;; student = {"age": 0}\nbirthday(student)\nprint(student) ;; student = {"name": "Lola", "age": 9}\nbirthday(student)\nbirthday(student)\nprint(student["age"])
+s
+def birthday(student):
+    student["age"] = student["age"] + 1
+@ remove-key | Удалить ключ | Kalitni o‘chirish
+r Есть словарь `record = {"name": "Ali", "city": "Bukhara", "temp": 5}`. Напишите программу, которая удаляет из него введённый ключ и выводит удалённое значение и оставшийся словарь.
+u `record = {"name": "Ali", "city": "Bukhara", "temp": 5}` lug‘ati bor. Undan kiritilgan kalitni o‘chirib, o‘chirilgan qiymat va qolgan lug‘atni chiqaradigan dastur yozing.
+< один из ключей словаря || lug‘at kalitlaridan biri
+> две строки: значение, затем словарь || ikki qator: qiymat, keyin lug‘atni
+! Метод `pop()` удаляет ключ и возвращает его значение. || `pop()` metodi kalitni o‘chiradi va uning qiymatini qaytaradi.
+t temp ;; name ;; city
+s
+record = {"name": "Ali", "city": "Bukhara", "temp": 5}
+key = input()
+print(record.pop(key))
+print(record)
+@ items-loop | Перебор пар | Juftliklarni aylanish
+r =show_scores(scores) выводит все пары словаря: имя и балл через пробел // Ключи словаря — имена, значения — баллы.
+u Lug‘atning barcha juftliklarini — ism va ballni bo‘shliq bilan chiqaradigan // Lug‘at kalitlari — ismlar, qiymatlari — ballar.
+< f scores:dict
+> out каждую пару на отдельной строке || har bir juftlikni alohida qatorda
+! Используйте метод `items()`. || `items()` metodidan foydalaning.
+c show_scores({"Ali": 80, "Malika": 95}) ;; show_scores({"Sam": 100}) ;; show_scores({"Bob": 1, "Lola": 2, "Timur": 3})
+s
+def show_scores(scores):
+    for name, score in scores.items():
+        print(name, score)
+@ values-sum | Сумма значений | Qiymatlar yig‘indisi
+r =total_score(scores) складывает все баллы из словаря
+u Lug‘atdagi barcha ballarni qo‘shadigan
+< f scores:dict
+> ret одно число || bitta sonni
+! Используйте метод `values()` и функцию `sum()`. || `values()` metodi va `sum()` funksiyasidan foydalaning.
+c print(total_score({"Ali": 80, "Malika": 95})) ;; print(total_score({})) ;; print(total_score({"Sam": 7}))
+s
+def total_score(scores):
+    return sum(scores.values())
+@ word-count | Подсчёт слов | So‘zlarni sanash
+r считает, сколько раз встречается каждое слово
+u Har bir so‘z necha marta uchrashini sanaydigan
+< words
+> словарь: ключи — слова в порядке появления, значения — количество || lug‘atni: kalitlar — paydo bo‘lish tartibidagi so‘zlar, qiymatlar — soni
+! Для каждого слова: `counts[word] = counts.get(word, 0) + 1`. || Har bir so‘z uchun: `counts[word] = counts.get(word, 0) + 1`.
+t red blue red ;; cat ;; a b a b a
+s
+counts = {}
+for word in input().split():
+    counts[word] = counts.get(word, 0) + 1
+print(counts)
+@ build-squares | Словарь квадратов | Kvadratlar lug‘ati
+r создаёт словарь, в котором ключи — числа от 1 до `n`, а значения — их квадраты
+u Kalitlari 1 dan `n` gacha sonlar, qiymatlari esa ularning kvadratlari bo‘lgan lug‘at tuzadigan
+< n
+> словарь || lug‘atni
+! Начните с пустого словаря и заполните его в цикле. || Bo‘sh lug‘atdan boshlab, uni siklda to‘ldiring.
+t 3 ;; 1 ;; 5
+s
+n = int(input())
+squares = {}
+for number in range(1, n + 1):
+    squares[number] = number * number
+print(squares)
+@ names-list | Список словарей | Lug‘atlar ro‘yxati
+r =show_names(students) выводит имена всех учеников // Каждый ученик — это словарь с ключами `name` и `score`.
+u Barcha o‘quvchilar ismlarini chiqaradigan // Har bir o‘quvchi — `name` va `score` kalitli lug‘at.
+< f students:dicts
+> out каждое имя на отдельной строке || har bir ismni alohida qatorda
+c show_names([{"name": "Ali", "score": 80}, {"name": "Malika", "score": 95}]) ;; show_names([{"name": "Sam", "score": 10}]) ;; show_names([{"name": "Bob", "score": 5}, {"name": "Lola", "score": 7}, {"name": "Nora", "score": 9}])
+s
+def show_names(students):
+    for student in students:
+        print(student["name"])
+@ high-scores | Отличники | Aʼlochilar
+r =best_names(students) собирает имена учеников с баллом не меньше 90 // Каждый ученик — это словарь с ключами `name` и `score`.
+u Bali 90 dan kam bo‘lmagan o‘quvchilar ismlarini yig‘adigan // Har bir o‘quvchi — `name` va `score` kalitli lug‘at.
+< f students:dicts
+> ret список имён || ismlar ro‘yxatini
+c print(best_names([{"name": "Ali", "score": 80}, {"name": "Malika", "score": 95}])) ;; print(best_names([{"name": "Sam", "score": 90}])) ;; print(best_names([{"name": "Bob", "score": 5}]))
+s
+def best_names(students):
+    result = []
+    for student in students:
+        if student["score"] >= 90:
+            result.append(student["name"])
+    return result
+# HOMEWORK
+@ task-01 | Подпись к профилю | Profil yozuvi
+r =describe(student) составляет подпись в формате `<имя> from <город>` // Словарь содержит ключи `name`, `age` и `city`.
+u `<ism> from <shahar>` formatidagi yozuvni tuzadigan // Lug‘atda `name`, `age` va `city` kalitlari bor.
+< f student:dict
+> ret строку || satrni
+c print(describe({"name": "Lola", "age": 15, "city": "Samarkand"})) ;; print(describe({"name": "Aziz", "age": 20, "city": "Khiva"})) ;; print(describe({"city": "Paris", "name": "Ann", "age": 9}))
+s
+def describe(student):
+    return f"{student['name']} from {student['city']}"
+@ task-02 | Цена из меню | Menyudan narx
+r В кафе есть меню `menu = {"tea": 5, "coffee": 8, "cake": 12}`. Напишите программу, которая по названию выводит цену.
+u Kafeda `menu = {"tea": 5, "coffee": 8, "cake": 12}` menyusi bor. Nomi bo‘yicha narxni chiqaradigan dastur yozing.
+< одно слово — название || bitta so‘z — nom
+> цену, а если такого блюда нет — `Not in menu` || narxni, bunday taom bo‘lmasa `Not in menu`
+! Используйте метод `get()`. || `get()` metodidan foydalaning.
+t juice ;; tea ;; cake
+s
+menu = {"tea": 5, "coffee": 8, "cake": 12}
+price = menu.get(input())
+if price is None:
+    print("Not in menu")
+else:
+    print(price)
+@ task-03 | Выборы старосты | Sardor saylovi
+r Класс выбирает старосту. Напишите программу, которая считает голоса за каждого кандидата.
+u Sinf sardor saylamoqda. Har bir nomzod uchun ovozlarni sanaydigan dastur yozing.
+< одна строка — имена, разделённые пробелом: каждое имя — это один голос || bitta qator — bo‘shliq bilan ajratilgan ismlar (har bir ism — bitta ovoz)
+> для каждого кандидата строку в формате `<имя>: <голоса>`, в порядке первого появления || har bir nomzod uchun `<ism>: <ovozlar>` formatidagi qatorni, birinchi paydo bo‘lish tartibida
+t Ali Lola Ali ;; Sam ;; Bob Nora Bob Nora Aziz
+@ task-04 | Склад магазина | Do‘kon ombori
+r =sell(stock, name, count) записывает продажу: уменьшает количество товара `name` на складе на `count` // Функция меняет сам словарь и ничего не возвращает.
+u Savdoni yozadigan: ombordagi `name` mahsuloti miqdorini `count` ga kamaytiradigan // Funksiya lug‘atning o‘zini o‘zgartiradi va hech narsa qaytarmaydi.
+< f stock:dict name:str count:int
+> Функция ничего не выводит. После вызова количество в словаре должно измениться. || Funksiya hech narsa chiqarmaydi. Chaqiruvdan keyin lug‘atdagi miqdor o‘zgarishi kerak.
+c stock = {"pens": 10, "books": 4}\nsell(stock, "pens", 3)\nprint(stock) ;; stock = {"pens": 10}\nsell(stock, "pens", 10)\nprint(stock) ;; stock = {"cups": 5, "bags": 2}\nsell(stock, "bags", 1)\nsell(stock, "cups", 2)\nprint(stock)
+s
+def sell(stock, name, count):
+    stock[name] -= count
+@ task-05 | Лучший результат | Eng yaxshi natija
+r =winner(scores) находит имя участника с наибольшим баллом // Ключи словаря — имена, значения — баллы. Словарь не пустой, все баллы разные и не меньше нуля.
+u Eng yuqori ballga ega ishtirokchi ismini topadigan // Lug‘at kalitlari — ismlar, qiymatlari — ballar. Lug‘at bo‘sh emas, barcha ballar har xil va noldan kam emas.
+< f scores:dict
+> ret имя || ismni
+c print(winner({"Ali": 78, "Lola": 92, "Bob": 85})) ;; print(winner({"Sam": 0})) ;; print(winner({"Nora": 50, "Aziz": 49}))
+s
+def winner(scores):
+    best_name = ""
+    best_score = -1
+    for name, score in scores.items():
+        if score > best_score:
+            best_name = name
+            best_score = score
+    return best_name
+@ task-06 | Частая буква | Harf takrorlanishi
+r считает, сколько раз каждая буква встречается в слове, и выводит результат для буквы `a`
+u So‘zda har bir harf necha marta uchrashini sanab, `a` harfi uchun natijani chiqaradigan
+< одно слово из маленьких латинских букв || kichik lotin harflaridan iborat bitta so‘z
+> одно число (если буквы `a` в слове нет — `0`) || bitta sonni (so‘zda `a` harfi bo‘lmasa `0`)
+! Соберите словарь с количеством букв и используйте `get()`. || Harflar soni lug‘atini tuzing va `get()` dan foydalaning.
+t banana ;; python ;; apple
+@ task-07 | Счёт за покупки | Xaridlar hisobi
+r В магазине действуют цены `prices = {"book": 12000, "pen": 3000, "bag": 90000}`. Напишите программу, которая вычисляет стоимость покупки. Одно и то же название может повторяться: это несколько товаров.
+u Do‘konda `prices = {"book": 12000, "pen": 3000, "bag": 90000}` narxlari amal qiladi. Xarid narxini hisoblaydigan dastur yozing. Bir xil nom takrorlanishi mumkin: bu bir nechta mahsulot.
+< одна строка — названия товаров через пробел (все они есть в словаре) || bitta qator — bo‘shliq bilan ajratilgan mahsulot nomlari (hammasi lug‘atda bor)
+> одно число — общую стоимость || bitta son — umumiy narxni
+t book pen pen ;; bag ;; pen book bag
+s
+prices = {"book": 12000, "pen": 3000, "bag": 90000}
+total = 0
+for name in input().split():
+    total += prices[name]
+print(total)

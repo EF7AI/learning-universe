@@ -1,0 +1,127 @@
+@ name-length | Длина имени | Ism uzunligi
+r выводит количество символов в строке
+u Satrdagi belgilar sonini chiqaradigan
+< line
+> одно число — длину строки, пробелы тоже считаются || bitta son — satr uzunligini (bo‘shliqlar ham hisoblanadi)
+! Используйте функцию `len()`. || `len()` funksiyasidan foydalaning.
+t Malika ;; Ali Karimov ;; A
+@ empty-safe | Проверка на пустоту | Bo‘shlikka tekshirish
+r проверяет, пустая ли строка, по её длине
+u Satr bo‘shligini uning uzunligi bo‘yicha tekshiradigan
+< одна строка, она может быть пустой || bitta qator (u bo‘sh bo‘lishi mumkin)
+> `Empty`, если длина строки равна 0, иначе `Filled` || satr uzunligi 0 bo‘lsa `Empty`, aks holda `Filled`
+t  ;; Python ;; a
+@ first-last | Первый и последний символ | Birinchi va oxirgi belgi
+r выводит первый и последний символ строки
+u Satrning birinchi va oxirgi belgisini chiqaradigan
+< одна непустая строка || bitta bo‘sh bo‘lmagan qator
+> два символа, каждый на отдельной строке || ikkita belgini, har birini alohida qatorda
+! Индексы начинаются с 0, а последний символ имеет индекс `-1`. || Indekslar 0 dan boshlanadi, oxirgi belgining indeksi esa `-1`.
+t Python ;; cat ;; A
+@ third | Третий символ | Uchinchi belgi
+r выводит третий символ строки
+u Satrning uchinchi belgisini chiqaradigan
+< одна строка, в которой не меньше трёх символов || kamida uchta belgidan iborat bitta qator
+> один символ || bitta belgini
+! Третий символ имеет индекс 2. || Uchinchi belgining indeksi 2.
+t Python ;; cat ;; 12345
+@ first-three | Первые три символа | Birinchi uch belgi
+r выводит первые три символа строки // Если строка короче, программа выводит её целиком.
+u Satrning birinchi uchta belgisini chiqaradigan // Satr qisqaroq bo‘lsa, dastur uni to‘liq chiqaradi.
+< line
+! Используйте срез. || Kesimdan foydalaning.
+t Python ;; Hi ;; Samarkand
+@ middle | Середина строки | Satr o‘rtasi
+r выводит символы строки со второго по четвёртый включительно
+u Satrning ikkinchisidan to‘rtinchisigacha (u ham kiradi) belgilarini chiqaradigan
+< одна строка, в которой не меньше четырёх символов || kamida to‘rtta belgidan iborat bitta qator
+> три символа подряд || ketma-ket uchta belgini
+! Используйте срез. Второй символ имеет индекс 1, а правая граница среза не входит. || Kesimdan foydalaning. Ikkinchi belgining indeksi 1, kesimning o‘ng chegarasi esa kirmaydi.
+t Python ;; abcdef ;; 2026
+s
+text = input()
+print(text[1:4])
+@ every-other | Через один | Bittadan oralab
+r выводит символы строки через один, начиная с первого
+u Satr belgilarini birinchisidan boshlab bittadan oralab chiqaradigan
+< line
+! Используйте срез с шагом 2. || 2 qadamli kesimdan foydalaning.
+t abcdef ;; Python ;; 12345
+@ reverse | Задом наперёд | Teskarisiga
+r выводит строку в обратном порядке
+u Satrni teskari tartibda chiqaradigan
+< line
+! Используйте срез с шагом `-1`. || `-1` qadamli kesimdan foydalaning.
+t Python ;; level ;; 12 34
+@ each-character | Символы по одному | Belgilar bittadan
+r выводит каждый символ строки на отдельной строке
+u Satrning har bir belgisini alohida qatorda chiqaradigan
+< word
+! Переберите саму строку циклом `for`. || Satrning o‘zini `for` sikli bilan aylaning.
+t Ali ;; code ;; 42
+@ count-a | Сколько букв a | Nechta a harfi
+r считает, сколько раз в строке встречается маленькая буква `a`
+u Satrda kichik `a` harfi necha marta uchrashini sanaydigan
+< line
+> одно число || bitta sonni
+! Используйте цикл и счётчик, без метода `count()`. || `count()` metodisiz, sikl va hisoblagichdan foydalaning.
+t banana ;; Ali ;; I am a cat
+@ palindrome | Одинаково с двух сторон | Ikki tomondan bir xil
+r проверяет, читается ли слово одинаково слева направо и справа налево
+u So‘z chapdan o‘ngga va o‘ngdan chapga bir xil o‘qilishini tekshiradigan
+< word
+> `True`, если слово читается одинаково, иначе `False` || so‘z bir xil o‘qilsa `True`, aks holda `False`
+! Большие и маленькие буквы считаются разными. || Katta va kichik harflar har xil hisoblanadi.
+t level ;; python ;; Anna
+@ safe-first | Безопасный первый символ | Xavfsiz birinchi belgi
+r выводит первый символ строки, а если строка пустая — слово `Empty`
+u Satrning birinchi belgisini, satr bo‘sh bo‘lsa `Empty` so‘zini chiqaradigan
+< одна строка, она может быть пустой || bitta qator (u bo‘sh bo‘lishi mumkin)
+! Сначала проверьте длину: у пустой строки нет символа с индексом 0. || Avval uzunlikni tekshiring: bo‘sh satrda 0 indeksli belgi yo‘q.
+t  ;; Python ;; 7up
+# HOMEWORK
+@ task-01 | Первая и последняя буква | Birinchi va oxirgi harf
+r выводит первую и последнюю букву слова через пробел
+u So‘zning birinchi va oxirgi harfini bo‘shliq bilan chiqaradigan
+< word
+t Python ;; Tashkent ;; ok
+@ task-02 | Зеркало | Ko‘zgu
+r Слово поднесли к зеркалу, и оно отразилось. Напишите программу, которая выводит слово задом наперёд.
+u So‘z ko‘zguga tutildi va aks etdi. So‘zni teskarisiga chiqaradigan dastur yozing.
+< word
+! Используйте срез. || Kesimdan foydalaning.
+t hello ;; noon ;; Django
+@ task-03 | Сокращённое имя | Qisqartirilgan ism
+r сокращает имя: оставляет первые три буквы и ставит после них точку
+u Ismni qisqartirib, birinchi uchta harfini qoldiradigan va undan keyin nuqta qo‘yadigan
+< одно имя, в котором не меньше трёх букв || kamida uch harfdan iborat bitta ism
+t Alexander ;; Malika ;; Bob
+@ task-04 | Проверка почты | Pochtani tekshirish
+r проверяет, есть ли в адресе почты символ `@`
+u Pochta manzilida `@` belgisi borligini tekshiradigan
+< одна строка — адрес почты || bitta qator — pochta manzili
+> `OK`, если символ есть, иначе `Wrong email` || belgi bo‘lsa `OK`, aks holda `Wrong email`
+! Используйте оператор `in`. || `in` operatoridan foydalaning.
+t ali.mail.com ;; ali@mail.com ;; @
+@ task-05 | Палиндром | Palindrom
+r **Палиндром** — слово, которое читается одинаково с обеих сторон. Напишите программу, которая проверяет, является ли слово палиндромом.
+u **Palindrom** — ikkala tomondan bir xil o‘qiladigan so‘z. So‘z palindrom ekanini tekshiradigan dastur yozing.
+< word
+> `Yes`, если это палиндром, иначе `No` || palindrom bo‘lsa `Yes`, aks holda `No`
+t level ;; hello ;; noon
+@ task-06 | Одинаковые края | Bir xil chetlar
+r проверяет, что слово начинается и заканчивается на одну и ту же букву
+u So‘z bir xil harf bilan boshlanib, tugashini tekshiradigan
+< word
+> `True`, если первая и последняя буквы совпадают, иначе `False` || birinchi va oxirgi harf bir xil bo‘lsa `True`, aks holda `False`
+t level ;; python ;; area
+s
+word = input()
+print(word[0] == word[-1])
+@ task-07 | Гласные буквы | Unli harflar
+r считает гласные буквы в строке // Гласные — это `a`, `e`, `i`, `o`, `u`.
+u Satrdagi unli harflarni sanaydigan // Unlilar — `a`, `e`, `i`, `o`, `u`.
+< одна строка из маленьких латинских букв || kichik lotin harflaridan iborat bitta qator
+> одно число — количество гласных || bitta son — unlilar sonini
+! Удобно проверять так: `letter in "aeiou"`. || Shunday tekshirish qulay: `letter in "aeiou"`.
+t universe ;; sky ;; i like python

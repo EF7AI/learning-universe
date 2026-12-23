@@ -1,0 +1,125 @@
+@ at-least | Проходной балл | O‘tish balli
+r проверяет, набрал ли ученик не меньше 60 баллов
+u O‘quvchi kamida 60 ball to‘plaganini tekshiradigan
+< одно целое число — количество баллов || bitta butun son — ballar soni
+> `True`, если баллов 60 или больше, иначе `False` || ball 60 yoki undan ko‘p bo‘lsa `True`, aks holda `False`
+! Условный оператор здесь не нужен: выведите результат сравнения. || Bu yerda shart operatori kerak emas: taqqoslash natijasini chiqaring.
+t 60 ;; 59 ;; 95
+@ same-code | Одинаковые строки | Bir xil satrlar
+r проверяет, совпадают ли две введённые строки
+u Kiritilgan ikki satr bir xilligini tekshiradigan
+< + две строки, каждая на отдельной строке ввода || ikkita satr, har biri alohida qatorda
+> `True`, если строки одинаковые, иначе `False` || satrlar bir xil bo‘lsa `True`, aks holda `False`
+! Большая и маленькая буквы — это разные символы. || Katta va kichik harf — turli belgilar.
+t Python\npython ;; HTML\nHTML ;; cat\ndog
+@ positive-message | Положительное число | Musbat son
+r считывает число и, если оно больше нуля, выводит слово `Positive` // В конце программа в любом случае выводит слово `Done`.
+u Sonni o‘qib, u noldan katta bo‘lsa `Positive` so‘zini chiqaradigan // Oxirida dastur har qanday holatda `Done` so‘zini chiqaradi.
+< int
+t 4 ;; -3 ;; 0
+@ threshold | Упаковка | Qadoqlash
+r считывает количество товаров и выводит слово `Pack`, если товаров не меньше 3 // Если товаров меньше, программа ничего не выводит.
+u Mahsulotlar sonini o‘qib, ular kamida 3 ta bo‘lsa `Pack` so‘zini chiqaradigan // Mahsulot kam bo‘lsa, dastur hech narsa chiqarmaydi.
+< одно целое число — количество товаров || bitta butun son — mahsulotlar soni
+t 3 ;; 10 ;; 2
+@ even | Чётное или нечётное | Juft yoki toq
+r определяет, чётное число или нечётное
+u Son juft yoki toqligini aniqlaydigan
+< int
+> слово `Even`, если число чётное, и `Odd`, если нечётное || son juft bo‘lsa `Even`, toq bo‘lsa `Odd` so‘zini
+! Остаток от деления чётного числа на 2 равен 0. || Juft sonni 2 ga bo‘lgandagi qoldiq 0 ga teng.
+t 7 ;; 10 ;; 0
+@ stock | Есть ли товар | Mahsulot bormi
+r определяет, есть ли товар на складе
+u Omborda mahsulot borligini aniqlaydigan
+< одно целое неотрицательное число — количество товара || bitta manfiy bo‘lmagan butun son — mahsulot miqdori
+> `Available`, если товар есть, и `Empty`, если его количество равно 0 || mahsulot bo‘lsa `Available`, miqdori 0 bo‘lsa `Empty`
+t 0 ;; 1 ;; 25
+@ pass-border | Сдал или пересдача | O‘tdi yoki qayta topshirish
+r определяет, сдал ли ученик экзамен // Экзамен сдан, если набрано 60 баллов или больше.
+u O‘quvchi imtihondan o‘tganini aniqlaydigan // 60 yoki undan ko‘p ball to‘plansa, imtihon topshirilgan hisoblanadi.
+< одно целое число — количество баллов || bitta butun son — ballar soni
+> `Pass`, если экзамен сдан, иначе `Retry` || imtihon topshirilgan bo‘lsa `Pass`, aks holda `Retry`
+t 60 ;; 59 ;; 88
+@ bigger | Большее из двух чисел | Ikki sondan kattasi
+r считывает два числа и выводит большее из них // Если числа равны, программа выводит любое из них.
+u Ikkita sonni o‘qib, kattasini chiqaradigan // Sonlar teng bo‘lsa, istalgan birini chiqaradi.
+< int2
+> одно число || bitta sonni
+! Решите задачу с помощью `if`, без функции `max()`. || Masalani `max()` siz, `if` yordamida yeching.
+t 4\n9 ;; 15\n-2 ;; 7\n7
+@ sign | Знак числа | Son ishorasi
+r определяет знак числа
+u Son ishorasini aniqlaydigan
+< int
+> `Positive`, если число больше нуля, `Negative`, если меньше, и `Zero`, если равно нулю || son noldan katta bo‘lsa `Positive`, kichik bo‘lsa `Negative`, teng bo‘lsa `Zero`
+t 0 ;; 12 ;; -5
+@ rating | Буква за баллы | Ball uchun harf
+r переводит баллы в букву: `A` — от 90 баллов, `B` — от 60 до 89, `C` — меньше 60
+u Ballni harfga (`A` — 90 balldan, `B` — 60 dan 89 gacha, `C` — 60 dan kam) o‘tkazadigan
+< одно целое число от 0 до 100 — количество баллов || 0 dan 100 gacha bitta butun son — ballar soni
+> одну букву: `A`, `B` или `C` || bitta harf: `A`, `B` yoki `C` ni
+t 75 ;; 90 ;; 59
+@ quantity-rule | Проверка количества | Miqdorni tekshirish
+r проверяет введённое количество товара
+u Kiritilgan mahsulot miqdorini tekshiradigan
+< int
+> `Invalid`, если число отрицательное, `Empty`, если равно нулю, и `Ready`, если положительное || son manfiy bo‘lsa `Invalid`, nolga teng bo‘lsa `Empty`, musbat bo‘lsa `Ready`
+t -2 ;; 0 ;; 8
+@ two-independent | Две проверки | Ikki tekshiruv
+r проверяет число дважды: если оно больше нуля, выводит `Positive`; если оно чётное, выводит `Even` // Число может подойти под обе проверки, под одну или ни под одну.
+u Sonni ikki marta tekshiradigan: noldan katta bo‘lsa `Positive`, juft bo‘lsa `Even` chiqaradigan // Son ikkala tekshiruvga, bittasiga mos kelishi yoki hech biriga mos kelmasligi mumkin.
+< int
+! Нужны два отдельных `if`, а не `elif`. || `elif` emas, ikkita alohida `if` kerak.
+t 6 ;; 7 ;; -4
+# HOMEWORK
+@ task-01 | Пароль | Parol
+r проверяет пароль // Правильный пароль — `qwerty123`.
+u Parolni tekshiradigan // To‘g‘ri parol — `qwerty123`.
+< одна строка — введённый пароль || bitta qator — kiritilgan parol
+> `Access granted`, если пароль правильный, иначе `Access denied` || parol to‘g‘ri bo‘lsa `Access granted`, aks holda `Access denied`
+t 12345 ;; qwerty123 ;; Qwerty123
+@ task-02 | Номер кабинета | Xona raqami
+r Чётные кабинеты находятся на левой стороне коридора, нечётные — на правой. Напишите программу, которая по номеру кабинета определяет, чётный он или нечётный.
+u Juft xonalar yo‘lakning chap tomonida, toqlari o‘ng tomonida. Xona raqami bo‘yicha u juft yoki toqligini aniqlaydigan dastur yozing.
+< одно натуральное число — номер кабинета || bitta natural son — xona raqami
+> `even`, если номер чётный, и `odd`, если нечётный || raqam juft bo‘lsa `even`, toq bo‘lsa `odd`
+t 7 ;; 12 ;; 101
+@ task-03 | Оценка по баллам | Ball bo‘yicha baho
+r переводит баллы в оценку: `A` — от 90 баллов, `B` — от 70 до 89, `C` — от 50 до 69, `F` — меньше 50
+u Ballni bahoga (`A` — 90 balldan, `B` — 70 dan 89 gacha, `C` — 50 dan 69 gacha, `F` — 50 dan kam) o‘tkazadigan
+< одно целое число от 0 до 100 — количество баллов || 0 dan 100 gacha bitta butun son — ballar soni
+> одну букву — оценку || bitta harf — bahoni
+t 75 ;; 90 ;; 50 ;; 49
+@ task-04 | Скидка | Chegirma
+r Магазин даёт скидку 10% на покупки дороже 100. Напишите программу, которая вычисляет, сколько заплатит покупатель.
+u Do‘kon 100 dan qimmat xaridlarga 10% chegirma beradi. Xaridor qancha to‘lashini hisoblaydigan dastur yozing.
+< одно число, целое или дробное, — сумма покупки || bitta son, butun yoki kasr, — xarid summasi
+> одно число — сумму к оплате || bitta son — to‘lanadigan summani
+! Считайте число с помощью `float()`. Покупка ровно на 100 скидки не получает. || Sonni `float()` yordamida o‘qing. Aynan 100 lik xaridga chegirma yo‘q.
+t 150 ;; 100 ;; 80.5
+s
+total = float(input())
+if total > 100:
+    total = total * 0.9
+print(total)
+@ task-05 | Температура воды | Suv harorati
+r считывает температуру воды и определяет, какая она: выше нуля, ниже нуля или ровно ноль
+u Suv haroratini o‘qib, u noldan yuqori, noldan past yoki aynan nolligini aniqlaydigan
+< одно целое число — температура || bitta butun son — harorat
+> `positive`, если температура выше нуля, `negative`, если ниже, и `zero`, если равна нулю || harorat noldan yuqori bo‘lsa `positive`, past bo‘lsa `negative`, nolga teng bo‘lsa `zero`
+t -4 ;; 20 ;; 0
+@ task-06 | Кто выше | Kim balandroq
+r Два друга измерили свой рост в сантиметрах. Напишите программу, которая выводит больший рост. Если рост одинаковый, выведите его один раз.
+u Ikki do‘st bo‘yini santimetrda o‘lchadi. Kattaroq bo‘yni chiqaradigan dastur yozing. Bo‘ylari teng bo‘lsa, uni bir marta chiqaring.
+< int2
+> одно число — больший рост || bitta son — kattaroq bo‘yni
+! Решите задачу с помощью `if`, без функции `max()`. || Masalani `max()` siz, `if` yordamida yeching.
+t 165\n172 ;; 180\n158 ;; 170\n170
+@ task-07 | Модуль числа | Son moduli
+r считывает целое число и выводит его модуль — число без знака минус
+u Butun sonni o‘qib, uning modulini — minus belgisisiz sonni chiqaradigan
+< int
+> одно неотрицательное число || bitta manfiy bo‘lmagan sonni
+! Решите задачу с помощью `if`, без функции `abs()`. || Masalani `abs()` siz, `if` yordamida yeching.
+t -7 ;; 15 ;; 0

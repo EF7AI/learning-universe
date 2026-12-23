@@ -1,0 +1,137 @@
+@ lower | Маленькими буквами | Kichik harflar bilan
+r выводит строку, записанную маленькими буквами
+u Satrni kichik harflar bilan chiqaradigan
+< line
+! Используйте метод `lower()`. || `lower()` metodidan foydalaning.
+t PyThOn ;; HELLO World ;; cat
+@ save-upper | Было и стало | Oldin va keyin
+r считывает слово и выводит сначала его само, а затем это же слово большими буквами
+u So‘zni o‘qib, avval uning o‘zini, keyin shu so‘zni katta harflar bilan chiqaradigan
+< word
+> две строки: исходное слово и слово большими буквами || ikki qator: asl so‘z va katta harfli so‘zni
+! Метод `upper()` не меняет строку, а возвращает новую: сохраните её в отдельной переменной. || `upper()` metodi satrni o‘zgartirmaydi, yangisini qaytaradi: uni alohida o‘zgaruvchida saqlang.
+t Ali ;; python ;; HTML
+@ trim-edges | Пробелы по краям | Chetdagi bo‘shliqlar
+r убирает пробелы в начале и в конце строки и выводит результат в квадратных скобках // Пробелы внутри строки остаются.
+u Satr boshi va oxiridagi bo‘shliqlarni olib tashlab, natijani kvadrat qavs ichida chiqaradigan // Satr ichidagi bo‘shliqlar qoladi.
+< одна строка, по краям которой могут быть пробелы || bitta qator (chetlarida bo‘shliq bo‘lishi mumkin)
+> результат в формате `[<строка>]` || natijani `[<satr>]` formatida
+! Используйте метод `strip()`. || `strip()` metodidan foydalaning.
+t   Ali  Karim   ;; Python ;;    cat
+@ remove-hash | Решётки по краям | Chetdagi panjaralar
+r убирает все символы `#` в начале и в конце строки // Символы `#` внутри строки остаются.
+u Satr boshi va oxiridagi barcha `#` belgilarini olib tashlaydigan // Satr ichidagi `#` belgilari qoladi.
+< line
+! Методу `strip()` можно передать символ, который нужно убрать. || `strip()` metodiga olib tashlanadigan belgini berish mumkin.
+t ###Ali#Karim## ;; #python ;; html
+@ position | Где буква a | a harfi qayerda
+r находит индекс первой буквы `a` в строке
+u Satrdagi birinchi `a` harfining indeksini topadigan
+< line
+> одно число — индекс, а если буквы `a` нет, то `-1` || bitta son — indeksni, `a` harfi bo‘lmasa `-1` ni
+! Метод `find()` сам возвращает `-1`, если ничего не нашёл. || `find()` metodi hech narsa topmasa, o‘zi `-1` qaytaradi.
+t banana ;; hello ;; apple
+@ count-fragment | Сколько раз aa | aa necha marta
+r считает, сколько раз в строке встречается фрагмент `aa`
+u Satrda `aa` bo‘lagi necha marta uchrashini sanaydigan
+< line
+> одно число || bitta sonni
+! Используйте метод `count()`. Он считает фрагменты, которые не накладываются друг на друга: в строке `aaaa` их два. || `count()` metodidan foydalaning. U bir-birining ustiga tushmaydigan bo‘laklarni sanaydi: `aaaa` da ular ikkita.
+t aaaa ;; banana ;; aa bb aa
+@ change-separator | Дефисы на пробелы | Chiziqchalar o‘rniga bo‘shliq
+r заменяет в строке все дефисы на пробелы
+u Satrdagi barcha chiziqchalarni bo‘shliqqa almashtiradigan
+< line
+! Используйте метод `replace()`. || `replace()` metodidan foydalaning.
+t HTML-CSS-Python ;; one-two ;; hello
+@ first-only | Только первая замена | Faqat birinchi almashtirish
+r заменяет в строке только первое слово `cat` на `dog`
+u Satrda faqat birinchi `cat` so‘zini `dog` ga almashtiradigan
+< line
+! Третий аргумент `replace()` — сколько замен сделать. || `replace()` ning uchinchi argumenti — nechta almashtirish qilish.
+t cat cat ;; my cat and your cat ;; bird
+@ words-count | Количество слов | So‘zlar soni
+r считает, сколько слов в строке
+u Satrda nechta so‘z borligini sanaydigan
+< одна строка — слова, между которыми может быть несколько пробелов || bitta qator — orasida bir nechta bo‘shliq bo‘lishi mumkin bo‘lgan so‘zlar
+> одно число || bitta sonni
+! `split()` без аргументов не обращает внимания на лишние пробелы. || Argumentsiz `split()` ortiqcha bo‘shliqlarga eʼtibor bermaydi.
+t   HTML   CSS Python   ;; Hello ;; one two  three   four
+@ empty-fields | Пустые поля | Bo‘sh maydonlar
+r разбивает строку по запятой и выводит количество частей и сам список // Пустые части тоже считаются.
+u Satrni vergul bo‘yicha bo‘lib, bo‘laklar soni va ro‘yxatning o‘zini chiqaradigan // Bo‘sh bo‘laklar ham hisoblanadi.
+< одна строка, части которой разделены запятыми || bo‘laklari vergul bilan ajratilgan bitta qator
+> две строки: количество частей, затем список || ikki qator: bo‘laklar soni, keyin ro‘yxatni
+t a,,b, ;; red,green ;; x
+@ words-hyphen | Слова через дефис | So‘zlar chiziqcha bilan
+r считывает слова и выводит их в одной строке через дефис
+u So‘zlarni o‘qib, ularni bitta qatorda chiziqcha bilan chiqaradigan
+< words
+> слова через дефис, без дефиса в начале и в конце || so‘zlarni chiziqcha bilan (boshida va oxirida chiziqchasiz)
+! Используйте `split()` и `join()`. || `split()` va `join()` dan foydalaning.
+t HTML  CSS Python ;; red blue ;; hello
+@ comma-to-slash | Запятые на косую черту | Vergul o‘rniga qiya chiziq
+r считывает имена, записанные через запятую, и выводит их через символ `/`
+u Vergul bilan yozilgan ismlarni o‘qib, ularni `/` belgisi bilan chiqaradigan
+< одна строка — имена, разделённые запятой без пробелов || bitta qator — bo‘shliqsiz vergul bilan ajratilgan ismlar
+! Используйте `split(",")` и `join()`. || `split(",")` va `join()` dan foydalaning.
+t Ali,Malika,Timur ;; Sam,Bob ;; Lola
+@ clean-spaces | Лишние пробелы | Ortiqcha bo‘shliqlar
+r убирает из строки лишние пробелы: по краям их не должно быть, а между словами должен остаться один
+u Satrdan ortiqcha bo‘shliqlarni olib tashlaydigan (chetlarda bo‘shliq qolmaydi, so‘zlar orasida bittasi qoladi)
+< одна строка — слова с лишними пробелами || bitta qator — ortiqcha bo‘shliqli so‘zlar
+! Разбейте строку методом `split()` и соедините обратно через один пробел. || Satrni `split()` bilan bo‘lib, bitta bo‘shliq orqali qayta birlashtiring.
+t   Ali   Karim   ;; I  like   Python ;; cat
+@ sum-two-fields | Два числа в одной строке | Bitta qatorda ikki son
+r считывает два числа, записанные в одной строке, и выводит их сумму
+u Bitta qatorda yozilgan ikki sonni o‘qib, ularning yig‘indisini chiqaradigan
+< одна строка — два целых числа через пробел || bitta qator — bo‘shliq bilan ajratilgan ikkita butun son
+> одно число — сумму || bitta son — yig‘indini
+! После `split()` получаются строки: каждую нужно преобразовать с помощью `int()`. || `split()` dan keyin satrlar hosil bo‘ladi: har birini `int()` bilan songa aylantirish kerak.
+t 7 5 ;; -3 10 ;; 100 200
+# HOMEWORK
+@ task-01 | Аккуратное имя | Tartibli ism
+r Пользователь ввёл имя небрежно: с лишними пробелами и буквами разного размера. Напишите программу, которая выводит имя без пробелов по краям и с одной большой буквой в начале.
+u Foydalanuvchi ismni beparvo kiritdi: ortiqcha bo‘shliqlar va har xil kattalikdagi harflar bilan. Ismni chetlaridagi bo‘shliqlarsiz va faqat birinchi harfi katta qilib chiqaradigan dastur yozing.
+< одна строка — имя || bitta qator — ism
+! Используйте `strip()` и `capitalize()`. || `strip()` va `capitalize()` dan foydalaning.
+t    mALIKA   ;; ali ;; TIMUR
+@ task-02 | Слова в предложении | Gapdagi so‘zlar
+r считает, сколько слов в предложении
+u Gapda nechta so‘z borligini sanaydigan
+< одна строка — предложение || bitta qator — gap
+> одно число || bitta sonni
+t I like to code ;; Hello ;; Python is easy to learn
+@ task-03 | Хештеги | Xeshteglar
+r превращает слова в хештеги: ставит перед каждым словом символ `#`
+u So‘zlarni xeshteglarga aylantiradigan: har bir so‘z oldiga `#` belgisini qo‘yadigan
+< words
+> хештеги в одну строку через пробел || xeshteglarni bitta qatorda bo‘shliq bilan
+! Соедините слова через `" #"` и добавьте ещё один `#` в начале. || So‘zlarni `" #"` bilan birlashtirib, boshiga yana bitta `#` qo‘shing.
+t python django ;; travel ;; food tea cake
+@ task-04 | Добрый редактор | Mehribon muharrir
+r заменяет в предложении все слова `bad` на `good`
+u Gapdagi barcha `bad` so‘zlarini `good` ga almashtiradigan
+< одна строка — предложение || bitta qator — gap
+t bad day, bad food ;; not bad ;; nice weather
+@ task-05 | Число или нет | Sonmi yoki yo‘q
+r проверяет, состоит ли строка только из цифр, и если да, умножает число на 2
+u Satr faqat raqamlardan iboratligini tekshirib, shunday bo‘lsa sonni 2 ga ko‘paytiradigan
+< line
+> число, умноженное на 2, а если в строке есть что-то кроме цифр — `Not a number` || 2 ga ko‘paytirilgan sonni, satrda raqamdan boshqa narsa bo‘lsa `Not a number`
+! Используйте метод `isdigit()`. || `isdigit()` metodidan foydalaning.
+t 42 ;; hello ;; 12a
+@ task-06 | Имя файла | Fayl nomi
+r составляет имя файла из названия документа: записывает слова маленькими буквами и соединяет их символом `_`
+u Hujjat nomidan fayl nomini tuzadigan: so‘zlarni kichik harflar bilan yozib, ularni `_` belgisi bilan birlashtiradigan
+< одна строка — название документа, между словами может быть несколько пробелов || bitta qator — hujjat nomi (so‘zlar orasida bir nechta bo‘shliq bo‘lishi mumkin)
+t   My  Home Work   ;; Report ;; Python Lesson 10
+s
+text = input()
+print("_".join(text.lower().split()))
+@ task-07 | Фамилия и инициалы | Familiya va initsiallar
+r составляет подпись для документа: фамилия, пробел, первая буква имени с точкой и первая буква отчества с точкой
+u Hujjat uchun imzo (familiya, bo‘shliq, ismning birinchi harfi va nuqta, otasining ismining birinchi harfi va nuqta) tuzadigan
+< одна строка — имя, отчество и фамилия через пробел || bitta qator — bo‘shliq bilan ajratilgan ism, otasining ismi va familiya
+> подпись в формате `Фамилия И.О.` || imzoni `Familiya I.O.` formatida
+t Ali Bek Karimov ;; Lola Timur Valieva ;; John Ronald Tolkien

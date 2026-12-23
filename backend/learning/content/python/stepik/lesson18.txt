@@ -1,0 +1,179 @@
+@ distinct | Без повторов | Takrorsiz
+r считывает числа и выводит, сколько среди них разных, а затем список разных чисел по возрастанию
+u Sonlarni o‘qib, ular orasida nechta har xil son borligini, keyin har xil sonlar ro‘yxatini o‘sish tartibida chiqaradigan
+< nums
+> две строки: количество, затем список || ikki qator: soni, keyin ro‘yxatni
+! `set()` убирает повторы, а `sorted()` возвращает список по порядку. || `set()` takrorlarni olib tashlaydi, `sorted()` esa tartibli ro‘yxat qaytaradi.
+t 3 1 3 2 1 ;; 5 5 5 ;; 10 -1 0
+s
+numbers = set([int(part) for part in input().split()])
+print(len(numbers))
+print(sorted(numbers))
+@ empty-set | Добавить дважды | Ikki marta qo‘shish
+r создаёт пустое множество, добавляет в него два введённых слова и выводит, сколько в нём элементов
+u Bo‘sh to‘plam yaratib, unga kiritilgan ikki so‘zni qo‘shadigan va unda nechta element borligini chiqaradigan
+< word2
+> одно число || bitta sonni
+! Пустое множество — это `set()`, а не `{}`. Повторное добавление ничего не меняет. || Bo‘sh to‘plam — `{}` emas, `set()`. Takroriy qo‘shish hech narsani o‘zgartirmaydi.
+t cat\ncat ;; cat\ndog ;; Cat\ncat
+s
+values = set()
+values.add(input())
+values.add(input())
+print(len(values))
+@ add-update | Один и несколько | Bitta va bir nechta
+r Есть множество `values = {1, 2}`. Напишите программу, которая добавляет в него сначала одно число, а затем несколько чисел.
+u `values = {1, 2}` to‘plami bor. Unga avval bitta sonni, keyin bir nechta sonni qo‘shadigan dastur yozing.
+< + две строки: одно целое число, затем целые числа через пробел || ikki qator: bitta butun son, keyin bo‘shliq bilan ajratilgan butun sonlar
+> отсортированный список элементов множества || to‘plam elementlarining tartiblangan ro‘yxatini
+! `add()` добавляет один элемент, `update()` — все элементы списка. || `add()` bitta elementni, `update()` ro‘yxatning barcha elementlarini qo‘shadi.
+t 3\n3 4 ;; 1\n2 ;; 10\n-5 0 7
+s
+values = {1, 2}
+values.add(int(input()))
+values.update([int(part) for part in input().split()])
+print(sorted(values))
+@ discard | Убрать, если есть | Bor bo‘lsa olib tashlash
+r Есть множество `values = {1, 2, 3}`. Напишите программу, которая убирает из него введённое число. Если такого числа нет, множество не меняется.
+u `values = {1, 2, 3}` to‘plami bor. Undan kiritilgan sonni olib tashlaydigan dastur yozing. Bunday son bo‘lmasa, to‘plam o‘zgarmaydi.
+< int
+> отсортированный список элементов множества || to‘plam elementlarining tartiblangan ro‘yxatini
+! Метод `discard()` не вызывает ошибку, если элемента нет. || Element bo‘lmasa ham `discard()` metodi xato bermaydi.
+t 2 ;; 9 ;; 1
+s
+values = {1, 2, 3}
+values.discard(int(input()))
+print(sorted(values))
+@ intersection | Общие элементы | Umumiy elementlar
+r =common(first, second) находит элементы, которые есть в обоих множествах
+u Ikkala to‘plamda ham bor elementlarni topadigan
+< f first:set second:set
+> ret отсортированный список || tartiblangan ro‘yxatni
+! Пересечение множеств — оператор `&`. || To‘plamlar kesishmasi — `&` operatori.
+c print(common({1, 2, 3}, {2, 3, 4})) ;; print(common({1}, {2})) ;; print(common({5, 1}, {1, 5}))
+s
+def common(first, second):
+    return sorted(first & second)
+@ union | Все элементы | Barcha elementlar
+r =all_items(first, second) находит элементы, которые есть хотя бы в одном из множеств
+u To‘plamlarning kamida bittasida bor elementlarni topadigan
+< f first:set second:set
+> ret отсортированный список || tartiblangan ro‘yxatni
+! Объединение множеств — оператор `|`. || To‘plamlar birlashmasi — `|` operatori.
+c print(all_items({1, 2, 3}, {2, 3, 4})) ;; print(all_items({9}, {1})) ;; print(all_items(set(), {7}))
+s
+def all_items(first, second):
+    return sorted(first | second)
+@ left-only | Только в первом | Faqat birinchisida
+r =only_first(first, second) находит элементы, которые есть в первом множестве, но которых нет во втором
+u Birinchi to‘plamda bor, lekin ikkinchisida yo‘q elementlarni topadigan
+< f first:set second:set
+> ret отсортированный список || tartiblangan ro‘yxatni
+! Разность множеств — оператор `-`. || To‘plamlar ayirmasi — `-` operatori.
+c print(only_first({1, 2, 3}, {2, 3, 4})) ;; print(only_first({2}, {2})) ;; print(only_first({5, 4}, {1}))
+s
+def only_first(first, second):
+    return sorted(first - second)
+@ exclusive | Ровно в одном | Aynan bittasida
+r =only_one(first, second) находит элементы, которые есть ровно в одном из множеств
+u To‘plamlarning aynan bittasida bor elementlarni topadigan
+< f first:set second:set
+> ret отсортированный список || tartiblangan ro‘yxatni
+! Используйте оператор `^`. || `^` operatoridan foydalaning.
+c print(only_one({1, 2, 3}, {2, 3, 4})) ;; print(only_one({1}, {1})) ;; print(only_one({1}, {2}))
+s
+def only_one(first, second):
+    return sorted(first ^ second)
+@ all-required | Хватает ли прав | Ruxsatlar yetarlimi
+r =allowed(required, granted) проверяет, что все нужные права выданы // `required` — нужные права, `granted` — выданные.
+u Barcha kerakli ruxsatlar berilganini tekshiradigan // `required` — kerakli, `granted` — berilgan ruxsatlar.
+< f required:set granted:set
+> ret `True`, если все нужные права есть, иначе `False` || barcha kerakli ruxsatlar bo‘lsa `True`, aks holda `False`
+! Запись `a <= b` проверяет, что множество `a` целиком входит в `b`. || `a <= b` yozuvi `a` to‘plami `b` ga to‘liq kirishini tekshiradi.
+c print(allowed({"read", "write"}, {"read"})) ;; print(allowed({"read"}, {"read", "write"})) ;; print(allowed({"read"}, {"read"}))
+s
+def allowed(required, granted):
+    return required <= granted
+@ missing | Каких прав не хватает | Qaysi ruxsatlar yetishmaydi
+r =missing(required, granted) находит нужные права, которые ещё не выданы
+u Hali berilmagan kerakli ruxsatlarni topadigan
+< f required:set granted:set
+> ret отсортированный список || tartiblangan ro‘yxatni
+c print(missing({"read", "write"}, {"read"})) ;; print(missing({"read"}, {"read", "write"})) ;; print(missing({"write", "delete", "read"}, set()))
+s
+def missing(required, granted):
+    return sorted(required - granted)
+@ unique-words | Разные слова | Har xil so‘zlar
+r считает, сколько в строке разных слов // Слова `Red` и `red` считаются одинаковыми.
+u Satrda nechta har xil so‘z borligini sanaydigan // `Red` va `red` bir xil so‘z hisoblanadi.
+< words
+> одно число || bitta sonni
+! Сначала приведите строку к маленьким буквам. || Avval satrni kichik harflarga o‘tkazing.
+t Red blue RED ;; one two three ;; go Go GO
+@ preserve-first | Повторы убрать, порядок оставить | Takrorsiz, lekin tartib bilan
+r считывает числа и убирает повторы, сохраняя порядок первого появления
+u Sonlarni o‘qib, birinchi paydo bo‘lish tartibini saqlagan holda takrorlarni olib tashlaydigan
+< nums
+> список || ro‘yxatni
+! Множество не хранит порядок. Запоминайте в нём уже встреченные числа, а результат собирайте в список. || To‘plam tartibni saqlamaydi. Uchragan sonlarni unda eslab boring, natijani esa ro‘yxatga yig‘ing.
+t 3 1 3 2 1 ;; 5 5 5 ;; 9 8 7
+s
+seen = set()
+result = []
+for part in input().split():
+    number = int(part)
+    if number not in seen:
+        seen.add(number)
+        result.append(number)
+print(result)
+# HOMEWORK
+@ task-01 | Гости на празднике | Bayramdagi mehmonlar
+r На входе записывают имя каждого вошедшего. Некоторые гости выходили и возвращались, поэтому имена повторяются. Напишите программу, которая считает, сколько разных гостей пришло.
+u Kirishda har bir kirgan odamning ismi yoziladi. Baʼzi mehmonlar chiqib, qaytib kelgan, shuning uchun ismlar takrorlanadi. Nechta har xil mehmon kelganini sanaydigan dastur yozing.
+< одна строка — имена через пробел || bitta qator — bo‘shliq bilan ajratilgan ismlar
+> одно число || bitta sonni
+t Ali Bob Ali Lola Bob ;; Sam ;; Nora Aziz
+@ task-02 | Общие друзья | Umumiy do‘stlar
+r находит общих друзей двух людей
+u Ikki odamning umumiy do‘stlarini topadigan
+< + две строки: имена друзей первого человека через пробел, затем имена друзей второго || ikki qator: birinchi odamning do‘stlari ismlari bo‘shliq bilan, keyin ikkinchisiniki
+> список имён по алфавиту || ismlar ro‘yxatini alifbo tartibida
+t Bob Lola Tim\nLola Tim Max ;; Ali\nSam ;; Nora Bob\nBob Nora
+s
+first = set(input().split())
+second = set(input().split())
+print(sorted(first & second))
+@ task-03 | Кто не сдал домашнее задание | Kim uy vazifasini topshirmadi
+r находит учеников, которые не сдали домашнее задание
+u Uy vazifasini topshirmagan o‘quvchilarni topadigan
+< + две строки: имена всех учеников группы через пробел, затем имена тех, кто сдал || ikki qator: guruhdagi barcha o‘quvchilar ismlari bo‘shliq bilan, keyin topshirganlarniki
+> список имён по алфавиту || ismlar ro‘yxatini alifbo tartibida
+t Ali Bob Lola Tim\nBob Tim ;; Sam Nora\nNora Sam ;; Zoe Aziz Kim\nKim
+s
+group = set(input().split())
+done = set(input().split())
+print(sorted(group - done))
+@ task-04 | Разные буквы | Har xil harflar
+r считает, сколько в слове разных букв
+u So‘zda nechta har xil harf borligini sanaydigan
+< одно слово из маленьких букв || kichik harflardan iborat bitta so‘z
+> одно число || bitta sonni
+t mississippi ;; cat ;; aaa
+@ task-05 | Готов к проекту | Loyihaga tayyor
+r Чтобы начать проект, нужно пройти темы `html`, `css` и `python`. Напишите программу, которая проверяет, готов ли ученик.
+u Loyihani boshlash uchun `html`, `css` va `python` mavzularini o‘tish kerak. O‘quvchi tayyorligini tekshiradigan dastur yozing.
+< одна строка — пройденные темы через пробел || bitta qator — bo‘shliq bilan ajratilgan o‘tilgan mavzular
+> `Ready`, если все нужные темы пройдены, иначе `Not yet` || barcha kerakli mavzular o‘tilgan bo‘lsa `Ready`, aks holda `Not yet`
+t css git python html ;; html css ;; python html css
+@ task-06 | Общие буквы | Umumiy harflar
+r считает, сколько разных букв есть одновременно в двух словах
+u Ikkala so‘zda ham bor har xil harflar sonini sanaydigan
+< + два слова из маленьких букв, каждое на отдельной строке || kichik harflardan iborat ikkita so‘z, har biri alohida qatorda
+> одно число || bitta sonni
+t book\nlook ;; cat\ndog ;; level\nlevel
+@ task-07 | Новые слова урока | Darsning yangi so‘zlari
+r Ученик выписал слова из текста и отдельно слова, которые уже знает. Напишите программу, которая находит слова, которые нужно выучить.
+u O‘quvchi matndagi so‘zlarni va alohida allaqachon biladigan so‘zlarini yozib chiqdi. O‘rganish kerak bo‘lgan so‘zlarni topadigan dastur yozing.
+< + две строки: слова из текста через пробел, затем знакомые слова || ikki qator: matndagi so‘zlar bo‘shliq bilan, keyin tanish so‘zlar
+> список слов по алфавиту || so‘zlar ro‘yxatini alifbo tartibida
+t red blue green\ngreen yellow ;; cat dog\ncat dog ;; sun moon sun\nstar

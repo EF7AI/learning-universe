@@ -1,0 +1,168 @@
+@ countdown | Отсчёт с while | while bilan sanoq
+r выводит числа от `n` до 1 с помощью цикла `while`
+u `n` dan 1 gacha sonlarni `while` sikli yordamida chiqaradigan
+< n
+> числа по убыванию, каждое на отдельной строке || sonlarni kamayish tartibida, har birini alohida qatorda
+! Не забудьте уменьшать число внутри цикла, иначе цикл не остановится. || Sikl ichida sonni kamaytirishni unutmang, aks holda sikl to‘xtamaydi.
+t 3 ;; 5 ;; 1
+@ up-to-three | Вверх до n | n gacha yuqoriga
+r выводит числа от 1 до `n` с помощью цикла `while`
+u 1 dan `n` gacha sonlarni `while` sikli yordamida chiqaradigan
+< n
+> числа по возрастанию, каждое на отдельной строке || sonlarni o‘sish tartibida, har birini alohida qatorda
+! Начальное значение задайте до цикла. || Boshlang‘ich qiymatni sikldan oldin bering.
+t 3 ;; 6 ;; 1
+s
+n = int(input())
+number = 1
+while number <= n:
+    print(number)
+    number += 1
+@ until-zero | До нуля | Nolgacha
+r считывает числа до тех пор, пока не встретится `0`, и выводит каждое из них // Сам `0` выводить не нужно.
+u `0` uchraguncha sonlarni o‘qib, har birini chiqaradigan // `0` ning o‘zini chiqarish kerak emas.
+< zero
+> введённые числа, каждое на отдельной строке || kiritilgan sonlarni, har birini alohida qatorda
+t 4\n-2\n0 ;; 10\n0 ;; 1\n2\n3\n0
+@ sum-until-zero | Сумма до нуля | Nolgacha yig‘indi
+r складывает числа до тех пор, пока не встретится `0`
+u `0` uchraguncha sonlarni qo‘shadigan
+< zero
+> одно число — сумму (если первым введён `0`, сумма равна 0) || bitta son — yig‘indini (birinchi bo‘lib `0` kiritilsa, yig‘indi 0)
+t 5\n2\n0 ;; 0 ;; 10\n-3\n8\n0
+@ stop-word | Стоп-слово | To‘xtash so‘zi
+r считывает строки и выводит их, пока не встретится слово `stop` // Само слово `stop` выводить не нужно.
+u `stop` so‘zi uchraguncha satrlarni o‘qib chiqaradigan // `stop` so‘zining o‘zini chiqarish kerak emas.
+< + строки, каждая на отдельной строке ввода (последняя строка — `stop`) || satrlar, har biri alohida qatorda (oxirgi satr — `stop`)
+> введённые строки до слова `stop` || `stop` so‘zigacha kiritilgan satrlarni
+! Используйте `while True` и `break`. || `while True` va `break` dan foydalaning.
+t Ali\nPython\nstop ;; one\nstop ;; cat\ndog\nbird\nstop
+@ first-even | Первое чётное | Birinchi juft
+r перебирает числа от `a` до `b` и выводит первое чётное число // После этого цикл сразу завершается.
+u `a` dan `b` gacha sonlarni aylanib, birinchi juft sonni chiqaradigan // Shundan keyin sikl darhol tugaydi.
+< + два целых числа `a` и `b`, каждое на отдельной строке (`a` меньше `b`) || ikkita butun son `a` va `b`, har biri alohida qatorda (`a` soni `b` dan kichik)
+> одно число || bitta sonni
+! Используйте `break`. || `break` dan foydalaning.
+t 3\n8 ;; 10\n20 ;; -5\n5
+s
+a = int(input())
+b = int(input())
+for number in range(a, b + 1):
+    if number % 2 == 0:
+        print(number)
+        break
+@ skip-three | Пропустить число | Sonni o‘tkazib yuborish
+r перебирает числа от 1 до 5 и выводит все, кроме числа `k`
+u 1 dan 5 gacha sonlarni aylanib, `k` sonidan boshqa hammasini chiqaradigan
+< одно целое число `k` от 1 до 5 || 1 dan 5 gacha bitta butun son `k`
+> четыре числа, каждое на отдельной строке || to‘rtta sonni, har birini alohida qatorda
+! Используйте `continue`. || `continue` dan foydalaning.
+t 3 ;; 1 ;; 5
+s
+k = int(input())
+for number in range(1, 6):
+    if number == k:
+        continue
+    print(number)
+@ positive-only | Только положительные | Faqat musbatlar
+r считывает числа до `0` и выводит только положительные
+u `0` gacha sonlarni o‘qib, faqat musbatlarini chiqaradigan
+< zero
+> положительные числа, каждое на отдельной строке || musbat sonlarni, har birini alohida qatorda
+! Отрицательные числа пропускайте с помощью `continue`. || Manfiy sonlarni `continue` yordamida o‘tkazib yuboring.
+t 5\n-2\n7\n0 ;; -1\n-1\n3\n0 ;; 8\n9\n0
+@ ask-positive | Первое положительное | Birinchi musbat
+r считывает числа, пока не встретится положительное, и выводит его
+u Musbat son uchraguncha sonlarni o‘qib, uni chiqaradigan
+< + целые числа, каждое на отдельной строке, среди них обязательно есть положительное || butun sonlar, har biri alohida qatorda (ular orasida albatta musbat son bor)
+> одно число — первое положительное || bitta son — birinchi musbat sonni
+t -1\n0\n4 ;; 15 ;; -7\n-7\n-7\n1
+@ three-tries | Три попытки | Uch urinish
+r даёт пользователю не больше трёх попыток ввести слово `yes` // Когда введено `yes`, программа выводит `OK` и больше не спрашивает. В конце программа всегда выводит `Done`.
+u Foydalanuvchiga `yes` so‘zini kiritish uchun ko‘pi bilan uch marta imkon beradigan // `yes` kiritilsa, dastur `OK` chiqaradi va boshqa so‘ramaydi. Oxirida dastur doim `Done` chiqaradi.
+< + от одного до трёх слов, каждое на отдельной строке || bittadan uchtagacha so‘z, har biri alohida qatorda
+t no\nyes ;; yes ;; no\nno\nno
+@ pass-loop | Пустой цикл | Bo‘sh sikl
+r запускает цикл на 5 повторений, внутри которого ничего не происходит, а после цикла выводит `Loop finished`
+u Ichida hech narsa bajarilmaydigan 5 takrorli siklni ishga tushirib, sikldan keyin `Loop finished` chiqaradigan
+! Пустое тело цикла заменяет `pass`. || Siklning bo‘sh tanasi o‘rniga `pass` yoziladi.
+@ pass-if | Пустая ветка | Bo‘sh tarmoq
+r проверяет баллы: если их 50 или больше, пока ничего не делает, иначе выводит `Try again`
+u Ballarni tekshirib, 50 yoki undan ko‘p bo‘lsa, hozircha hech narsa qilmaydigan, aks holda `Try again` chiqaradigan
+< одно целое число — количество баллов || bitta butun son — ballar soni
+! В ветку, где пока нечего делать, поставьте `pass`. || Hozircha ish bo‘lmagan tarmoqqa `pass` yozing.
+t 40 ;; 50 ;; 0
+s
+score = int(input())
+if score >= 50:
+    pass
+else:
+    print("Try again")
+@ count-before-stop | Сколько чисел | Nechta son
+r считает, сколько чисел введено до `0`
+u `0` gacha nechta son kiritilganini sanaydigan
+< zero
+> одно число — количество (сам `0` не считается) || bitta son — sanoqni (`0` ning o‘zi hisobga kirmaydi)
+t 2\n-1\n8\n0 ;; 0 ;; 5\n5\n0
+@ sum-positive-stop | Сумма положительных до нуля | Nolgacha musbatlar yig‘indisi
+r считывает числа до `0` и складывает только положительные
+u `0` gacha sonlarni o‘qib, faqat musbatlarini qo‘shadigan
+< zero
+> одно число — сумму положительных чисел || bitta son — musbat sonlar yig‘indisini
+t 5\n-2\n7\n0 ;; -4\n-6\n0 ;; 1\n2\n3\n0
+# HOMEWORK
+@ task-01 | Копилка | Omonat
+r Каждый день в копилку кладут деньги. Напишите программу, которая считает, сколько накопили. Число `0` означает, что копилку разбили.
+u Har kuni omonatga pul solinadi. Qancha yig‘ilganini hisoblaydigan dastur yozing. `0` soni omonat sindirilganini bildiradi.
+< zero
+> одно число — накопленную сумму || bitta son — yig‘ilgan summani
+t 10\n20\n15\n0 ;; 100\n0 ;; 0
+@ task-02 | Угадай число | Sonni top
+r Программа загадала число `7`. Напишите программу, которая считывает попытки игрока, пока он не угадает.
+u Dastur `7` sonini o‘yladi. O‘yinchi topmaguncha uning urinishlarini o‘qiydigan dastur yozing.
+< + целые числа, каждое на отдельной строке (последнее число — `7`) || butun sonlar, har biri alohida qatorda (oxirgi son — `7`)
+> `Try again` после каждой неверной попытки и `Correct!`, когда число угадано || har bir noto‘g‘ri urinishdan keyin `Try again`, son topilganda `Correct!`
+t 3\n9\n7 ;; 7 ;; 1\n7
+@ task-03 | Первый мороз | Birinchi sovuq
+r Каждый день записывают температуру. Напишите программу, которая находит первый день с температурой ниже нуля и сразу останавливается.
+u Har kuni harorat yozib boriladi. Harorat noldan past bo‘lgan birinchi kunni topib, darhol to‘xtaydigan dastur yozing.
+< + целые числа, каждое на отдельной строке, среди них обязательно есть отрицательное || butun sonlar, har biri alohida qatorda (ular orasida albatta manfiy son bor)
+> одно число — первую отрицательную температуру || bitta son — birinchi manfiy haroratni
+! Используйте `break`. || `break` dan foydalaning.
+t 5\n8\n-3\n4 ;; -10 ;; 0\n2\n-1\n-9
+@ task-04 | Выигрыши в игре | O‘yindagi yutuqlar
+r Игрок сыграл 5 раундов. Напишите программу, которая складывает только выигрыши (положительные числа), а проигрыши (отрицательные) пропускает.
+u O‘yinchi 5 raund o‘ynadi. Faqat yutuqlarni (musbat sonlarni) qo‘shib, yutqazishlarni (manfiylarni) o‘tkazib yuboradigan dastur yozing.
+< + пять целых чисел, каждое на отдельной строке || beshta butun son, har biri alohida qatorda
+> одно число — сумму выигрышей || bitta son — yutuqlar yig‘indisini
+! Используйте `continue`. || `continue` dan foydalaning.
+t 4\n-2\n5\n-1\n0 ;; 1\n1\n1\n1\n1 ;; -5\n-5\n-5\n-5\n-5
+@ task-05 | Рост вклада | Omonatning o‘sishi
+r Вклад в банке каждый год увеличивается на 10%. Напишите программу, которая определяет, через сколько лет вклад станет не меньше нужной суммы.
+u Bankdagi omonat har yili 10% ga oshadi. Omonat necha yildan keyin kerakli summadan kam bo‘lmasligini aniqlaydigan dastur yozing.
+< + два натуральных числа, каждое на отдельной строке: вклад сейчас, затем нужная сумма || ikkita natural son, har biri alohida qatorda: hozirgi omonat, keyin kerakli summa
+> одно число — количество лет || bitta son — yillar sonini
+! Каждый год умножайте вклад на `1.1`. || Har yili omonatni `1.1` ga ko‘paytiring.
+t 1000\n2000 ;; 500\n600 ;; 300\n300
+s
+money = int(input())
+goal = int(input())
+years = 0
+while money < goal:
+    money = money * 1.1
+    years += 1
+print(years)
+@ task-06 | Сумма цифр без строки | Satrsiz raqamlar yig‘indisi
+r вычисляет сумму цифр числа с помощью цикла `while`
+u Son raqamlari yig‘indisini `while` sikli yordamida hisoblaydigan
+< одно целое неотрицательное число || bitta manfiy bo‘lmagan butun son
+> одно число — сумму цифр || bitta son — raqamlar yig‘indisini
+! Последняя цифра — `number % 10`, убрать её помогает `number //= 10`. || Oxirgi raqam — `number % 10`, uni olib tashlash uchun `number //= 10`.
+t 1234 ;; 0 ;; 5005
+@ task-07 | Касса магазина | Do‘kon kassasi
+r Кассир вводит цены товаров, а в конце — `0`. Напишите программу, которая выводит сумму чека.
+u Kassir mahsulotlar narxini, oxirida esa `0` ni kiritadi. Chek summasini chiqaradigan dastur yozing.
+< zero
+> одно число — сумму чека || bitta son — chek summasini
+! Используйте `while True` и `break`. || `while True` va `break` dan foydalaning.
+t 4\n5\n0 ;; 12000\n3000\n500\n0 ;; 0

@@ -1,0 +1,2140 @@
+{
+ "1:hello": [
+  "Hello, Python!\n"
+ ],
+ "1:card": [
+  "Python\nBackend\n"
+ ],
+ "1:quote": [
+  "Ali said: \"Hi!\"\n"
+ ],
+ "1:word": [
+  "price\n"
+ ],
+ "1:sum": [
+  "7\n4 + 3\n"
+ ],
+ "1:different": [
+  "25\nPython\n"
+ ],
+ "1:student": [
+  "Ali\n"
+ ],
+ "1:city": [
+  "Samarkand\ncity\n"
+ ],
+ "1:basic-types": [
+  "<class 'int'>\n<class 'str'>\n"
+ ],
+ "1:flag-type": [
+  "<class 'bool'>\n<class 'float'>\n"
+ ],
+ "1:score": [
+  "5\n8\n"
+ ],
+ "1:add": [
+  "3\n"
+ ],
+ "1:independent": [
+  "9\n4\n"
+ ],
+ "1:repair": [
+  "Ali\n"
+ ],
+ "1:comment": [
+  "Ready\n"
+ ],
+ "1:valid": [
+  "Malika\n"
+ ],
+ "1:badge": [
+  "Ali\nPython\n1\n"
+ ],
+ "1:change": [
+  "HTML\nPython\n"
+ ],
+ "1:task-01": [
+  "Aziz\nTashkent\n"
+ ],
+ "1:task-02": [
+  "<class 'int'>\n<class 'float'>\n<class 'str'>\n<class 'bool'>\n"
+ ],
+ "1:task-03": [
+  "55\n"
+ ],
+ "1:task-04": [
+  "20\n"
+ ],
+ "1:task-05": [
+  "10\n55\n"
+ ],
+ "1:task-06": [
+  "20\n"
+ ],
+ "1:task-07": [
+  "50\n"
+ ],
+ "3:at-least": [
+  "True\n",
+  "False\n",
+  "True\n"
+ ],
+ "3:same-code": [
+  "False\n",
+  "True\n",
+  "False\n"
+ ],
+ "3:positive-message": [
+  "Positive\nDone\n",
+  "Done\n",
+  "Done\n"
+ ],
+ "3:threshold": [
+  "Pack\n",
+  "Pack\n",
+  ""
+ ],
+ "3:even": [
+  "Odd\n",
+  "Even\n",
+  "Even\n"
+ ],
+ "3:stock": [
+  "Empty\n",
+  "Available\n",
+  "Available\n"
+ ],
+ "3:pass-border": [
+  "Pass\n",
+  "Retry\n",
+  "Pass\n"
+ ],
+ "3:bigger": [
+  "9\n",
+  "15\n",
+  "7\n"
+ ],
+ "3:sign": [
+  "Zero\n",
+  "Positive\n",
+  "Negative\n"
+ ],
+ "3:rating": [
+  "B\n",
+  "A\n",
+  "C\n"
+ ],
+ "3:quantity-rule": [
+  "Invalid\n",
+  "Empty\n",
+  "Ready\n"
+ ],
+ "3:two-independent": [
+  "Positive\nEven\n",
+  "Positive\n",
+  "Even\n"
+ ],
+ "3:task-01": [
+  "Access denied\n",
+  "Access granted\n",
+  "Access denied\n"
+ ],
+ "3:task-02": [
+  "odd\n",
+  "even\n",
+  "odd\n"
+ ],
+ "3:task-03": [
+  "B\n",
+  "A\n",
+  "C\n",
+  "F\n"
+ ],
+ "3:task-04": [
+  "135.0\n",
+  "100.0\n",
+  "80.5\n"
+ ],
+ "3:task-05": [
+  "negative\n",
+  "positive\n",
+  "zero\n"
+ ],
+ "3:task-06": [
+  "172\n",
+  "180\n",
+  "170\n"
+ ],
+ "3:task-07": [
+  "7\n",
+  "15\n",
+  "0\n"
+ ],
+ "4:inside": [
+  "True\n",
+  "False\n",
+  "True\n"
+ ],
+ "4:both": [
+  "False\n",
+  "True\n",
+  "False\n"
+ ],
+ "4:outside": [
+  "True\n",
+  "True\n",
+  "False\n"
+ ],
+ "4:weekend": [
+  "Rest\n",
+  "Rest\n",
+  "Work\n"
+ ],
+ "4:not-equal": [
+  "True\n",
+  "False\n",
+  "True\n"
+ ],
+ "4:not-empty": [
+  "Empty\n",
+  "Filled\n",
+  "Filled\n"
+ ],
+ "4:none-check": [
+  "No data\n"
+ ],
+ "4:not-none": [
+  "2\n"
+ ],
+ "4:teen": [
+  "Teen\n",
+  "Other\n",
+  "Teen\n"
+ ],
+ "4:strict": [
+  "False\n",
+  "True\n",
+  "False\n"
+ ],
+ "4:ticket": [
+  "Ticket\n",
+  "Enter\n",
+  "Young\n"
+ ],
+ "4:stock-reason": [
+  "Shortage\n",
+  "Ready\n",
+  "Invalid\n"
+ ],
+ "4:allowed-city": [
+  "Pickup\n",
+  "Delivery\n",
+  "Delivery\n"
+ ],
+ "4:valid-score": [
+  "Invalid\n",
+  "Pass\n",
+  "Retry\n"
+ ],
+ "4:task-01": [
+  "Welcome\n",
+  "Sorry\n",
+  "Sorry\n"
+ ],
+ "4:task-02": [
+  "Weekend\n",
+  "Weekend\n",
+  "Workday\n"
+ ],
+ "4:task-03": [
+  "Not comfortable\n",
+  "Comfortable\n",
+  "Comfortable\n"
+ ],
+ "4:task-04": [
+  "Hi, Lola\n",
+  "Name is required\n",
+  "Hi, Timur\n"
+ ],
+ "4:task-05": [
+  "Leap\n",
+  "Common\n",
+  "Leap\n",
+  "Common\n"
+ ],
+ "4:task-06": [
+  "Discount\n",
+  "Discount\n",
+  "Regular\n"
+ ],
+ "4:task-07": [
+  "Inside\n",
+  "Outside\n",
+  "Inside\n"
+ ],
+ "5:three-hi": [
+  "Hi\nHi\nHi\n",
+  "Python\nPython\nPython\n",
+  "Go\nGo\nGo\n"
+ ],
+ "5:two-course": [
+  "Python\nPython\nDone\n",
+  "HTML\nHTML\nDone\n",
+  "English\nEnglish\nDone\n"
+ ],
+ "5:zero-four": [
+  "0\n1\n2\n3\n4\n",
+  "0\n1\n2\n",
+  "0\n"
+ ],
+ "5:human-number": [
+  "1\n2\n3\n",
+  "1\n2\n3\n4\n5\n",
+  "1\n"
+ ],
+ "5:letters-lines": [
+  "c\na\nt\n",
+  "P\ny\nt\nh\no\nn\n",
+  "g\no\n"
+ ],
+ "5:letters-dash": [
+  "c-a-t-",
+  "h-e-l-l-o-",
+  "a-"
+ ],
+ "5:one-five": [
+  "1\n2\n3\n4\n5\n",
+  "4\n5\n6\n7\n",
+  "-1\n0\n1\n"
+ ],
+ "5:four-seven": [
+  "4\n5\n6\n7\n",
+  "10\n11\n12\n13\n",
+  "-2\n-1\n0\n1\n"
+ ],
+ "5:even-range": [
+  "2\n4\n6\n8\n10\n",
+  "2\n4\n6\n",
+  "2\n"
+ ],
+ "5:backward": [
+  "5\n4\n3\n2\n1\n",
+  "3\n2\n1\n",
+  "1\n"
+ ],
+ "5:n-lines": [
+  "Ready\nReady\nReady\n",
+  "Ready\n",
+  ""
+ ],
+ "5:one-n": [
+  "1\n2\n3\n4\n",
+  "1\n2\n3\n4\n5\n6\n7\n",
+  "1\n"
+ ],
+ "5:only-even": [
+  "2\n4\n6\n",
+  "2\n4\n6\n8\n",
+  "2\n"
+ ],
+ "5:squares": [
+  "1\n4\n9\n",
+  "1\n4\n9\n16\n25\n",
+  "1\n"
+ ],
+ "5:task-01": [
+  "3\n2\n1\nStart!\n",
+  "5\n4\n3\n2\n1\nStart!\n",
+  "1\nStart!\n"
+ ],
+ "5:task-02": [
+  "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n",
+  "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15\n",
+  "10 x 1 = 10\n10 x 2 = 20\n10 x 3 = 30\n10 x 4 = 40\n10 x 5 = 50\n"
+ ],
+ "5:task-03": [
+  "cc\naa\ntt\n",
+  "gg\noo\n",
+  "MM\naa\nmm\naa\n"
+ ],
+ "5:task-04": [
+  "3 6 9 12 15 18 ",
+  "3 6 9 ",
+  "3 "
+ ],
+ "5:task-05": [
+  "*\n**\n***\n****\n",
+  "*\n**\n",
+  "*\n**\n***\n****\n*****\n******\n"
+ ],
+ "5:task-06": [
+  "1\n4\n9\n",
+  "1\n4\n9\n16\n",
+  "1\n"
+ ],
+ "5:task-07": [
+  "0\n2\n4\n6\n",
+  "0\n2\n4\n",
+  "0\n"
+ ],
+ "6:sum-four": [
+  "10\n",
+  "18\n",
+  "0\n"
+ ],
+ "6:sum-n": [
+  "15\n",
+  "0\n",
+  "5050\n"
+ ],
+ "6:three-values": [
+  "12\n",
+  "3\n",
+  "7\n"
+ ],
+ "6:count-then-values": [
+  "13\n",
+  "4\n",
+  "6\n"
+ ],
+ "6:positive-count": [
+  "2\n",
+  "4\n",
+  "0\n"
+ ],
+ "6:even-count": [
+  "5\n",
+  "3\n",
+  "0\n"
+ ],
+ "6:count-o": [
+  "2\n",
+  "0\n",
+  "2\n"
+ ],
+ "6:count-spaces": [
+  "2\n",
+  "0\n",
+  "3\n"
+ ],
+ "6:positive-sum": [
+  "12\n",
+  "10\n",
+  "0\n"
+ ],
+ "6:even-sum": [
+  "12\n",
+  "20\n",
+  "0\n"
+ ],
+ "6:product-four": [
+  "24\n",
+  "1\n",
+  "720\n"
+ ],
+ "6:three-multiply": [
+  "30\n",
+  "-8\n",
+  "0\n"
+ ],
+ "6:max-three": [
+  "-2\n",
+  "9\n",
+  "7\n"
+ ],
+ "6:total-and-count": [
+  "12\n2\n",
+  "10\n4\n",
+  "0\n0\n"
+ ],
+ "6:task-01": [
+  "60\n",
+  "500\n",
+  "20\n"
+ ],
+ "6:task-02": [
+  "2\n",
+  "0\n",
+  "3\n"
+ ],
+ "6:task-03": [
+  "90\n",
+  "25\n",
+  "30\n"
+ ],
+ "6:task-04": [
+  "3\n",
+  "0\n",
+  "5\n"
+ ],
+ "6:task-05": [
+  "15\n",
+  "7\n",
+  "18\n"
+ ],
+ "6:task-06": [
+  "15\n",
+  "1\n",
+  "465\n"
+ ],
+ "6:task-07": [
+  "2\n",
+  "0\n",
+  "2\n"
+ ],
+ "7:countdown": [
+  "3\n2\n1\n",
+  "5\n4\n3\n2\n1\n",
+  "1\n"
+ ],
+ "7:up-to-three": [
+  "1\n2\n3\n",
+  "1\n2\n3\n4\n5\n6\n",
+  "1\n"
+ ],
+ "7:until-zero": [
+  "4\n-2\n",
+  "10\n",
+  "1\n2\n3\n"
+ ],
+ "7:sum-until-zero": [
+  "7\n",
+  "0\n",
+  "15\n"
+ ],
+ "7:stop-word": [
+  "Ali\nPython\n",
+  "one\n",
+  "cat\ndog\nbird\n"
+ ],
+ "7:first-even": [
+  "4\n",
+  "10\n",
+  "-4\n"
+ ],
+ "7:skip-three": [
+  "1\n2\n4\n5\n",
+  "2\n3\n4\n5\n",
+  "1\n2\n3\n4\n"
+ ],
+ "7:positive-only": [
+  "5\n7\n",
+  "3\n",
+  "8\n9\n"
+ ],
+ "7:ask-positive": [
+  "4\n",
+  "15\n",
+  "1\n"
+ ],
+ "7:three-tries": [
+  "OK\nDone\n",
+  "OK\nDone\n",
+  "Done\n"
+ ],
+ "7:pass-loop": [
+  "Loop finished\n"
+ ],
+ "7:pass-if": [
+  "Try again\n",
+  "",
+  "Try again\n"
+ ],
+ "7:count-before-stop": [
+  "3\n",
+  "0\n",
+  "2\n"
+ ],
+ "7:sum-positive-stop": [
+  "12\n",
+  "0\n",
+  "6\n"
+ ],
+ "7:task-01": [
+  "45\n",
+  "100\n",
+  "0\n"
+ ],
+ "7:task-02": [
+  "Try again\nTry again\nCorrect!\n",
+  "Correct!\n",
+  "Try again\nCorrect!\n"
+ ],
+ "7:task-03": [
+  "-3\n",
+  "-10\n",
+  "-1\n"
+ ],
+ "7:task-04": [
+  "9\n",
+  "5\n",
+  "0\n"
+ ],
+ "7:task-05": [
+  "8\n",
+  "2\n",
+  "0\n"
+ ],
+ "7:task-06": [
+  "10\n",
+  "0\n",
+  "10\n"
+ ],
+ "7:task-07": [
+  "9\n",
+  "15500\n",
+  "0\n"
+ ],
+ "8:two-by-two": [
+  "1 1\n1 2\n2 1\n2 2\n",
+  "1 1\n",
+  "1 1\n1 2\n1 3\n2 1\n2 2\n2 3\n3 1\n3 2\n3 3\n"
+ ],
+ "8:three-by-two": [
+  "1 1\n1 2\n2 1\n2 2\n3 1\n3 2\n",
+  "1 1\n1 2\n",
+  "1 1\n1 2\n2 1\n2 2\n"
+ ],
+ "8:rectangle": [
+  "***\n***\n",
+  "*****\n*****\n",
+  "*\n*\n"
+ ],
+ "8:two-digits": [
+  "12\n12\n",
+  "12345\n12345\n",
+  "1\n1\n"
+ ],
+ "8:three-stars": [
+  "*\n**\n***\n",
+  "*\n",
+  "*\n**\n***\n****\n*****\n"
+ ],
+ "8:n-triangle": [
+  "####\n###\n##\n#\n",
+  "##\n#\n",
+  "#\n"
+ ],
+ "8:two-groups": [
+  "7\n30\n",
+  "0\n0\n",
+  "2\n2\n"
+ ],
+ "8:group-count": [
+  "2\n1\n",
+  "3\n0\n",
+  "0\n2\n"
+ ],
+ "8:break-inner": [
+  "1 1\n1 2\n2 1\n2 2\n",
+  "1 1\n2 1\n",
+  "1 1\n1 2\n1 3\n2 1\n2 2\n2 3\n"
+ ],
+ "8:skip-diagonal": [
+  "1 2\n2 1\n",
+  "1 2\n1 3\n2 1\n2 3\n3 1\n3 2\n",
+  "1 2\n1 3\n1 4\n2 1\n2 3\n2 4\n3 1\n3 2\n3 4\n4 1\n4 2\n4 3\n"
+ ],
+ "8:table-values": [
+  "1\n2\n3\n2\n4\n6\n",
+  "1\n2\n3\n4\n",
+  "1\n2\n3\n"
+ ],
+ "8:custom-rectangle": [
+  "****\n****\n",
+  "*\n",
+  "**\n**\n**\n"
+ ],
+ "8:task-01": [
+  "####\n####\n",
+  "###\n###\n###\n",
+  "######\n"
+ ],
+ "8:task-02": [
+  "1 2 3 \n2 4 6 \n3 6 9 \n",
+  "1 2 \n2 4 \n",
+  "1 2 3 4 5 \n2 4 6 8 10 \n3 6 9 12 15 \n4 8 12 16 20 \n5 10 15 20 25 \n"
+ ],
+ "8:task-03": [
+  "1 \n1 2 \n1 2 3 \n",
+  "1 \n",
+  "1 \n1 2 \n1 2 3 \n1 2 3 4 \n1 2 3 4 5 \n"
+ ],
+ "8:task-04": [
+  "15\n24\n",
+  "30\n0\n",
+  "6\n15\n"
+ ],
+ "8:task-05": [
+  "1 3\n2 2\n3 1\n",
+  "6 6\n",
+  "1 6\n2 5\n3 4\n4 3\n5 2\n6 1\n"
+ ],
+ "8:task-06": [
+  "1 1\n1 2\n1 3\n2 1\n2 2\n2 3\n",
+  "1 1\n1 2\n",
+  "1 1\n2 1\n3 1\n"
+ ],
+ "8:task-07": [
+  "1 3\n2 2\n3 1\n",
+  "5 5\n",
+  ""
+ ],
+ "9:name-length": [
+  "6\n",
+  "11\n",
+  "1\n"
+ ],
+ "9:empty-safe": [
+  "Empty\n",
+  "Filled\n",
+  "Filled\n"
+ ],
+ "9:first-last": [
+  "P\nn\n",
+  "c\nt\n",
+  "A\nA\n"
+ ],
+ "9:third": [
+  "t\n",
+  "t\n",
+  "3\n"
+ ],
+ "9:first-three": [
+  "Pyt\n",
+  "Hi\n",
+  "Sam\n"
+ ],
+ "9:middle": [
+  "yth\n",
+  "bcd\n",
+  "026\n"
+ ],
+ "9:every-other": [
+  "ace\n",
+  "Pto\n",
+  "135\n"
+ ],
+ "9:reverse": [
+  "nohtyP\n",
+  "level\n",
+  "43 21\n"
+ ],
+ "9:each-character": [
+  "A\nl\ni\n",
+  "c\no\nd\ne\n",
+  "4\n2\n"
+ ],
+ "9:count-a": [
+  "3\n",
+  "0\n",
+  "3\n"
+ ],
+ "9:palindrome": [
+  "True\n",
+  "False\n",
+  "False\n"
+ ],
+ "9:safe-first": [
+  "Empty\n",
+  "P\n",
+  "7\n"
+ ],
+ "9:task-01": [
+  "P n\n",
+  "T t\n",
+  "o k\n"
+ ],
+ "9:task-02": [
+  "olleh\n",
+  "noon\n",
+  "ognajD\n"
+ ],
+ "9:task-03": [
+  "Ale.\n",
+  "Mal.\n",
+  "Bob.\n"
+ ],
+ "9:task-04": [
+  "Wrong email\n",
+  "OK\n",
+  "OK\n"
+ ],
+ "9:task-05": [
+  "Yes\n",
+  "No\n",
+  "Yes\n"
+ ],
+ "9:task-06": [
+  "True\n",
+  "False\n",
+  "True\n"
+ ],
+ "9:task-07": [
+  "4\n",
+  "0\n",
+  "4\n"
+ ],
+ "10:lower": [
+  "python\n",
+  "hello world\n",
+  "cat\n"
+ ],
+ "10:save-upper": [
+  "Ali\nALI\n",
+  "python\nPYTHON\n",
+  "HTML\nHTML\n"
+ ],
+ "10:trim-edges": [
+  "[Ali  Karim]\n",
+  "[Python]\n",
+  "[cat]\n"
+ ],
+ "10:remove-hash": [
+  "Ali#Karim\n",
+  "python\n",
+  "html\n"
+ ],
+ "10:position": [
+  "1\n",
+  "-1\n",
+  "0\n"
+ ],
+ "10:count-fragment": [
+  "2\n",
+  "0\n",
+  "2\n"
+ ],
+ "10:change-separator": [
+  "HTML CSS Python\n",
+  "one two\n",
+  "hello\n"
+ ],
+ "10:first-only": [
+  "dog cat\n",
+  "my dog and your cat\n",
+  "bird\n"
+ ],
+ "10:words-count": [
+  "3\n",
+  "1\n",
+  "4\n"
+ ],
+ "10:empty-fields": [
+  "4\n['a', '', 'b', '']\n",
+  "2\n['red', 'green']\n",
+  "1\n['x']\n"
+ ],
+ "10:words-hyphen": [
+  "HTML-CSS-Python\n",
+  "red-blue\n",
+  "hello\n"
+ ],
+ "10:comma-to-slash": [
+  "Ali/Malika/Timur\n",
+  "Sam/Bob\n",
+  "Lola\n"
+ ],
+ "10:clean-spaces": [
+  "Ali Karim\n",
+  "I like Python\n",
+  "cat\n"
+ ],
+ "10:sum-two-fields": [
+  "12\n",
+  "7\n",
+  "300\n"
+ ],
+ "10:task-01": [
+  "Malika\n",
+  "Ali\n",
+  "Timur\n"
+ ],
+ "10:task-02": [
+  "4\n",
+  "1\n",
+  "5\n"
+ ],
+ "10:task-03": [
+  "#python #django\n",
+  "#travel\n",
+  "#food #tea #cake\n"
+ ],
+ "10:task-04": [
+  "good day, good food\n",
+  "not good\n",
+  "nice weather\n"
+ ],
+ "10:task-05": [
+  "84\n",
+  "Not a number\n",
+  "Not a number\n"
+ ],
+ "10:task-06": [
+  "my_home_work\n",
+  "report\n",
+  "python_lesson_10\n"
+ ],
+ "10:task-07": [
+  "Karimov A.B.\n",
+  "Valieva L.T.\n",
+  "Tolkien J.R.\n"
+ ],
+ "11:three-names": [
+  "['Ali', 'Malika', 'Timur']\n3\n",
+  "['Sam', 'Bob', 'Lola']\n3\n",
+  "['Aziz', 'Aziz', 'Nora']\n3\n"
+ ],
+ "11:first-last": [
+  "red\nblue\n",
+  "one\ntwo\n",
+  "cat\ncat\n"
+ ],
+ "11:slice-first-three": [
+  "['red', 'green', 'blue']\n",
+  "['one', 'two']\n",
+  "['a', 'b', 'c']\n"
+ ],
+ "11:slice-last-two": [
+  "[3, 4]\n",
+  "[10, 20]\n",
+  "[-7, 0]\n"
+ ],
+ "11:replace-middle": [
+  "[10, 99, 30]\n",
+  "[10, 0, 30]\n",
+  "[10, -5, 30]\n"
+ ],
+ "11:increase-first": [
+  "[6, 7]\n",
+  "[15, 7]\n",
+  "[0, 7]\n"
+ ],
+ "11:append-two": [
+  "['Ali', 'Malika', 'Timur']\n",
+  "['Ali', 'Bob', 'Sam']\n",
+  "['Ali', 'Ali', 'Lola']\n"
+ ],
+ "11:append-read": [
+  "2\n['HTML', 'Python']\n",
+  "2\n['red', 'blue']\n",
+  "2\n['I like', 'to code']\n"
+ ],
+ "11:n-values": [
+  "[4, -2, 8]\n",
+  "[100]\n",
+  "[0, 0, 1, 1]\n"
+ ],
+ "11:one-line": [
+  "[7, 5, -1]\n",
+  "[10]\n",
+  "[3, 3, 3, 3]\n"
+ ],
+ "11:sum-list": [
+  "15\n",
+  "0\n",
+  "100\n"
+ ],
+ "11:positive-list": [
+  "[12, 47]\n",
+  "[]\n",
+  "[11, 100]\n"
+ ],
+ "11:values-and-total": [
+  "[4, 6, 2]\n12\n",
+  "[10, -10]\n0\n",
+  "[7]\n7\n"
+ ],
+ "11:safe-last": [
+  "Empty\n",
+  "Python\n",
+  "hello\n"
+ ],
+ "11:task-01": [
+  "['milk', 'bread', 'tea']\n",
+  "['rice', 'oil', 'salt']\n",
+  "['pen', 'pen', 'book']\n"
+ ],
+ "11:task-02": [
+  "4.2\n",
+  "5.0\n",
+  "3.7\n"
+ ],
+ "11:task-03": [
+  "['Mon', 'Holiday', 'Wed']\n",
+  "['Holiday', 'Tue', 'Wed']\n",
+  "['Mon', 'Tue', 'Holiday']\n"
+ ],
+ "11:task-04": [
+  "15\n2\n",
+  "4\n4\n",
+  "0\n-10\n"
+ ],
+ "11:task-05": [
+  "Malika\nTimur\n",
+  "",
+  "Aziza\nKamila\n"
+ ],
+ "11:task-06": [
+  "8\n",
+  "10\n",
+  "0\n"
+ ],
+ "11:task-07": [
+  "[-2, 3, 5]\n",
+  "[]\n",
+  "[7, 7]\n"
+ ],
+ "12:add-group": [
+  "[1, 2, 3, 4]\n",
+  "[5, 6, 7, 8]\n",
+  "[0, 0]\n"
+ ],
+ "12:insert-middle": [
+  "['Ali', 'Malika', 'Timur']\n",
+  "['Ali', 'Bob', 'Timur']\n",
+  "['Ali', 'Lola', 'Timur']\n"
+ ],
+ "12:pop-last": [
+  "blue\n['red', 'green']\n",
+  "two\n['one']\n",
+  "cat\n[]\n"
+ ],
+ "12:remove-first": [
+  "['yes', 'no']\n",
+  "['yes']\n",
+  "['a', 'b', 'no', 'c']\n"
+ ],
+ "12:index-first": [
+  "0\n2\n",
+  "1\n1\n",
+  "1\n3\n"
+ ],
+ "12:safe-remove": [
+  "[1, 2, 3]\n",
+  "[1, 3]\n",
+  "[2, 3]\n"
+ ],
+ "12:sorted-copy": [
+  "[1, 3, 4]\n[4, 1, 3]\n",
+  "[1, 2]\n[1, 2]\n",
+  "[-5, 0, 5]\n[5, -5, 0]\n"
+ ],
+ "12:sort-desc": [
+  "[4, 3, 1]\n",
+  "[9, 7, 7]\n",
+  "[0, -1, -8]\n"
+ ],
+ "12:independent": [
+  "['red', 'green']\n['red', 'green', 'end']\n",
+  "['start']\n['start', 'end']\n",
+  "['a', 'b', 'c']\n['a', 'b', 'c', 'end']\n"
+ ],
+ "12:slice-copy": [
+  "['old', 'car']\n['new', 'car']\n",
+  "['one']\n['new']\n",
+  "['red', 'green', 'blue']\n['new', 'green', 'blue']\n"
+ ],
+ "12:point": [
+  "<class 'tuple'>\n3\n2\n",
+  "<class 'tuple'>\n0\n2\n",
+  "<class 'tuple'>\n-7\n2\n"
+ ],
+ "12:single-tuple": [
+  "(5,)\n1\n",
+  "(0,)\n1\n",
+  "(-10,)\n1\n"
+ ],
+ "12:tuple-join": [
+  "('red', 'green', 'blue')\n",
+  "('red', 'green', 'white')\n",
+  "('red', 'green', 'red')\n"
+ ],
+ "12:tuple-slice": [
+  "('Mon', 'Tue')\n",
+  "('Mon',)\n",
+  "('Mon', 'Tue', 'Wed', 'Thu', 'Fri')\n"
+ ],
+ "12:squares-list": [
+  "[1, 4, 9]\n",
+  "[16, 0]\n",
+  "[100]\n"
+ ],
+ "12:long-words": [
+  "['apple', 'banana']\n",
+  "[]\n",
+  "['Python', 'Django']\n"
+ ],
+ "12:sort-input": [
+  "[9, 7, 4]\n",
+  "[30, 20, 10]\n",
+  "[8, 8, 5]\n"
+ ],
+ "12:tuple-to-list": [
+  "[1, 2, 3, 4]\n(1, 2, 3)\n",
+  "[1, 2, 3, 0]\n(1, 2, 3)\n",
+  "[1, 2, 3, -1]\n(1, 2, 3)\n"
+ ],
+ "12:task-01": [
+  "[2, 3, 5, 5]\n[5, 5, 3, 2]\n",
+  "[4]\n[4]\n",
+  "[3, 4, 5]\n[5, 4, 3]\n"
+ ],
+ "12:task-02": [
+  "['Bob', 'Lola', 'Timur']\n",
+  "['Nora']\n",
+  "['Malika', 'Ali']\n"
+ ],
+ "12:task-03": [
+  "3\n",
+  "0\n",
+  "1\n"
+ ],
+ "12:task-04": [
+  "x = 3, y = 7\n",
+  "x = 0, y = -4\n",
+  "x = 100, y = 25\n"
+ ],
+ "12:task-05": [
+  "[50, 25, 10]\n",
+  "[7]\n",
+  "[4500, 3500]\n"
+ ],
+ "12:task-06": [
+  "1 1\n",
+  "300 500\n",
+  "7 8\n"
+ ],
+ "12:task-07": [
+  "[4, 3, 1]\n[4, 1, 3]\n",
+  "[50, 20, 10]\n[10, 50, 20]\n",
+  "[7]\n[7]\n"
+ ],
+ "13:hello-twice": [
+  "Hello\nHello\n"
+ ],
+ "13:two-lines": [
+  "---\n===\n"
+ ],
+ "13:before-after": [
+  "Before\nInside\nAfter\n"
+ ],
+ "13:loop-calls": [
+  "Tick\nTick\nTick\n",
+  "Tick\n",
+  "Tick\nTick\nTick\nTick\nTick\n"
+ ],
+ "13:greet-names": [
+  "Hello Ali\n",
+  "Hello Malika\n",
+  "Hello Timur\n"
+ ],
+ "13:double-value": [
+  "8\n",
+  "-14\n",
+  "5.0\n"
+ ],
+ "13:sum-values": [
+  "8\n",
+  "8\n",
+  "0\n"
+ ],
+ "13:name-age": [
+  "Ali 18\n",
+  "Malika 20\n",
+  "Sam 7\n"
+ ],
+ "13:positive-check": [
+  "Positive\n",
+  "Not positive\n",
+  "Not positive\n"
+ ],
+ "13:stars-count": [
+  "***\n",
+  "*****\n",
+  "*\n"
+ ],
+ "13:input-name": [
+  "Hello Ali\n",
+  "Hello Malika\n",
+  "Hello Aziz Karimov\n"
+ ],
+ "13:list-report": [
+  "6\n",
+  "30\n",
+  "0\n"
+ ],
+ "13:task-01": [
+  "Hello, Ali!\n",
+  "Hello, Lola!\n",
+  "Hello, Robot!\n"
+ ],
+ "13:task-02": [
+  "-----\n",
+  "----------\n",
+  "-\n"
+ ],
+ "13:task-03": [
+  "Tea: 5$\n",
+  "Cake: 12$\n",
+  "Water: 1$\n"
+ ],
+ "13:task-04": [
+  "even\n",
+  "odd\n",
+  "even\n"
+ ],
+ "13:task-05": [
+  "3\n2\n1\n",
+  "1\n",
+  "5\n4\n3\n2\n1\n"
+ ],
+ "13:task-06": [
+  "Second\n",
+  "First\n",
+  "Draw\n"
+ ],
+ "13:task-07": [
+  "======\nPython\n======\n",
+  "==\nHi\n==\n",
+  "====\nMenu\n====\n"
+ ],
+ "14:double-result": [
+  "12\n",
+  "13\n",
+  "-4\n"
+ ],
+ "14:sum-result": [
+  "8\n",
+  "16\n",
+  "0\n"
+ ],
+ "14:positive-value": [
+  "True\n",
+  "False\n",
+  "False\n"
+ ],
+ "14:clean-name": [
+  "Ali Karim\n",
+  "Lola\n",
+  "Sam\n"
+ ],
+ "14:nonnegative": [
+  "0\n",
+  "7\n",
+  "0\n"
+ ],
+ "14:larger-value": [
+  "9\n",
+  "5\n",
+  "3\n"
+ ],
+ "14:sum-loop": [
+  "9\n",
+  "0\n",
+  "1\n"
+ ],
+ "14:first-even": [
+  "4\n",
+  "None\n",
+  "8\n"
+ ],
+ "14:edges": [
+  "(4, 2)\n",
+  "4 2\n",
+  "(7, 7)\n"
+ ],
+ "14:sum-count": [
+  "(9, 3)\n",
+  "3.0\n",
+  "(0, 0)\n"
+ ],
+ "14:double-input": [
+  "49\n",
+  "9\n",
+  "0\n"
+ ],
+ "14:total-price": [
+  "36000\n",
+  "41000\n",
+  "700\n"
+ ],
+ "14:task-01": [
+  "12\n",
+  "22\n",
+  "1\n"
+ ],
+ "14:task-02": [
+  "False\n",
+  "True\n",
+  "True\n"
+ ],
+ "14:task-03": [
+  "9\n",
+  "8\n",
+  "7\n"
+ ],
+ "14:task-04": [
+  "15\n",
+  "100\n",
+  "0\n"
+ ],
+ "14:task-05": [
+  "o\n",
+  "None\n",
+  "a\n"
+ ],
+ "14:task-06": [
+  "8\n",
+  "8\n",
+  "6\n"
+ ],
+ "14:task-07": [
+  "8\n",
+  "0\n",
+  "0\n"
+ ],
+ "15:local-name": [
+  "Malika\nAli\n",
+  "Malika\nTimur\n",
+  "Malika\nMalika\n"
+ ],
+ "15:local-number": [
+  "6\n5\n",
+  "1\n0\n",
+  "0\n-1\n"
+ ],
+ "15:append-shared": [
+  "[1, 2, 0]\n",
+  "[0]\n",
+  "[5, 0, 0]\n"
+ ],
+ "15:copy-result": [
+  "[1, 2, 0]\n",
+  "[1, 2]\n",
+  "[0]\n"
+ ],
+ "15:keyword-order": [
+  "7\n",
+  "7\n",
+  "-7\n"
+ ],
+ "15:keyword-price": [
+  "300\n",
+  "5000\n",
+  "0\n"
+ ],
+ "15:default-times": [
+  "HiHi\n",
+  "HiHiHi\n",
+  "ab\n"
+ ],
+ "15:default-quantity": [
+  "50\n",
+  "200\n",
+  "2000\n"
+ ],
+ "15:fresh-list": [
+  "[1]\n",
+  "[1]\n[2]\n",
+  "[1, 2, 3]\n"
+ ],
+ "15:zero-is-value": [
+  "10\n",
+  "0\n",
+  "25\n"
+ ],
+ "15:greet-prefix": [
+  "Hello Ali\n",
+  "Salom Malika\n",
+  "Hi Sam\n"
+ ],
+ "15:explicit-input": [
+  "8\n",
+  "12\n",
+  "-2\n"
+ ],
+ "15:task-01": [
+  "112.0\n",
+  "120.0\n",
+  "5000.0\n"
+ ],
+ "15:task-02": [
+  "Aziz from Bukhara\n",
+  "Aziz from Bukhara\n",
+  "Lola from Khiva\n"
+ ],
+ "15:task-03": [
+  "hi hi\n",
+  "go-go-go\n",
+  "la+la\n"
+ ],
+ "15:task-04": [
+  "0\n10\n",
+  "0\n0\n",
+  "0\n-5\n"
+ ],
+ "15:task-05": [
+  "['pen']\n",
+  "['pen', 'book']\n",
+  "['pen']\n['cup']\n"
+ ],
+ "15:task-06": [
+  "0\n",
+  "-5\n",
+  "8\n"
+ ],
+ "15:task-07": [
+  "['tea', 'bag']\n",
+  "['tea']\n",
+  "['tea', 'cake']\n"
+ ],
+ "16:parse-integers": [
+  "[4, 6, 2]\n",
+  "[]\n",
+  "[-7]\n"
+ ],
+ "16:clean-words": [
+  "['ali', 'karim']\n",
+  "['i', 'like', 'python']\n",
+  "[]\n"
+ ],
+ "16:threshold": [
+  "[60, 90]\n",
+  "[90]\n",
+  "[50, 60]\n"
+ ],
+ "16:positive-list": [
+  "[2, 4]\n",
+  "[]\n",
+  "[0, -2]\n"
+ ],
+ "16:average-values": [
+  "4.0\n",
+  "None\n",
+  "5.0\n"
+ ],
+ "16:maximum-or-none": [
+  "-2\n",
+  "None\n",
+  "9\n"
+ ],
+ "16:format-count": [
+  "Count: 3\n",
+  "Count: 0\n",
+  "Count: 125\n"
+ ],
+ "16:format-missing": [
+  "No data\n",
+  "Average: 0.0\n",
+  "Average: 4.5\n"
+ ],
+ "16:test-boundary": [
+  "1\n",
+  "0\n",
+  "3\n"
+ ],
+ "16:test-zero": [
+  "8\n",
+  "0\n",
+  "None\n"
+ ],
+ "16:parse-and-sum": [
+  "12\n",
+  "10\n",
+  "1\n"
+ ],
+ "16:filter-and-average": [
+  "80.0\n",
+  "60.0\n",
+  "None\n"
+ ],
+ "16:task-01": [
+  "Total: 35\n",
+  "Total: 12000\n",
+  "Total: 4\n"
+ ],
+ "16:task-02": [
+  "Passed: 2 of 4\n",
+  "Passed: 0 of 0\n",
+  "Passed: 2 of 2\n"
+ ],
+ "16:task-03": [
+  "A.V.\n",
+  "L.K.\n",
+  "J.R.T.\n"
+ ],
+ "16:task-04": [
+  "0\n",
+  "3.0\n",
+  "5.0\n"
+ ],
+ "16:task-05": [
+  "37500 sum\n",
+  "120000 sum\n",
+  "12500\n"
+ ],
+ "16:task-06": [
+  "[12, 30]\n",
+  "[]\n",
+  "[11, 15]\n"
+ ],
+ "16:task-07": [
+  "Passed: 2\n",
+  "Passed: 3\n",
+  "0\n"
+ ],
+ "17:student-name": [
+  "Ali\n18\n",
+  "Malika\n20\n",
+  "Sam\n7\n"
+ ],
+ "17:empty-record": [
+  "{'city': 'Samarkand'}\n1\n",
+  "{'city': 'Tashkent'}\n1\n",
+  "{'city': 'Khiva'}\n1\n"
+ ],
+ "17:get-score": [
+  "0\n",
+  "90\n",
+  "0\n"
+ ],
+ "17:present-zero": [
+  "True\n",
+  "False\n",
+  "False\n"
+ ],
+ "17:replace-age": [
+  "{'name': 'Ali', 'age': 19}\n",
+  "{'age': 1}\n",
+  "11\n"
+ ],
+ "17:remove-key": [
+  "5\n{'name': 'Ali', 'city': 'Bukhara'}\n",
+  "Ali\n{'city': 'Bukhara', 'temp': 5}\n",
+  "Bukhara\n{'name': 'Ali', 'temp': 5}\n"
+ ],
+ "17:items-loop": [
+  "Ali 80\nMalika 95\n",
+  "Sam 100\n",
+  "Bob 1\nLola 2\nTimur 3\n"
+ ],
+ "17:values-sum": [
+  "175\n",
+  "0\n",
+  "7\n"
+ ],
+ "17:word-count": [
+  "{'red': 2, 'blue': 1}\n",
+  "{'cat': 1}\n",
+  "{'a': 3, 'b': 2}\n"
+ ],
+ "17:build-squares": [
+  "{1: 1, 2: 4, 3: 9}\n",
+  "{1: 1}\n",
+  "{1: 1, 2: 4, 3: 9, 4: 16, 5: 25}\n"
+ ],
+ "17:names-list": [
+  "Ali\nMalika\n",
+  "Sam\n",
+  "Bob\nLola\nNora\n"
+ ],
+ "17:high-scores": [
+  "['Malika']\n",
+  "['Sam']\n",
+  "[]\n"
+ ],
+ "17:task-01": [
+  "Lola from Samarkand\n",
+  "Aziz from Khiva\n",
+  "Ann from Paris\n"
+ ],
+ "17:task-02": [
+  "Not in menu\n",
+  "5\n",
+  "12\n"
+ ],
+ "17:task-03": [
+  "Ali: 2\nLola: 1\n",
+  "Sam: 1\n",
+  "Bob: 2\nNora: 2\nAziz: 1\n"
+ ],
+ "17:task-04": [
+  "{'pens': 7, 'books': 4}\n",
+  "{'pens': 0}\n",
+  "{'cups': 3, 'bags': 1}\n"
+ ],
+ "17:task-05": [
+  "Lola\n",
+  "Sam\n",
+  "Nora\n"
+ ],
+ "17:task-06": [
+  "3\n",
+  "0\n",
+  "1\n"
+ ],
+ "17:task-07": [
+  "18000\n",
+  "90000\n",
+  "105000\n"
+ ],
+ "18:distinct": [
+  "3\n[1, 2, 3]\n",
+  "1\n[5]\n",
+  "3\n[-1, 0, 10]\n"
+ ],
+ "18:empty-set": [
+  "1\n",
+  "2\n",
+  "2\n"
+ ],
+ "18:add-update": [
+  "[1, 2, 3, 4]\n",
+  "[1, 2]\n",
+  "[-5, 0, 1, 2, 7, 10]\n"
+ ],
+ "18:discard": [
+  "[1, 3]\n",
+  "[1, 2, 3]\n",
+  "[2, 3]\n"
+ ],
+ "18:intersection": [
+  "[2, 3]\n",
+  "[]\n",
+  "[1, 5]\n"
+ ],
+ "18:union": [
+  "[1, 2, 3, 4]\n",
+  "[1, 9]\n",
+  "[7]\n"
+ ],
+ "18:left-only": [
+  "[1]\n",
+  "[]\n",
+  "[4, 5]\n"
+ ],
+ "18:exclusive": [
+  "[1, 4]\n",
+  "[]\n",
+  "[1, 2]\n"
+ ],
+ "18:all-required": [
+  "False\n",
+  "True\n",
+  "True\n"
+ ],
+ "18:missing": [
+  "['write']\n",
+  "[]\n",
+  "['delete', 'read', 'write']\n"
+ ],
+ "18:unique-words": [
+  "2\n",
+  "3\n",
+  "1\n"
+ ],
+ "18:preserve-first": [
+  "[3, 1, 2]\n",
+  "[5]\n",
+  "[9, 8, 7]\n"
+ ],
+ "18:task-01": [
+  "3\n",
+  "1\n",
+  "2\n"
+ ],
+ "18:task-02": [
+  "['Lola', 'Tim']\n",
+  "[]\n",
+  "['Bob', 'Nora']\n"
+ ],
+ "18:task-03": [
+  "['Ali', 'Lola']\n",
+  "[]\n",
+  "['Aziz', 'Zoe']\n"
+ ],
+ "18:task-04": [
+  "4\n",
+  "3\n",
+  "1\n"
+ ],
+ "18:task-05": [
+  "Ready\n",
+  "Not yet\n",
+  "Ready\n"
+ ],
+ "18:task-06": [
+  "2\n",
+  "0\n",
+  "3\n"
+ ],
+ "18:task-07": [
+  "['blue', 'red']\n",
+  "[]\n",
+  "['moon', 'sun']\n"
+ ],
+ "19:total": [
+  "9\n",
+  "0\n",
+  "100\n"
+ ],
+ "19:product": [
+  "24\n",
+  "1\n",
+  "0\n"
+ ],
+ "19:student-total": [
+  "Ali 9\n",
+  "Malika 0\n",
+  "Sam 60\n"
+ ],
+ "19:rest-count": [
+  "2\n",
+  "0\n",
+  "1\n"
+ ],
+ "19:details": [
+  "city Samarkand\nlevel beginner\n",
+  "age 18\n",
+  "a 1\nb 2\nc 3\n"
+ ],
+ "19:keyword-count": [
+  "2\n",
+  "0\n",
+  "3\n"
+ ],
+ "19:unpack-list": [
+  "15\n",
+  "10\n",
+  "7\n"
+ ],
+ "19:unpack-ordinary": [
+  "7\n",
+  "-7\n",
+  "0\n"
+ ],
+ "19:unpack-dict": [
+  "Ali: Samarkand\n",
+  "Lola: Khiva\n",
+  "Sam: Paris\n"
+ ],
+ "19:explicit-not-captured": [
+  "Ali\n1\n",
+  "Lola\n0\n",
+  "Sam\n2\n"
+ ],
+ "19:keyword-option": [
+  "10\n",
+  "5\n",
+  "10\n"
+ ],
+ "19:list-is-one": [
+  "1\n",
+  "3\n",
+  "0\n"
+ ],
+ "19:task-01": [
+  "6\n",
+  "10\n",
+  "40000\n"
+ ],
+ "19:task-02": [
+  "Ali invites:\nBob\nLola\n",
+  "Nora invites:\nSam\n",
+  "Aziz invites:\n"
+ ],
+ "19:task-03": [
+  "Lola\nage: 15\ncity: Tashkent\n",
+  "Sam\n",
+  "Ali\njob: teacher\n"
+ ],
+ "19:task-04": [
+  "24\n",
+  "1\n",
+  "1000\n"
+ ],
+ "19:task-05": [
+  "localhost:8000\n",
+  "example.com:443\n",
+  "127.0.0.1:5173\n"
+ ],
+ "19:task-06": [
+  "4.0\n",
+  "None\n",
+  "67.5\n"
+ ],
+ "19:task-07": [
+  "{'name': 'Ali', 'city': 'Samarkand'}\n",
+  "{'name': 'Lola'}\n",
+  "{'name': 'Sam', 'age': 9, 'pet': 'cat'}\n"
+ ],
+ "20:sqrt": [
+  "9.0\n",
+  "0.0\n",
+  "12.0\n"
+ ],
+ "20:ceil": [
+  "5\n",
+  "4\n",
+  "-1\n"
+ ],
+ "20:alias-floor": [
+  "4\n",
+  "7\n",
+  "-2\n"
+ ],
+ "20:named-import": [
+  "5.0\n",
+  "1.0\n",
+  "10.0\n"
+ ],
+ "20:custom-call": [
+  "Python\n12\n",
+  "Python\n10\n",
+  "Python\n3\n"
+ ],
+ "20:custom-from": [
+  "5\n",
+  "0\n",
+  "101\n"
+ ],
+ "20:guarded-import": [
+  "10\n",
+  "0\n",
+  "-16\n"
+ ],
+ "20:main-name": [
+  "__main__\nMain\n"
+ ],
+ "20:write-helper": [
+  "10\n",
+  "-6\n",
+  "0\n"
+ ],
+ "20:write-clean": [
+  "python\n",
+  "ali\n",
+  "hello world\n"
+ ],
+ "20:use-input": [
+  "90\n",
+  "10\n",
+  "0\n"
+ ],
+ "20:module-plus-local": [
+  "5.0\n",
+  "10.0\n",
+  "5.0\n"
+ ],
+ "20:task-01": [
+  "3.0\n3\n",
+  "4.47213595499958\n5\n",
+  "1.0\n1\n"
+ ],
+ "20:task-02": [
+  "12.57\n",
+  "3.14\n",
+  "490.87\n"
+ ],
+ "20:task-03": [
+  "7\n49.0\n",
+  "2\n4.0\n",
+  "0\n0.0\n"
+ ],
+ "20:task-04": [
+  "5.0\n",
+  "0.0\n",
+  "10.0\n"
+ ],
+ "20:task-05": [
+  "6\n",
+  "1\n",
+  "10\n"
+ ],
+ "20:task-06": [
+  "12\n",
+  "0\n",
+  "-30\n"
+ ],
+ "20:task-07": [
+  "python\n",
+  "tashkent\n",
+  "i like tea\n"
+ ],
+ "21:bad-number": [
+  "Invalid\nDone\n",
+  "Done\n",
+  "Invalid\nDone\n"
+ ],
+ "21:good-number": [
+  "13\n",
+  "Invalid\n",
+  "0\n"
+ ],
+ "21:skipped": [
+  "Before\nInvalid\nAfter\n",
+  "Before\nConverted\nAfter\n",
+  "Before\nInvalid\nAfter\n"
+ ],
+ "21:float-text": [
+  "7.0\n",
+  "Need number\n",
+  "8.0\n"
+ ],
+ "21:zero": [
+  "Zero\n",
+  "2.5\n",
+  "Invalid\n"
+ ],
+ "21:bad-divisor": [
+  "3\n",
+  "Invalid\n",
+  "Zero\n"
+ ],
+ "21:caller": [
+  "None\n",
+  "25\n",
+  "None\n"
+ ],
+ "21:error-name": [
+  "ValueError\n",
+  "8\n",
+  "ValueError\n"
+ ],
+ "21:attempts": [
+  "7\n",
+  "None\n",
+  "3\n"
+ ],
+ "21:prepared-input": [
+  "Retry\n7\n",
+  "10\n",
+  "Retry\nRetry\n3\n"
+ ],
+ "21:missing-key": [
+  "Missing\n",
+  "Ali\n",
+  "18\n"
+ ],
+ "21:index": [
+  "Outside\n",
+  "10\n",
+  "30\n"
+ ],
+ "21:task-01": [
+  "Enter a number\n",
+  "21\n",
+  "Enter a number\n"
+ ],
+ "21:task-02": [
+  "Cannot divide by zero\n",
+  "2.0\n",
+  "4.5\n"
+ ],
+ "21:task-03": [
+  "No such color\n",
+  "green\n",
+  "blue\n"
+ ],
+ "21:task-04": [
+  "Zero\n",
+  "25.0\n",
+  "Not a number\n"
+ ],
+ "21:task-05": [
+  "15\n",
+  "0\n",
+  "4\n"
+ ],
+ "21:task-06": [
+  "2\n",
+  "0\n",
+  "3\n"
+ ],
+ "21:task-07": [
+  "Wrong code\nWrong code\nCode: 9\n",
+  "Code: 1234\n",
+  "Wrong code\nCode: 77\n"
+ ],
+ "22:success-block": [
+  "10\n",
+  "Invalid\n",
+  "-8\n"
+ ],
+ "22:count-success": [
+  "2\n",
+  "0\n",
+  "3\n"
+ ],
+ "22:two-outcomes": [
+  "5\nDone\n",
+  "Invalid\nDone\n",
+  "0\nDone\n"
+ ],
+ "22:return-cleanup": [
+  "Cleanup\n7\n",
+  "Cleanup\nNone\n",
+  "Cleanup\n0\n"
+ ],
+ "22:negative": [
+  "5\n",
+  "Negative\n",
+  "0\n"
+ ],
+ "22:range-score": [
+  "100\n",
+  "Out of range\n",
+  "0\n"
+ ],
+ "22:average-required": [
+  "3.0\n",
+  "Need numbers\n",
+  "10.0\n"
+ ],
+ "22:nonempty": [
+  "Empty\n",
+  "Ali\n",
+  "cat\n"
+ ],
+ "22:all-parts": [
+  "Success 80\nDone\n",
+  "Invalid\nDone\n",
+  "Invalid\nDone\n"
+ ],
+ "22:count-final": [
+  "2\n3\n",
+  "0\n2\n",
+  "1\n1\n"
+ ],
+ "22:retry-rule": [
+  "Retry\n85\n",
+  "60\n",
+  "Retry\nRetry\n100\n"
+ ],
+ "22:message": [
+  "Too short\n",
+  "OK\n",
+  "OK\n"
+ ],
+ "22:task-01": [
+  "49\nDone\n",
+  "Not a number\nDone\n",
+  "9\nDone\n"
+ ],
+ "22:task-02": [
+  "Age must be positive\n",
+  "3\n",
+  "0\n"
+ ],
+ "22:task-03": [
+  "Invalid score\n",
+  "Saved: 85\n",
+  "Invalid score\n"
+ ],
+ "22:task-04": [
+  "No scores\n",
+  "4.5\n",
+  "3.0\n"
+ ],
+ "22:task-05": [
+  "Start\nError\nEnd\n",
+  "Start\n25.0\nEnd\n",
+  "Start\n-10.0\nEnd\n"
+ ],
+ "22:task-06": [
+  "18\nInvalid\n",
+  "0\n120\nInvalid\n",
+  "Invalid\n10\n"
+ ],
+ "22:task-07": [
+  "70\n",
+  "Not enough money\nCard returned\n",
+  "0\n"
+ ],
+ "23:read-text": [
+  "Ali\nMalika\n"
+ ],
+ "23:read-lines": [
+  "2\n"
+ ],
+ "23:write-read": [
+  "Hello\n",
+  "I like Python\n",
+  "12345\n"
+ ],
+ "23:unicode": [
+  "Hello, 🌍!\nHello, 🌍!\nHello, 🌍!\n",
+  "Привет\nПривет\nПривет\n",
+  "Oʻzbekiston\nOʻzbekiston\nOʻzbekiston\n"
+ ],
+ "23:append-name": [
+  "Ali\nMalika\nTimur\n",
+  "Ali\nMalika\nLola\n",
+  "Ali\nMalika\nSam\n"
+ ],
+ "23:overwrite": [
+  "New\n",
+  "Hello file\n",
+  "2026\n"
+ ],
+ "23:load-profile": [
+  "Ali\n170\n"
+ ],
+ "23:json-types": [
+  "True\n<class 'bool'>\n",
+  "None\n<class 'NoneType'>\n",
+  "[80, 90]\n<class 'list'>\n"
+ ],
+ "23:dump-load": [
+  "Malika\n95.0\n",
+  "Ali\n5.0\n",
+  "Sam\n4.0\n"
+ ],
+ "23:list-json": [
+  "[1, 2, 3]\n6\n",
+  "[10]\n10\n",
+  "[-5, 5]\n0\n"
+ ],
+ "23:missing": [
+  "Missing\n"
+ ],
+ "23:invalid-json": [
+  "Invalid JSON\n"
+ ],
+ "23:task-01": [
+  "10\nHello file\n",
+  "8\nBuy milk\n",
+  "13\nCall Ali at 5\n"
+ ],
+ "23:task-02": [
+  "1. first\n2. second\n",
+  "1. Woke up\n2. Went to school\n",
+  "1. a\n2. b\n"
+ ],
+ "23:task-03": [
+  "{\"name\": \"Ali\", \"score\": 90}\n",
+  "{\"name\": \"Lola\", \"score\": 0}\n",
+  "{\"name\": \"Sam\", \"score\": 100}\n"
+ ],
+ "23:task-04": [
+  "17\n",
+  "100\n",
+  "0\n"
+ ],
+ "23:task-05": [
+  "2\ncode\n",
+  "1\nsleep\n",
+  "4\nrest\n"
+ ],
+ "23:task-06": [
+  "Ali 12\n",
+  "Lola 1000\n",
+  "Sam 0\n"
+ ],
+ "23:task-07": [
+  "2\nDone\n",
+  "2\nUser logged in\n",
+  "2\nError 404\n"
+ ]
+}

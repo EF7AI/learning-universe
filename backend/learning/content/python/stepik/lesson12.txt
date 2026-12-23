@@ -1,0 +1,267 @@
+@ add-group | Соединить списки | Ro‘yxatlarni qo‘shish
+r считывает две строки чисел и добавляет к первому списку все элементы второго
+u Ikki qator sonni o‘qib, birinchi ro‘yxatga ikkinchisining barcha elementlarini qo‘shadigan
+< + две строки: в каждой целые числа, разделённые пробелом || ikki qator: har birida bo‘shliq bilan ajratilgan butun sonlar
+> один общий список || bitta umumiy ro‘yxatni
+! Используйте метод `extend()`. Метод `append()` добавил бы список внутрь списка. || `extend()` metodidan foydalaning. `append()` ro‘yxatni ro‘yxat ichiga qo‘shgan bo‘lardi.
+t 1 2\n3 4 ;; 5\n6 7 8 ;; 0\n0
+s
+first = []
+for part in input().split():
+    first.append(int(part))
+second = []
+for part in input().split():
+    second.append(int(part))
+first.extend(second)
+print(first)
+@ insert-middle | Вставить между | Orasiga qo‘yish
+r Есть список `names = ["Ali", "Timur"]`. Напишите программу, которая вставляет введённое имя между ними.
+u `names = ["Ali", "Timur"]` ro‘yxati bor. Kiritilgan ismni ularning orasiga qo‘yadigan dastur yozing.
+< одна строка — имя || bitta qator — ism
+> список из трёх имён || uchta ismdan iborat ro‘yxatni
+! Используйте метод `insert(индекс, значение)`. || `insert(indeks, qiymat)` metodidan foydalaning.
+t Malika ;; Bob ;; Lola
+s
+names = ["Ali", "Timur"]
+names.insert(1, input())
+print(names)
+@ pop-last | Забрать последний | Oxirgisini olish
+r считывает слова в список, забирает последнее слово и выводит его, а затем оставшийся список
+u So‘zlarni ro‘yxatga o‘qib, oxirgi so‘zni olib chiqaradigan, keyin qolgan ro‘yxatni ko‘rsatadigan
+< words
+> две строки: последнее слово, затем список без него || ikki qator: oxirgi so‘z, keyin usiz ro‘yxatni
+! Метод `pop()` удаляет последний элемент и возвращает его. || `pop()` metodi oxirgi elementni o‘chiradi va uni qaytaradi.
+t red green blue ;; one two ;; cat
+s
+words = input().split()
+last = words.pop()
+print(last)
+print(words)
+@ remove-first | Удалить одно значение | Bitta qiymatni o‘chirish
+r считывает слова и удаляет из списка первое слово `no` // Остальные слова `no` остаются. Слово `no` обязательно есть.
+u So‘zlarni o‘qib, ro‘yxatdan birinchi `no` so‘zini o‘chiradigan // Qolgan `no` so‘zlari qoladi. `no` so‘zi albatta bor.
+< words
+> список || ro‘yxatni
+! Используйте метод `remove()`. || `remove()` metodidan foydalaning.
+t no yes no ;; yes no ;; a no b no c
+s
+words = input().split()
+words.remove("no")
+print(words)
+@ index-first | Место и количество | O‘rni va soni
+r считывает слова и для слова `cat` находит его первый индекс и количество повторений // Слово `cat` обязательно есть.
+u So‘zlarni o‘qib, `cat` so‘zining birinchi indeksi va takrorlar sonini topadigan // `cat` so‘zi albatta bor.
+< words
+> два числа, каждое на отдельной строке: индекс, затем количество || ikkita sonni, har birini alohida qatorda: indeks, keyin sonini
+! Используйте методы `index()` и `count()`. || `index()` va `count()` metodlaridan foydalaning.
+t cat dog cat ;; dog cat ;; red cat cat cat
+s
+words = input().split()
+print(words.index("cat"))
+print(words.count("cat"))
+@ safe-remove | Удалить, если есть | Bor bo‘lsa o‘chirish
+r Есть список `numbers = [1, 2, 3]`. Напишите программу, которая удаляет из него введённое число, а если такого числа нет, оставляет список без изменений.
+u `numbers = [1, 2, 3]` ro‘yxati bor. Undan kiritilgan sonni o‘chiradigan, bunday son bo‘lmasa ro‘yxatni o‘zgarishsiz qoldiradigan dastur yozing.
+< int
+> список || ro‘yxatni
+! `remove()` вызывает ошибку, если значения нет, поэтому сначала проверьте его оператором `in`. || Qiymat bo‘lmasa `remove()` xato beradi, shuning uchun avval `in` operatori bilan tekshiring.
+t 9 ;; 2 ;; 1
+@ sorted-copy | Отсортированная копия | Tartiblangan nusxa
+r считывает числа, выводит их по возрастанию, а затем в исходном порядке
+u Sonlarni o‘qib, ularni o‘sish tartibida, keyin asl tartibda chiqaradigan
+< nums
+> два списка, каждый на отдельной строке: отсортированный, затем исходный || ikkita ro‘yxatni, har birini alohida qatorda: tartiblangani, keyin aslini
+! Функция `sorted()` возвращает новый список и не меняет исходный. || `sorted()` funksiyasi yangi ro‘yxat qaytaradi va aslini o‘zgartirmaydi.
+t 4 1 3 ;; 1 2 ;; 5 -5 0
+s
+numbers = []
+for part in input().split():
+    numbers.append(int(part))
+print(sorted(numbers))
+print(numbers)
+@ sort-desc | По убыванию | Kamayish tartibida
+r считывает числа и сортирует список по убыванию
+u Sonlarni o‘qib, ro‘yxatni kamayish tartibida tartiblaydigan
+< nums
+> список || ro‘yxatni
+! Используйте метод `sort(reverse=True)`. Он меняет сам список и ничего не возвращает. || `sort(reverse=True)` metodidan foydalaning. U ro‘yxatning o‘zini o‘zgartiradi va hech narsa qaytarmaydi.
+t 4 1 3 ;; 7 7 9 ;; -1 0 -8
+s
+numbers = []
+for part in input().split():
+    numbers.append(int(part))
+numbers.sort(reverse=True)
+print(numbers)
+@ independent | Независимая копия | Mustaqil nusxa
+r считывает слова в список, создаёт его копию, добавляет в копию слово `end` и выводит оба списка
+u So‘zlarni ro‘yxatga o‘qib, uning nusxasini yaratadigan, nusxaga `end` so‘zini qo‘shadigan va ikkala ro‘yxatni chiqaradigan
+< words
+> два списка, каждый на отдельной строке: исходный, затем копию || ikkita ro‘yxatni, har birini alohida qatorda: asli, keyin nusxani
+! Используйте метод `copy()`. Запись `other = words` копию не создаёт. || `copy()` metodidan foydalaning. `other = words` yozuvi nusxa yaratmaydi.
+t red green ;; start ;; a b c
+s
+words = input().split()
+other = words.copy()
+other.append("end")
+print(words)
+print(other)
+@ slice-copy | Копия срезом | Kesim bilan nusxa
+r считывает слова в список, копирует его срезом `[:]`, заменяет первое слово копии на `new` и выводит оба списка
+u So‘zlarni ro‘yxatga o‘qib, uni `[:]` kesimi bilan nusxalaydigan, nusxaning birinchi so‘zini `new` ga almashtiradigan va ikkala ro‘yxatni chiqaradigan
+< words
+> два списка, каждый на отдельной строке: исходный, затем копию || ikkita ro‘yxatni, har birini alohida qatorda: asli, keyin nusxani
+t old car ;; one ;; red green blue
+s
+words = input().split()
+other = words[:]
+other[0] = "new"
+print(words)
+print(other)
+@ point | Кортеж координат | Koordinatalar korteji
+r считывает две координаты, создаёт из них кортеж и выводит его тип, первый элемент и длину
+u Ikkita koordinatani o‘qib, ulardan kortej tuzadigan va uning turi, birinchi elementi hamda uzunligini chiqaradigan
+< int2
+> три строки: тип, первый элемент, длину || uch qator: tur, birinchi element, uzunlikni
+! Кортеж записывают в круглых скобках: `(x, y)`. || Kortej oddiy qavsda yoziladi: `(x, y)`.
+t 3\n5 ;; 0\n0 ;; -7\n12
+s
+x = int(input())
+y = int(input())
+point = (x, y)
+print(type(point))
+print(point[0])
+print(len(point))
+@ single-tuple | Кортеж из одного элемента | Bir elementli kortej
+r считывает число, создаёт кортеж из одного этого числа и выводит кортеж и его длину
+u Sonni o‘qib, faqat shu sondan iborat kortej yaratadigan va kortej hamda uning uzunligini chiqaradigan
+< int
+> две строки: кортеж, затем длину || ikki qator: kortej, keyin uzunlikni
+! Нужна запятая: `(x,)`. Без неё получится просто число в скобках. || Vergul kerak: `(x,)`. Usiz qavsdagi oddiy son bo‘lib qoladi.
+t 5 ;; 0 ;; -10
+s
+x = int(input())
+item = (x,)
+print(item)
+print(len(item))
+@ tuple-join | Добавить цвет к кортежу | Kortejga rang qo‘shish
+r Есть кортеж `colors = ("red", "green")`. Напишите программу, которая создаёт новый кортеж: старые цвета и введённый цвет в конце.
+u `colors = ("red", "green")` korteji bor. Yangi kortej yaratadigan dastur yozing: eski ranglar va oxirida kiritilgan rang.
+< одно слово — цвет || bitta so‘z — rang
+> кортеж из трёх цветов || uchta rangdan iborat kortejni
+! Кортежи можно складывать, но справа тоже должен быть кортеж. || Kortejlarni qo‘shish mumkin, lekin o‘ngda ham kortej bo‘lishi kerak.
+t blue ;; white ;; red
+s
+colors = ("red", "green")
+new_color = input()
+print(colors + (new_color,))
+@ tuple-slice | Первые дни недели | Haftaning birinchi kunlari
+r Есть кортеж `days = ("Mon", "Tue", "Wed", "Thu", "Fri")`. Напишите программу, которая выводит его первые `n` дней.
+u `days = ("Mon", "Tue", "Wed", "Thu", "Fri")` korteji bor. Uning birinchi `n` kunini chiqaradigan dastur yozing.
+< одно целое число `n` от 1 до 5 || 1 dan 5 gacha bitta butun son `n`
+> кортеж || kortejni
+! Используйте срез. || Kesimdan foydalaning.
+t 2 ;; 1 ;; 5
+s
+days = ("Mon", "Tue", "Wed", "Thu", "Fri")
+n = int(input())
+print(days[:n])
+@ squares-list | Список квадратов | Kvadratlar ro‘yxati
+r считывает числа и создаёт список их квадратов
+u Sonlarni o‘qib, ularning kvadratlari ro‘yxatini tuzadigan
+< nums
+> список квадратов || kvadratlar ro‘yxatini
+! Используйте генератор списка: `[n * n for n in numbers]`. || Ro‘yxat generatoridan foydalaning: `[n * n for n in numbers]`.
+t 1 2 3 ;; -4 0 ;; 10
+@ long-words | Только длинные слова | Faqat uzun so‘zlar
+r считывает слова и оставляет только те, в которых больше 4 букв
+u So‘zlarni o‘qib, faqat 4 harfdan uzunlarini qoldiradigan
+< words
+> список слов || so‘zlar ro‘yxatini
+! Используйте генератор списка с условием `if`. || `if` shartli ro‘yxat generatoridan foydalaning.
+t apple kiwi banana ;; cat dog ;; Python Java Django
+s
+words = input().split()
+print([word for word in words if len(word) > 4])
+@ sort-input | Три места на пьедестале | Shohsupadagi uch o‘rin
+r считывает результаты участников и выводит три лучших по убыванию
+u Ishtirokchilar natijalarini o‘qib, eng yaxshi uchtasini kamayish tartibida chiqaradigan
+< одна строка — не меньше трёх целых чисел через пробел || bitta qator — bo‘shliq bilan ajratilgan kamida uchta butun son
+> список из трёх чисел || uchta sondan iborat ro‘yxatni
+! Отсортируйте список и возьмите срез. || Ro‘yxatni tartiblang va kesim oling.
+t 7 -2 4 9 ;; 10 20 30 ;; 5 5 8 1 8
+s
+numbers = [int(part) for part in input().split()]
+print(sorted(numbers, reverse=True)[:3])
+@ tuple-to-list | Кортеж в список | Kortejdan ro‘yxatga
+r Кортеж изменить нельзя. Есть кортеж `values = (1, 2, 3)`. Напишите программу, которая превращает его в список, добавляет в список введённое число и выводит список и исходный кортеж.
+u Kortejni o‘zgartirib bo‘lmaydi. `values = (1, 2, 3)` korteji bor. Uni ro‘yxatga aylantirib, kiritilgan sonni qo‘shadigan va ro‘yxat hamda asl kortejni chiqaradigan dastur yozing.
+< int
+> две строки: список, затем кортеж || ikki qator: ro‘yxat, keyin kortejni
+! Используйте функцию `list()`. || `list()` funksiyasidan foydalaning.
+t 4 ;; 0 ;; -1
+s
+values = (1, 2, 3)
+editable = list(values)
+editable.append(int(input()))
+print(editable)
+print(values)
+# HOMEWORK
+@ task-01 | Сортировка оценок | Baholarni tartiblash
+r сортирует оценки ученика сначала по возрастанию, а потом по убыванию
+u O‘quvchi baholarini avval o‘sish, keyin kamayish tartibida tartiblaydigan
+< одна строка — оценки (целые числа) через пробел || bitta qator — bo‘shliq bilan ajratilgan baholar (butun sonlar)
+> два списка, каждый на отдельной строке || ikkita ro‘yxatni, har birini alohida qatorda
+t 5 3 5 2 ;; 4 ;; 3 5 4
+@ task-02 | Очередь | Navbat
+r В очереди стоят люди. Первого обслужили, и он ушёл, а в конец очереди встал новый человек. Напишите программу, которая выводит новую очередь.
+u Navbatda odamlar turibdi. Birinchisiga xizmat ko‘rsatildi va u ketdi, navbat oxiriga esa yangi odam turdi. Yangi navbatni chiqaradigan dastur yozing.
+< + две строки: имена людей в очереди через пробел, затем имя нового человека || ikki qator: navbatdagi odamlar ismlari bo‘shliq bilan, keyin yangi odamning ismi
+> список имён || ismlar ro‘yxatini
+! `pop(0)` убирает первый элемент списка. || `pop(0)` ro‘yxatning birinchi elementini olib tashlaydi.
+t Ali Bob Lola\nTimur ;; Sam\nNora ;; Aziz Malika\nAli
+s
+queue = input().split()
+queue.pop(0)
+queue.append(input())
+print(queue)
+@ task-03 | Голосование | Ovoz berish
+r считает, сколько человек проголосовали «за» // Голос «за» записан словом `yes`, голос «против» — словом `no`.
+u Nechta odam «rozi» deb ovoz berganini sanaydigan // «Rozi» ovozi `yes`, «qarshi» ovozi `no` so‘zi bilan yozilgan.
+< одна строка — голоса через пробел || bitta qator — bo‘shliq bilan ajratilgan ovozlar
+> одно число || bitta sonni
+! Используйте метод `count()`. || `count()` metodidan foydalaning.
+t yes no yes yes no ;; no no ;; yes
+@ task-04 | Точка на карте | Xaritadagi nuqta
+r считывает две координаты, сохраняет их в кортеже `point`, распаковывает его в переменные `x` и `y` и выводит текст в формате `x = <число>, y = <число>`
+u Ikki koordinatani o‘qib, ularni `point` kortejida saqlaydigan, uni `x` va `y` o‘zgaruvchilariga ajratadigan va `x = <son>, y = <son>` formatidagi matnni chiqaradigan
+< int2
+! Распаковка: `x, y = point`. || Ajratish: `x, y = point`.
+t 3\n7 ;; 0\n-4 ;; 100\n25
+s
+point = (int(input()), int(input()))
+x, y = point
+print(f"x = {x}, y = {y}")
+@ task-05 | Распродажа | Chegirmali savdo
+r В магазине все цены уменьшили в 2 раза. Напишите программу, которая создаёт список новых цен.
+u Do‘konda barcha narxlar 2 baravar tushirildi. Yangi narxlar ro‘yxatini tuzadigan dastur yozing.
+< одна строка — старые цены (целые числа) через пробел || bitta qator — bo‘shliq bilan ajratilgan eski narxlar (butun sonlar)
+> список новых цен || yangi narxlar ro‘yxatini
+! Используйте генератор списка и целочисленное деление `//`. || Ro‘yxat generatori va butun bo‘lish `//` dan foydalaning.
+t 100 50 20 ;; 15 ;; 9000 7001
+@ task-06 | Две самые дешёвые | Eng arzon ikkitasi
+r Покупатель ищет два самых дешёвых товара. Напишите программу, которая находит две наименьшие цены.
+u Xaridor eng arzon ikkita mahsulotni qidiryapti. Eng kichik ikkita narxni topadigan dastur yozing.
+< одна строка — не меньше двух целых чисел (цены) через пробел || bitta qator — bo‘shliq bilan ajratilgan kamida ikkita butun son (narxlar)
+> две цены через пробел по возрастанию (они могут быть одинаковыми) || ikkita narxni bo‘shliq bilan o‘sish tartibida (ular bir xil bo‘lishi mumkin)
+t 4 1 3 1 ;; 500 300 ;; 10 9 8 7
+@ task-07 | Рейтинг игроков | O‘yinchilar reytingi
+r считывает очки игроков и выводит рейтинг (очки по убыванию), а затем исходный список без изменений
+u O‘yinchilar ochkolarini o‘qib, reytingni (kamayish tartibida), keyin o‘zgarmagan asl ro‘yxatni chiqaradigan
+< nums
+> два списка, каждый на отдельной строке: рейтинг, затем исходный список || ikkita ro‘yxatni, har birini alohida qatorda: reyting, keyin asl ro‘yxatni
+t 4 1 3 ;; 10 50 20 ;; 7
+s
+points = [int(part) for part in input().split()]
+rating = sorted(points, reverse=True)
+print(rating)
+print(points)

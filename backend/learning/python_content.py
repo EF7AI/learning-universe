@@ -18,11 +18,11 @@ def validate_files(files):
     if total>24000:fail()
 
 def validate_tests(tests):
-    # «Тестовые данные»: at least 3 input/output pairs, shown to students as a table.
+    # «Тестовые данные» table: input (or a function call) and output. Three or more unless the program reads nothing.
     def fail(): raise ValidationError({'config':'Invalid Python task tests.'})
-    if not isinstance(tests,list) or not 3<=len(tests)<=10: fail()
+    if not isinstance(tests,list) or not 1<=len(tests)<=10: fail()
     for item in tests:
-        if not isinstance(item,dict) or set(item)!={'input','output'}: fail()
+        if not isinstance(item,dict) or set(item) not in ({'input','output'},{'call','output'}): fail()
         if not all(isinstance(v,str) and len(v)<=4000 for v in item.values()): fail()
 
 def validate_config(config):

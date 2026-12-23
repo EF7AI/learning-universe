@@ -1,0 +1,133 @@
+@ hello-twice | Первая функция | Birinchi funksiya
+r Напишите функцию `hello()`, которая выводит слово `Hello`, и вызовите её два раза.
+u `Hello` so‘zini chiqaradigan `hello()` funksiyasini yozing va uni ikki marta chaqiring.
+> две строки со словом `Hello` || `Hello` so‘zi bilan ikki qatorni
+! Объявление функции само ничего не выводит: её нужно вызвать. || Funksiyani eʼlon qilishning o‘zi hech narsa chiqarmaydi: uni chaqirish kerak.
+@ two-lines | Рамка | Ramka
+r Напишите функцию `border()`, которая выводит две строки: `---` и `===`, и вызовите её один раз.
+u Ikki qatorni — `---` va `===` ni — chiqaradigan `border()` funksiyasini yozing va uni bir marta chaqiring.
+@ before-after | До и после вызова | Chaqiruvdan oldin va keyin
+r Напишите функцию `mark()`, которая выводит слово `Inside`. После объявления функции программа должна вывести `Before`, вызвать функцию и вывести `After`.
+u `Inside` so‘zini chiqaradigan `mark()` funksiyasini yozing. Funksiya eʼlonidan keyin dastur `Before` ni chiqarishi, funksiyani chaqirishi va `After` ni chiqarishi kerak.
+@ loop-calls | Вызов в цикле | Siklda chaqirish
+r Напишите функцию `tick()`, которая выводит слово `Tick`. Программа должна вызвать её `n` раз с помощью цикла.
+u `Tick` so‘zini chiqaradigan `tick()` funksiyasini yozing. Dastur uni sikl yordamida `n` marta chaqirishi kerak.
+< n
+> слово `Tick` на `n` строках || `Tick` so‘zini `n` ta qatorda
+! Объявите функцию один раз, до цикла. || Funksiyani bir marta, sikldan oldin eʼlon qiling.
+t 3 ;; 1 ;; 5
+s
+def tick():
+    print("Tick")
+
+n = int(input())
+for i in range(n):
+    tick()
+@ greet-names | Приветствие по имени | Ism bilan salomlashish
+r =greet(name) приветствует человека: выводит слово `Hello`, пробел и имя
+u Odam bilan salomlashadigan: `Hello` so‘zi, bo‘shliq va ismni chiqaradigan
+< f name:str
+> out приветствие || salomni
+c greet("Ali") ;; greet("Malika") ;; greet("Timur")
+@ double-value | Удвоенное число | Ikki baravar son
+r =show_double(number) выводит число, умноженное на 2
+u Sonning 2 ga ko‘paytmasini chiqaradigan
+< f number:num
+> out одно число || bitta sonni
+c show_double(4) ;; show_double(-7) ;; show_double(2.5)
+@ sum-values | Сумма двух аргументов | Ikki argument yig‘indisi
+r =show_sum(first, second) выводит сумму двух чисел
+u Ikki son yig‘indisini chiqaradigan
+< f first:num second:num
+> out одно число || bitta sonni
+c show_sum(3, 5) ;; show_sum(10, -2) ;; show_sum(0, 0)
+@ name-age | Два параметра | Ikki parametr
+r =show_student(name, age) выводит имя и возраст ученика через пробел
+u O‘quvchining ismi va yoshini bo‘shliq bilan chiqaradigan
+< f name:str age:int
+> out имя и возраст || ism va yoshni
+! Аргументы попадают в параметры по порядку. || Argumentlar parametrlarga tartib bilan tushadi.
+c show_student("Ali", 18) ;; show_student("Malika", 20) ;; show_student("Sam", 7)
+@ positive-check | Условие внутри функции | Funksiya ichidagi shart
+r =show_sign(number) проверяет, больше ли число нуля
+u Son noldan kattaligini tekshiradigan
+< f number:int
+> out `Positive`, если число больше нуля, иначе `Not positive` || son noldan katta bo‘lsa `Positive`, aks holda `Not positive`
+c show_sign(5) ;; show_sign(0) ;; show_sign(-3)
+@ stars-count | Линия из звёздочек | Yulduzchalar chizig‘i
+r =show_stars(count) выводит строку из `count` звёздочек
+u `count` ta yulduzchadan iborat qatorni chiqaradigan
+< f count:int
+> out одну строку || bitta qatorni
+! Используйте умножение строки. || Satrni ko‘paytirishdan foydalaning.
+c show_stars(3) ;; show_stars(5) ;; show_stars(1)
+@ input-name | Ввод и функция | Kiritish va funksiya
+r Напишите функцию `greet(name)`, которая выводит слово `Hello` и имя через пробел. Программа должна считать имя и передать его в функцию.
+u `Hello` so‘zi va ismni bo‘shliq bilan chiqaradigan `greet(name)` funksiyasini yozing. Dastur ismni o‘qib, uni funksiyaga berishi kerak.
+< одна строка — имя || bitta qator — ism
+! `input()` оставьте вне функции. || `input()` ni funksiyadan tashqarida qoldiring.
+t Ali ;; Malika ;; Aziz Karimov
+@ list-report | Список как аргумент | Ro‘yxat argument sifatida
+r =show_total(numbers) выводит сумму чисел списка
+u Ro‘yxatdagi sonlar yig‘indisini chiqaradigan
+< f numbers:nums
+> out одно число || bitta sonni
+c show_total([1, 2, 3]) ;; show_total([10, 20]) ;; show_total([])
+# HOMEWORK
+@ task-01 | Вежливый робот | Xushmuomala robot
+r =greet(name) выводит приветствие в формате `Hello, <имя>!`
+u `Hello, <ism>!` formatidagi salomni chiqaradigan
+< f name:str
+> out приветствие || salomni
+! Используйте f-строку. || f-satrdan foydalaning.
+c greet("Ali") ;; greet("Lola") ;; greet("Robot")
+@ task-02 | Разделительная линия | Ajratuvchi chiziq
+r =line(n) выводит линию из `n` дефисов
+u `n` ta chiziqchadan iborat chiziqni chiqaradigan
+< f n:int
+> out одну строку || bitta qatorni
+c line(5) ;; line(10) ;; line(1)
+@ task-03 | Ценник | Narx yorlig‘i
+r =show_product(name, price) выводит ценник в формате `<название>: <цена>$`
+u `<nomi>: <narxi>$` formatidagi narx yorlig‘ini chiqaradigan
+< f name:str price:int
+> out ценник || narx yorlig‘ini
+c show_product("Tea", 5) ;; show_product("Cake", 12) ;; show_product("Water", 1)
+@ task-04 | Чётность в функции | Funksiyada juftlik
+r =check_even(number) определяет, чётное число или нечётное
+u Son juft yoki toqligini aniqlaydigan
+< f number:int
+> out `even`, если число чётное, и `odd`, если нечётное || son juft bo‘lsa `even`, toq bo‘lsa `odd`
+c check_even(4) ;; check_even(7) ;; check_even(0)
+@ task-05 | Обратный отсчёт функцией | Funksiya bilan teskari sanoq
+r =countdown(n) выводит числа от `n` до 1
+u `n` dan 1 gacha sonlarni chiqaradigan
+< f n:int
+> out числа по убыванию, каждое на отдельной строке || sonlarni kamayish tartibida, har birini alohida qatorda
+c countdown(3) ;; countdown(1) ;; countdown(5)
+@ task-06 | Кто победил | Kim yutdi
+r =show_winner(a, b) сравнивает очки двух команд и сообщает результат
+u Ikki jamoa ochkolarini taqqoslab, natijani bildiradigan
+< f a:int b:int
+> out `First`, если у первой команды больше очков, `Second`, если у второй, и `Draw`, если поровну || birinchi jamoaning ochkosi ko‘p bo‘lsa `First`, ikkinchisiniki ko‘p bo‘lsa `Second`, teng bo‘lsa `Draw`
+c show_winner(4, 9) ;; show_winner(10, 2) ;; show_winner(3, 3)
+s
+def show_winner(a, b):
+    if a > b:
+        print("First")
+    elif b > a:
+        print("Second")
+    else:
+        print("Draw")
+@ task-07 | Рамка для слова | So‘z uchun ramka
+r =frame(word) выводит слово между двумя линиями из символов `=` // Длина каждой линии равна длине слова.
+u So‘zni `=` belgilaridan iborat ikki chiziq orasida chiqaradigan // Har bir chiziq uzunligi so‘z uzunligiga teng.
+< f word:str
+> out три строки || uch qatorni
+c frame("Python") ;; frame("Hi") ;; frame("Menu")
+s
+def frame(word):
+    line = "=" * len(word)
+    print(line)
+    print(word)
+    print(line)
