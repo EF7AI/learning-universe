@@ -1,0 +1,3 @@
+.monaco-surface .code-editor-surface{height:320px}
+/* Site-wide form styles must not leak into the VS Code widgets (find box, suggestions). */
+.monaco-editor .inputarea{min-height:0;padding:0;border:0;background:transparent}

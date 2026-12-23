@@ -854,3 +854,9 @@ Docker не установлен; PostgreSQL integration не запускала
 - Outputs are not typed by hand: `build_python_stepik` runs the author solutions (442 tasks, 1254 tests + 75 of lesson 02).
 - Installed locally with `update_python_stepik` (DB backup local-backups/local-before-python-stepik-all-2026-12-23.sqlite3), not on the server.
 - Checked in Chrome logged in as the owner: homework 14 and 07 (code really run, result 45), lesson 22 in UZ. Not checked: .docx opened in Word, phone, a native UZ speaker.
+
+## 2026-12-23 — Editors like VS Code (Monaco 0.58.0)
+- Two separate editors on one core: Python and HTML/CSS/Bulma (owner: they must not disturb each other). Phones and a failed load keep the old CodeMirror editor (SimpleEditor).
+- Checked in Chrome: snippet `for` with Tab fields, list methods after `scores.`, Shift+Option+Down copies a line, Cmd+Shift+L renames all, Emmet `ul>li*3` and `!`, tag closed after `>`, Bulma classes only in Bulma, CSS properties and values, Python run from the new editor. Not checked: Windows, phone, Safari.
+- Size: Monaco core about 4 MB (loaded only when an editor opens, then cached). npm audit reports dompurify 3.4.17 inside Monaco (all versions bundle a copy): it only cleans the text of hovers, which holds our own strings, never student HTML. Update Monaco when a fixed version appears.
+- Not on the server yet: needs a new frontend/dist upload.
