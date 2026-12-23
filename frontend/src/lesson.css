@@ -150,5 +150,6 @@
 .task-tests tr>:first-child{width:76px}
 .task-tests pre{font:14px/1.6 'JetBrains Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:8px 12px;min-height:38px;box-sizing:border-box;background:#ffffff14;border-radius:6px}
 @media(max-width:600px){.task-tests{padding:12px 10px}.task-tests tr>:first-child{width:34px}.task-tests thead th:first-child{font-size:0}.task-tests th,.task-tests td{padding-right:6px}.task-tests pre{font-size:13px;padding:7px 8px}}
+.task-tests-toggle{margin-top:12px;padding:8px 14px;border:1px solid #ffffff40;border-radius:8px;background:none;color:inherit;font:inherit;font-size:14px;cursor:pointer}.task-tests-toggle:hover{background:#ffffff14}
 .task-tests-note{font-size:14px;line-height:1.6;opacity:.85;margin:10px 0 0}
 .task-statement .html-inline-code{color:inherit;background:#ffffff24;border-radius:5px;padding:1px 6px}

@@ -860,3 +860,7 @@ Docker не установлен; PostgreSQL integration не запускала
 - Checked in Chrome: snippet `for` with Tab fields, list methods after `scores.`, Shift+Option+Down copies a line, Cmd+Shift+L renames all, Emmet `ul>li*3` and `!`, tag closed after `>`, Bulma classes only in Bulma, CSS properties and values, Python run from the new editor. Not checked: Windows, phone, Safari.
 - Size: Monaco core about 4 MB (loaded only when an editor opens, then cached). npm audit reports dompurify 3.4.17 inside Monaco (all versions bundle a copy): it only cleans the text of hovers, which holds our own strings, never student HTML. Update Monaco when a fixed version appears.
 - Not on the server yet: needs a new frontend/dist upload.
+
+## 2026-12-23 — Tests and input closed by default
+- Owner, as on Stepik: the table shows test 1, the button «Показать все тесты (3)» opens the rest; the input block above the editor is closed (it still holds the data of test 1).
+- Not on the server yet: needs a new frontend/dist.
