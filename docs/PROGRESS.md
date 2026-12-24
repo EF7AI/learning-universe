@@ -864,3 +864,8 @@ Docker не установлен; PostgreSQL integration не запускала
 ## 2026-12-23 — Tests and input closed by default
 - Owner, as on Stepik: the table shows test 1, the button «Показать все тесты (3)» opens the rest; the input block above the editor is closed (it still holds the data of test 1).
 - Not on the server yet: needs a new frontend/dist.
+
+## 2026-12-25 — Deployed to PythonAnywhere
+- Server was at 0278928 (updated 2026-12-13, not recorded here); now at 8d00ed7: `git pull`, new dist unpacked over the old one (python-runtime unchanged, so not in the zip), `update_python_stepik`, WSGI file touched to reload.
+- Server DB backup: backend/local-backups/server-before-stepik-2026-12-25.sqlite3. Previous build: ~/dist.zip (2026-12-13).
+- Checked: checksums of block texts (RU/UZ) equal the local DB in every subject; all built files answer; Python 05 homework opens and runs code on the live site.
